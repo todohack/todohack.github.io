@@ -632,7 +632,8 @@ atajos: ↑ ↓ historial · Tab autocompleta · Esc cierra
 <b>phish</b>     ¿phishing o legítimo? 8 casos         récord ${r('hs-phish')}/8
 <b>dungeon</b>   roguelike: baja 10 capas de la red profunda   récord ${r('hs-dungeon')}
 ${gotFlags().length >= 5 ? `<b>ciudad</b>    PREMIO: Ciudad Zero-Day, mundo abierto con autos y misiones  récord ${r('hs-city')}` : `<span class="t-d">???       [bloqueado] consigue las 5 banderas del CTF (${gotFlags().length}/5)</span>`}
-Esc sale de cualquier juego.`);
+Esc sale de cualquier juego · mantén R 5 s para reiniciar · botón «ayuda» con los controles.
+Tus récords, banderas y el progreso de la ciudad se guardan en este navegador.`);
     },
     snake: () => game('snake'), crack: () => game('crack'), phish: () => game('phish'), dungeon: () => game('dungeon'),
     // Premio del CTF: solo se abre con las 5 banderas

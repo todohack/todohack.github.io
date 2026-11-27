@@ -9,6 +9,15 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pickOne = a => a[Math.random() * a.length | 0];
 const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 const touch = matchMedia('(hover: none)').matches;
+// Controles de cada juego para el botón «ayuda» (mismo texto en escritorio y móvil)
+const HELP = {
+  snake: [['WASD / flechas', 'mover el gusano'], ['cajas', 'paquetes: crecer y sumar puntos'], ['brillos', 'potenciadores: vida, escudo, lento, x2, túnel, compresión'], ['Espacio / Enter', 'otra partida al perder']],
+  crack: [['letras', 'escribe una clave de 5 letras'], ['Enter', 'probar'], ['Borrar', 'corregir'], ['colores', 'verde: bien · ámbar: está en otro sitio'], ['Enter', 'otra ronda al terminar']],
+  phish: [['← / A', 'es phishing'], ['→ / D', 'es legítimo'], ['R / Enter', 'otra ronda al terminar']],
+  dungeon: [['WASD / flechas', 'mover (chocar con un enemigo es atacar)'], ['Espacio / Enter', 'acción: bajar, coger equipo o esperar'], ['F', 'lanzar el hechizo elegido'], ['Q', 'cambiar de hechizo'], ['R', 'usar un parche (cura)']],
+  ciudad: [['WASD / flechas', 'caminar o conducir'], ['Espacio', 'atacar o disparar'], ['E / Enter', 'acción: hablar, subir o bajar del auto, entrar a tiendas'], ['Q', 'cambiar de arma'], ['M', 'marcar el siguiente destino'], ['Mayús', 'turbo'], ['en tiendas', 'W/S elegir · E comprar · Q cerrar']],
+};
+const COMMON_HELP = [['mantén R 5 s', 'reiniciar la partida (récords, banderas y progreso se guardan)'], ['Esc', 'salir']];
 const best = (k, score) => { const b = +store.get(k) || 0; if (score > b) store.set(k, score); return Math.max(b, score); };
 // Pantallas de texto con estética de terminal: cada línea entra con un barrido de cursor y los números cuentan hacia arriba.
 // Cada línea del html debe cerrar sus propias etiquetas. data-n="123" marca un número que cuenta.
@@ -25,6 +34,11 @@ const reveal = (el, html, step = 55) => {
   });
 };
 const N = v => `<b data-n="${v}">${v}</b>`;
+// Tarjeta de consejo: icono, etiqueta y texto con brillo de entrada (txt ya escapado)
+const tipCard = (txt, label = 'consejo') => `<span class="g-tip"><span class="g-tip-ico" aria-hidden="true">!</span><span class="g-tip-body"><b class="g-tip-lbl">${label}</b>${txt}</span></span>`;
+// Línea del registro en juego: los consejos salen como tarjeta, el resto como mensaje normal
+const logHtml = (t, fresh) => t.startsWith('Consejo: ') ? tipCard(esc(t.slice(9))) : `<span class="${fresh ? 'rv rv-fast' : ''}">› ${esc(t)}</span>`;
+const logDim = t => `<span class="g-dim">${t.startsWith('Consejo: ') ? '› consejo: ' + esc(t.slice(9)) : esc(t)}</span>`;
 const cols2 = (l, r, w = 24) => { const vis = l.replace(/<[^>]+>/g, ''); return l + ' '.repeat(Math.max(2, w - [...vis].length)) + r; };
 const dots = (label, w = 12) => (label + ' ').padEnd(w, '.') + ' ';
 const boxed = (txt, cls) => { const w = [...txt].length + 4; return [`<span class="${cls}">+${'='.repeat(w)}+</span>`, `<span class="${cls}">|  ${txt}  |</span>`, `<span class="${cls}">+${'='.repeat(w)}+</span>`]; };
@@ -196,25 +210,42 @@ const dpad = (diag, extra = []) => {
 function mount(T, { text = false, pad = '' } = {}) {
   const box = document.createElement('div');
   box.className = 'game';
-  box.innerHTML = `<pre class="game-screen"></pre>${pad ? `<div class="game-pad">${pad}</div>` : ''}${text ? '<input class="game-key" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send" aria-label="Escribe tu respuesta">' : ''}`;
+  const help = [...(HELP[T.game] || []), ...COMMON_HELP].map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join('');
+  box.innerHTML = `<button type="button" class="game-help-btn" aria-expanded="false" aria-label="ayuda: ver controles"><span class="ghb-ico" aria-hidden="true">?</span><span class="ghb-txt" data-t="ayuda">ayuda</span><span class="ghb-cur" aria-hidden="true"></span></button><div class="game-help" hidden><b>controles</b><dl>${help}</dl><small>toca para cerrar</small></div><div class="game-hold" hidden>reiniciando… sigue manteniendo R<i></i></div><pre class="game-screen"></pre>${pad ? `<div class="game-pad">${pad}</div>` : ''}${text ? '<input class="game-key" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send" aria-label="Escribe tu respuesta">' : ''}`;
   T.out.append(box);
   const scr = box.querySelector('.game-screen');
   const keyEl = text ? box.querySelector('.game-key') : box;
   if (!text) box.tabIndex = 0;
   const focus = () => keyEl.focus({ preventScroll: true });
+  const hb = box.querySelector('.game-help-btn'), hp = box.querySelector('.game-help');
+  const toggleHelp = () => { hp.hidden = !hp.hidden; hb.setAttribute('aria-expanded', String(!hp.hidden)); focus(); };
+  hb.addEventListener('click', toggleHelp); hp.addEventListener('click', toggleHelp);
   box.addEventListener('pointerdown', e => { if (!e.target.closest('button')) setTimeout(focus); });
-  setTimeout(() => { focus(); T.out.scrollTop = T.out.scrollHeight; });
-  return { box, scr, keyEl, focus, text };
+  // al empezar o reiniciar, la ventana del juego sube al inicio de la consola (no queda cortada abajo)
+  const fit = () => requestAnimationFrame(() => { T.out.scrollTop = 0; });
+  setTimeout(() => { focus(); fit(); });
+  return { box, scr, keyEl, focus, text, fit };
 }
 
 // Ciclo de vida común: teclado, botones táctiles, Esc y cierre de la terminal terminan el juego.
 // esc (opcional): si devuelve true, Esc lo gestiona el juego (cerrar una tienda) y no se sale
 function session(T, m, onKey, cleanup, esc) {
   return new Promise(res => {
-    let over = false;
+    let over = false, rTimer = 0;
     const send = e => { if (!over) onKey(e, end); };
+    const hp = m.box.querySelector('.game-help'), hold = m.box.querySelector('.game-hold');
+    const rStop = () => { clearTimeout(rTimer); rTimer = 0; hold.hidden = true; hold.classList.remove('on'); };
+    const ku = e => { if (e.key === 'r' || e.key === 'R') rStop(); };
     const kd = e => {
-      if (e.key === 'Escape') { e.preventDefault(); if (esc && esc()) return; return end(); }
+      if (e.key === 'Escape') { e.preventDefault(); if (!hp.hidden) { hp.hidden = true; return; } if (esc && esc()) return; return end(); }
+      if (e.key === 'r' || e.key === 'R') {
+        // la repetición automática no debe gastar parches ni escribir RRRR: solo cuenta el tiempo
+        if (e.repeat) { e.preventDefault(); return; }
+        if (!rTimer) {
+          hold.hidden = false; void hold.offsetWidth; hold.classList.add('on');
+          rTimer = setTimeout(() => { rStop(); T.restart = true; end(); m.box.remove(); }, 5000);
+        }
+      }
       if (m.text && e.key.length === 1) return; // lo recoge el evento input (teclados móviles)
       send(e);
     };
@@ -223,7 +254,10 @@ function session(T, m, onKey, cleanup, esc) {
     function end() {
       if (over) return;
       over = true;
+      rStop();
       m.keyEl.removeEventListener('keydown', kd);
+      m.keyEl.removeEventListener('keyup', ku);
+      m.keyEl.removeEventListener('blur', rStop);
       if (m.text) m.keyEl.removeEventListener('input', inp);
       T.dlg.removeEventListener('cancel', cancel);
       T.dlg.removeEventListener('close', end);
@@ -232,6 +266,8 @@ function session(T, m, onKey, cleanup, esc) {
       res();
     }
     m.keyEl.addEventListener('keydown', kd);
+    m.keyEl.addEventListener('keyup', ku);
+    m.keyEl.addEventListener('blur', rStop);
     if (m.text) m.keyEl.addEventListener('input', inp);
     T.dlg.addEventListener('cancel', cancel);
     T.dlg.addEventListener('close', end);
@@ -347,7 +383,7 @@ function snake(T) {
     const sc = score + (won ? lives * 10 : 0), b = best('hs-snake', sc);
     reveal(m.scr, [
       ...boxed(won ? '*** RED LIMPIA ***' : '*** GUSANO DETENIDO ***', won ? 'g-ok rv-glitch' : 'g-bad rv-glitch'),
-      won ? ' Superaste los 5 niveles. Ni un firewall te paró.' : ` Llegaste al nivel ${level} de ${LEVELS}. <span class="g-ok">Consejo:</span> no persigas cajas pegadas a los muros; el escudo perdona un choque y el throttle te da tiempo.`,
+      won ? ' Superaste los 5 niveles. Ni un firewall te paró.' : ` Llegaste al nivel ${level} de ${LEVELS}.` + tipCard('no persigas cajas pegadas a los muros; el escudo perdona un choque y el throttle te da tiempo.'),
       cols2(` ${dots('cajas')}${N(score)}`, `${dots('vidas', 9)}${N(lives)}`),
       cols2(` ${dots('puntos')}<b class="g-me" data-n="${sc}">${sc}</b>`, `${dots('récord', 9)}${N(b)}`),
       '',
@@ -357,6 +393,7 @@ function snake(T) {
   const gameOver = () => endScreen(false);
   const victory = () => endScreen(true);
   const reset = () => {
+    m.fit();
     level = 1; eaten = 0; score = 0; lives = 3; act = {}; pow = null; walls = []; state = 'play'; banner = { txt: 'NIVEL 1', sub: `${target(1)} cajas para pasar`, col: '#4ade80', t: now() };
     cv.hidden = false; respawn(); inv = now() + 600; placeFood();
   };
@@ -490,7 +527,7 @@ function crack(T) {
     lines.push('', msg || (over ? '' : 'escribe y pulsa Enter · verde: bien · ámbar: está en otro sitio · esc sale'));
     m.scr.innerHTML = lines.join('\n');
   };
-  const reset = () => { secret = pickOne(WORDS); rows = []; cur = ''; over = false; hints = []; draw(); };
+  const reset = () => { secret = pickOne(WORDS); rows = []; cur = ''; over = false; hints = []; draw(); m.fit(); };
   reset();
   return session(T, m, e => {
     if (over) { if (['r', 'R', 'Enter', ' '].includes(e.key)) reset(); return; }
@@ -510,7 +547,7 @@ function crack(T) {
         store.set('crack-racha', streak);
         return draw(won
           ? `<b class="g-ok">ACCESO CONCEDIDO</b> en ${rows.length} intento${rows.length > 1 ? 's' : ''} · racha ${streak}\nEn la vida real una clave de 5 letras cae en milisegundos: usa frases largas.\n[r] otra · [esc] salir`
-          : `<b class="g-bad">ACCESO DENEGADO</b>. La contraseña era <b>${secret}</b> (${CLUES[secret].toLowerCase()}).\nConsejo: empieza con palabras de muchas vocales distintas y usa la pista de arriba.\n[Enter] otra · [Esc] salir`);
+          : `<b class="g-bad">ACCESO DENEGADO</b>. La contraseña era <b>${secret}</b> (${CLUES[secret].toLowerCase()}).${tipCard('empieza con palabras de muchas vocales distintas y usa la pista de arriba.')}[Enter] otra · [Esc] salir`);
       }
       return draw();
     }
@@ -549,7 +586,7 @@ function phish(T) {
     reveal(m.scr, [...boxed(`RESULTADO ${ok}/${deck.length}`, ok >= 6 ? 'g-ok' : 'g-bad'), `${dots('récord')}${N(best('hs-phish', ok))}`, '', esc(rank), '', '[r] otra ronda · [esc] salir <span class="rv-cur"></span>'].join('\n'), 90);
     answered = 'end';
   };
-  const reset = () => { deck = [...CASES].sort(() => Math.random() - .5).slice(0, 8); i = 0; ok = 0; answered = false; draw(); };
+  const reset = () => { deck = [...CASES].sort(() => Math.random() - .5).slice(0, 8); i = 0; ok = 0; answered = false; draw(); m.fit(); };
   reset();
   return session(T, m, e => {
     if (answered === 'end') { if (['r', 'R', 'Enter', ' '].includes(e.key)) reset(); return; }
@@ -739,7 +776,7 @@ function dungeon(T) {
     if (state !== 'play') return;
     const msgs = log.slice(-2), newest = msgs[msgs.length - 1] || ' ', fresh = said !== shownLog;
     shownLog = said;
-    m.scr.innerHTML = `${msgs.length > 1 ? `<span class="g-dim">${esc(msgs[0])}</span>` : ' '}\n<span class="${fresh ? 'rv rv-fast' : ''}">› ${esc(newest)}</span>`;
+    m.scr.innerHTML = `${msgs.length > 1 ? logDim(msgs[0]) : ' '}\n${logHtml(newest, fresh)}`;
     const pct = Math.max(0, P.hp / P.max), xpPct = P.xp / need(P.lvl), sp = SPELLS[P.spells[P.sel]];
     hud.innerHTML = `<span class="hud-hp ${pct <= .25 ? 'is-low' : ''}"><b>HP</b><i><s style="width:${(pct * 100).toFixed(0)}%"></s></i>${P.hp}/${P.max}</span>`
       + `<span class="hud-cpu"><b>CPU</b><i><s style="width:${(P.cpu / cpuMax() * 100).toFixed(0)}%"></s></i>${P.cpu}/${cpuMax()}</span>`
@@ -1077,6 +1114,7 @@ function dungeon(T) {
   const deathTip = () => !killer ? 'bebe café (taza blanca) cuando la energía baje de 100.' : DEATH_TIPS[killer.n] || (killer.d >= 8 ? 'contra los enemigos fuertes llega con escudo (Cifrado AES), parches y cúrate antes de bajar.' : 'pelea en los pasillos, de uno en uno, y aplica un parche (R) antes de quedarte sin vida.');
   const retry = () => { // reintentar la capa actual: mismo personaje y equipo, vida al máximo, otra distribución
     if ((P.retries || 0) >= 3) return;
+    m.fit();
     P.hp = Math.ceil(P.max * .7); P.energy = Math.max(P.energy, 250); P.conf = 0; P.retries = (P.retries || 0) + 1; killer = null;
     depth--; state = 'play'; cv.hidden = hud.hidden = false; gen(); render(); say(`Reconectas a la capa ${depth} con el 70% de vida. Te quedan ${3 - P.retries} reintentos.`);
   };
@@ -1107,7 +1145,7 @@ function dungeon(T) {
       '',
       ` <span class="g-dim">› ${esc(log[log.length - 1] || '')}</span>`,
       '',
-      ` <span class="g-ok">Consejo:</span> ${esc(deathTip())}`,
+      tipCard(esc(deathTip())),
       '',
       (P.retries || 0) < 3 ? ` [Espacio] reintentar esta capa (70% de vida, quedan ${3 - (P.retries || 0)})   [R] empezar de cero   [Esc] salir <span class="rv-cur"></span>` : ' Sin reintentos: [R] empezar de cero   [Esc] salir <span class="rv-cur"></span>',
     ].join('\n'), 70);
@@ -1136,6 +1174,7 @@ function dungeon(T) {
     ].join('\n'), 110);
   };
   const reset = () => {
+    m.fit();
     tipsSeen = new Set();
     P = { hp: 20, max: 20, atk: 3, def: 0, lvl: 1, xp: 0, energy: 450, gold: 0, patches: 2, conf: 0, kills: 0, x: 0, y: 0, retries: 0,
       w: { ...WEAPONS[0] }, a: { ...ARMORS[0] }, spells: ['scan'], sel: 0, cpu: 8, shield: 0, priv: 0 };
@@ -1653,6 +1692,7 @@ function ciudad(T) {
   const saveCar = c => { if (c.owned === undefined || !prog.cars || !prog.cars[c.owned]) return; prog.cars[c.owned] = { type: c.type, col: c.col, eng: c.eng, arm: c.arm, turbo: c.turbo, neon: c.neon }; persist(); };
 
   const reset = (keepProgress = true) => {
+    m.fit();
     if (!keepProgress) { prog = {}; MI = 0; }
     P = { x: base.x, y: base.y + 40, ang: -Math.PI / 2, hp: 100, armor: prog.armor || 0, car: null, w: 0, cd: 0, cash: prog.cash || 0, heat: 0, lastCrime: -99, kills: 0, fl: 0,
       own: [...(prog.own || [true, false, false, false, false, false, false, false, false, false, false])], ammo: [...(prog.ammo || Array(11).fill(0))] };
@@ -2539,7 +2579,7 @@ function ciudad(T) {
   const renderHud = () => {
     if (said !== shownLog) {
       const msgs = log.slice(-2), fresh = shownLog !== -1; shownLog = said;
-      m.scr.innerHTML = `${msgs.length > 1 ? `<span class="g-dim">${esc(msgs[0])}</span>` : ' '}\n<span class="${fresh ? 'rv rv-fast' : ''}">› ${esc(msgs[msgs.length - 1] || '')}</span>`;
+      m.scr.innerHTML = `${msgs.length > 1 ? logDim(msgs[0]) : ' '}\n${logHtml(msgs[msgs.length - 1] || '', fresh)}`;
     }
     const w = CITY_W[P.w], stars = Math.floor(P.heat), nt = !P.car && nearTalk(), nc = !P.car && cars.some(c => !c.dead && c.kind !== 'soc' && c.kind !== 'van' && dist(c, P) < 18);
     hud.innerHTML = `<span class="hud-hp ${P.hp <= 25 ? 'is-low' : ''}"><b>HP</b><i><s style="width:${Math.max(0, P.hp)}%"></s></i>${Math.max(0, Math.round(P.hp))}</span>`
@@ -2587,7 +2627,7 @@ function ciudad(T) {
         cols2(` ${dots('bajas')}${N(P.kills)}`, `${dots('misiones', 10)}${N(MI)}/${CITY_MISSIONS.length}`),
         cols2(` ${dots('criptos')}${N(P.cash)} ₿`, `${dots('factura', 10)}<b class="g-bad">−${lost} ₿</b>`),
         '',
-        ` <span class="g-ok">Consejo:</span> ${esc(lastFail >= 0 ? MTIPS[lastFail] : 'evita pelear rodeado: retrocede, usa el auto de escudo y deja que la vida se recupere.')}`,
+        tipCard(esc(lastFail >= 0 ? MTIPS[lastFail] : 'evita pelear rodeado: retrocede, usa el auto de escudo y deja que la vida se recupere.')),
         '',
         ' [Espacio] despertar en el hospital   [Esc] salir <span class="rv-cur"></span>',
       ].join('\n'), 80);
@@ -2607,7 +2647,7 @@ function ciudad(T) {
       cols2(` ${dots('bajas')}${N(P.kills)}`, `${dots('criptos', 10)}${N(P.cash)} ₿`),
       cols2(` ${dots('puntos')}<b class="g-me" data-n="${sc}">${sc}</b>`, `${dots('récord', 10)}${N(b)}`),
       '',
-      ' [c] seguir paseando con todo el arsenal   [r] empezar de cero   [esc] salir <span class="rv-cur"></span>',
+      ' [c] seguir paseando con todo el arsenal   [n] empezar de cero (borra el progreso)   [esc] salir <span class="rv-cur"></span>',
     ].join('\n'), 100);
   };
 
@@ -2638,7 +2678,7 @@ function ciudad(T) {
     if (state === 'dead') { if (['r', 'R', ' ', 'Enter', 'e', 'E'].includes(e.key)) { reset(); const h = door(9, 1); P.x = h.x + 30; P.y = h.y; say('Despiertas en el Hospital San Parche. La factura llegará por correo… cifrado.'); } return; }
     if (state === 'won') {
       if (e.key === 'c' || e.key === 'C') { P.own = P.own.map(() => true); P.ammo = P.ammo.map((a, i) => a + (CITY_W[i].ammo || 0)); persist(); state = 'play'; cv.hidden = hud.hidden = false; say('Paseo libre: la ciudad es tuya.'); }
-      if (e.key === 'r' || e.key === 'R') { store.set('city', '{}'); reset(false); }
+      if (e.key === 'n' || e.key === 'N') { store.set('city', '{}'); reset(false); }
       return;
     }
     if (state !== 'play') return;
@@ -2662,4 +2702,6 @@ function ciudad(T) {
 }
 
 const GAMES = { snake, crack, phish, dungeon, ciudad };
-export const run = (name, T) => GAMES[name](T);
+export const run = async (name, T) => {
+  do { T.restart = false; T.game = name; await GAMES[name](T); } while (T.restart && T.dlg.open);
+};

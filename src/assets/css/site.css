@@ -846,3 +846,49 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 .city-shop li em { grid-column: 1 / -1; font-style: normal; font-size: 11px; color: #8b95a8; }
 .hud-keys { flex-basis: 100%; color: #64748b; font-size: 11px; }
 .casino-show { margin: 4px 0; padding: 8px 10px; border: 1px solid #facc15; border-radius: 6px; background: #1c1407; color: #fde68a; font: 600 13px/1.4 var(--mono); white-space: pre; overflow-x: auto; }
+
+/* Juegos: botón «ayuda» translúcido, panel de controles y barra de «mantén R» */
+.game-help-btn { position: absolute; top: 14px; right: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 7px; border: 0; border-radius: 8px; background: rgba(8, 12, 22, .42); color: #e9fbef; font: 700 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px); isolation: isolate; transition: background .25s, transform .25s var(--ease-out); }
+/* borde de neón que recorre el botón como un escáner */
+.game-help-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; padding: 1.5px; border-radius: inherit; background: conic-gradient(from var(--ghb-ang), transparent 0 55%, #4ade80 72%, #22d3ee 84%, transparent 96%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ghb-spin 2.8s linear infinite; }
+/* pulso de radar alrededor del icono */
+.game-help-btn::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, #4ade80, transparent); opacity: .7; pointer-events: none; animation: ghb-scan 2.4s ease-in-out infinite; }
+.ghb-ico { display: grid; place-items: center; min-width: 22px; height: 20px; padding: 0 2px; border: 1px solid rgba(74, 222, 128, .55); border-radius: 5px; background: rgba(74, 222, 128, .12); color: #4ade80; font-size: 12px; text-shadow: 0 0 6px rgba(74, 222, 128, .8); transition: transform .45s var(--ease-out), background .25s; }
+.ghb-cur { width: 6px; height: 12px; margin-left: -3px; background: #4ade80; animation: ghb-blink 1s steps(1) infinite; }
+.ghb-txt { position: relative; text-shadow: 0 0 8px rgba(74, 222, 128, .55); }
+/* fallo de señal cada pocos segundos: dos copias desplazadas en cian y rosa */
+.ghb-txt::before, .ghb-txt::after { content: attr(data-t); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ghb-txt::before { color: #22d3ee; animation: ghb-glitch 4.2s steps(1) infinite; }
+.ghb-txt::after { color: #f472b6; animation: ghb-glitch 4.2s steps(1) .08s infinite reverse; }
+.game-help-btn:hover, .game-help-btn:focus-visible, .game-help-btn[aria-expanded="true"] { background: rgba(8, 12, 22, .72); transform: translateY(-1px); }
+.game-help-btn:hover .ghb-ico, .game-help-btn[aria-expanded="true"] .ghb-ico { background: #4ade80; color: #04120b; text-shadow: none; transform: rotate(-8deg) scale(1.08); }
+.game-help-btn:focus-visible { outline: 2px solid #4ade80; outline-offset: 2px; }
+@property --ghb-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes ghb-spin { to { --ghb-ang: 360deg; } }
+@keyframes ghb-scan { 0%, 100% { transform: scaleX(.2); opacity: .2; } 50% { transform: scaleX(1); opacity: .8; } }
+@keyframes ghb-blink { 50% { opacity: 0; } }
+@keyframes ghb-glitch { 0%, 90%, 100% { opacity: 0; transform: none; clip-path: none; } 91% { opacity: .9; transform: translate(-2px, -1px); clip-path: inset(0 0 58% 0); } 93% { opacity: .9; transform: translate(2px, 1px); clip-path: inset(42% 0 0 0); } 95% { opacity: .7; transform: translate(-1px, 0); clip-path: inset(20% 0 30% 0); } 96% { opacity: 0; } }
+.game-help:not([hidden]) { animation: ghp-in .28s var(--ease-out); }
+@keyframes ghp-in { from { opacity: 0; transform: translateY(-6px) scale(.97); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .game-help-btn::before, .game-help-btn::after, .ghb-cur, .ghb-txt::before, .ghb-txt::after, .game-help:not([hidden]) { animation: none; } }
+/* mientras se juega, la consola solo muestra el juego activo: la ventana queda arriba y no hay que desplazarse */
+.term.term-game .term-out > :not(.game), .term.term-game .term-out > .game.done { display: none; }
+.game-help { position: absolute; top: 48px; right: 16px; z-index: 3; max-width: min(420px, calc(100% - 12px)); padding: 12px 14px; border: 1px solid rgba(241, 244, 249, .2); border-radius: 10px; background: rgba(10, 14, 24, .72); color: #e6eaf2; font: 12px/1.5 var(--mono); backdrop-filter: blur(6px); cursor: pointer; }
+.game-help[hidden] { display: none; }
+.game-help b { display: block; margin-bottom: 6px; color: #4ade80; letter-spacing: .08em; text-transform: uppercase; }
+.game-help dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; }
+.game-help dt { color: #facc15; white-space: nowrap; }
+.game-help dd { margin: 0; color: #c7cede; }
+.game-help small { display: block; margin-top: 8px; color: #8b95a8; }
+.game-hold { position: absolute; left: 50%; top: 40%; z-index: 4; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 10px; background: rgba(10, 14, 24, .8); color: #f1f4f9; font: 13px/1.4 var(--mono); text-align: center; pointer-events: none; }
+.game-hold[hidden] { display: none; }
+.game-hold i { display: block; height: 4px; margin-top: 8px; border-radius: 2px; background: #f87171; width: 0; }
+.game-hold.on i { animation: hold-r 5s linear forwards; }
+@keyframes hold-r { to { width: 100%; } }
+
+/* Consejos: tarjeta sobria con icono, etiqueta y entrada suave */
+.g-tip { position: relative; display: block; margin: 8px 0; padding: 8px 12px 8px 40px; border: 1px solid rgba(74, 222, 128, .22); border-left: 3px solid #4ade80; border-radius: 8px; background: rgba(74, 222, 128, .06); color: #e6eaf2; font: 13px/1.5 var(--mono); white-space: normal; animation: tip-in .35s var(--ease-out) both; }
+.g-tip-ico { position: absolute; left: 11px; top: 9px; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid rgba(74, 222, 128, .6); border-radius: 5px; color: #4ade80; font-size: 11px; font-weight: 700; }
+.g-tip-lbl { display: block; margin-bottom: 1px; color: #4ade80; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .g-tip { animation: none; } }
