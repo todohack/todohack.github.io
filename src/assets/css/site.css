@@ -720,6 +720,15 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 .t-err { color: #fca5a5; }
 .t-ok { color: #4ade80; }
 .t-d { color: #8b95a8; }
+.t-perm { color: #4ade80; opacity: .75; }
+/* listado «ls -l» de juegos: columnas que se reacomodan en pantallas angostas */
+.t-ls { display: grid; grid-template-columns: 10.5ch 8ch 42ch auto; gap: 0 1.4ch; }
+.t-ls.t-err .t-perm, .t-ls.t-err b { color: #fca5a5; opacity: 1; }
+@media (max-width: 720px) {
+  .t-ls { grid-template-columns: 8ch minmax(0, 1fr); }
+  .t-ls .t-perm { display: none; }
+  .t-ls > .t-d { grid-column: 2; }
+}
 .t-n { color: #f2b33d; }
 .t-logo { color: #f2b33d; }
 .term-in { padding: 8px 16px 14px; }

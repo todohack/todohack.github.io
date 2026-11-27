@@ -630,13 +630,22 @@ atajos: ↑ ↓ historial · Tab autocompleta · Esc cierra
     },
     juegos: () => {
       const r = k => { try { return localStorage.getItem(k) || '—'; } catch (e) { return '—'; } };
-      print(`<b>snake</b>     el gusano que come paquetes          récord ${r('hs-snake')}
-<b>crack</b>     descifra la contraseña en 6 intentos  racha ${r('crack-racha')}
-<b>phish</b>     ¿phishing o legítimo? 8 casos         récord ${r('hs-phish')}/8
-<b>dungeon</b>   roguelike: baja 10 capas de la red profunda   récord ${r('hs-dungeon')}
-${gotFlags().length >= 5 ? `<b>ciudad</b>    PREMIO: Ciudad Zero-Day, mundo abierto con autos y misiones  récord ${r('hs-city')}` : `<span class="t-d">???       [bloqueado] consigue las 5 banderas del CTF (${gotFlags().length}/5)</span>`}
-Esc sale de cualquier juego · mantén R 5 s para reiniciar · botón «ayuda» con los controles.
-Tus récords, banderas y el progreso de la ciudad se guardan en este navegador.`);
+      const n = gotFlags().length;
+      // listado al estilo «ls -l»: el premio del CTF aparece cifrado y sin nombre hasta tener las 5 banderas
+      const row = (perm, name, desc, stat, cls = '') => `<span class="t-ls ${cls}"><span class="t-perm">${perm}</span><b>${name}</b><span>${desc}</span><span class="t-d">${stat}</span></span>`;
+      print([
+        `<span class="t-d">total ${n >= 5 ? 5 : 4}+?</span>`,
+        row('-rwxr-xr-x', 'snake', 'el gusano que come paquetes', `récord ${r('hs-snake')}`),
+        row('-rwxr-xr-x', 'crack', 'descifra la contraseña (6 intentos)', `racha ${r('crack-racha')}`),
+        row('-rwxr-xr-x', 'phish', '¿phishing o legítimo? 8 casos', `récord ${r('hs-phish')}/8`),
+        row('-rwxr-xr-x', 'dungeon', 'baja 10 capas de la red profunda', `récord ${r('hs-dungeon')}`),
+        n >= 5
+          ? row('-rwsr-x---', 'ciudad', 'PREMIO del CTF · mundo abierto', `récord ${r('hs-city')}`)
+          : row('----------', '▒'.repeat(7), 'permiso denegado · cifrado con 5 banderas', `[${'■'.repeat(n)}${'□'.repeat(5 - n)}] ${n}/5`, 't-err'),
+        '',
+        `<span class="t-d">[*]</span> Esc sale · mantén <b>R</b> 5 s reinicia · botón <b>ayuda</b> = controles`,
+        `<span class="t-d">[+] estado persistido en localStorage · solo en este equipo</span>`,
+      ].join('\n'));
     },
     snake: () => game('snake'), crack: () => game('crack'), phish: () => game('phish'), dungeon: () => game('dungeon'),
     // Premio del CTF: solo se abre con las 5 banderas
@@ -674,7 +683,7 @@ Recuerda: escanear equipos ajenos sin permiso es delito. En tu laboratorio, todo
       const got = gotFlags(), txt = flagTxt();
       const rows = Object.values(FLAG_NAMES).map(n => got.includes(n) ? `<span class="t-ok">[✓]</span> ${n}  <b>${escH(txt[n] || '(capturada)')}</b>` : `[ ] ${n}`);
       const done = (k, label) => `${lsGet(k) ? '<span class="t-ok">[✓]</span>' : '[ ]'} ${label}`;
-      print(`banderas: ${got.length}/5\n${rows.join('\n')}${got.length < 5 ? '\npista: escribe <b>secretos</b>' : ''}\n\nlogros:\n${done('dungeon-win', 'terminaste La red profunda (dungeon)')}\n${done('city-win', 'terminaste Ciudad Zero-Day (ciudad)')}\nrécords: snake ${lsGet('hs-snake') || '—'} · phish ${lsGet('hs-phish') || '—'}/8 · dungeon ${lsGet('hs-dungeon') || '—'} · ciudad ${lsGet('hs-city') || '—'} · racha crack ${lsGet('crack-racha') || '—'}\n<span class="t-d">todo se guarda en este navegador (localStorage)</span>`);
+      print(`banderas: ${got.length}/5\n${rows.join('\n')}${got.length < 5 ? '\npista: escribe <b>secretos</b>' : ''}\n\nlogros:\n${done('dungeon-win', 'terminaste La red profunda (dungeon)')}\n${got.length >= 5 ? done('city-win', 'terminaste Ciudad Zero-Day (ciudad)') : '[?] logro oculto ' + '▒'.repeat(10)}\nrécords: snake ${lsGet('hs-snake') || '—'} · phish ${lsGet('hs-phish') || '—'}/8 · dungeon ${lsGet('hs-dungeon') || '—'}${got.length >= 5 ? ` · ciudad ${lsGet('hs-city') || '—'}` : ''} · racha crack ${lsGet('crack-racha') || '—'}\n<span class="t-d">todo se guarda en este navegador (localStorage)</span>`);
     },
     submit: async a => {
       const f = (a || '').trim();
