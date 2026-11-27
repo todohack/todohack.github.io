@@ -1154,6 +1154,9 @@ function dungeon(T) {
     state = 'won'; cv.hidden = hud.hidden = true;
     const sc = score(true), b = best('hs-dungeon', sc);
     store.set('dungeon-win', '1');
+    // la bandera del final queda guardada sola: se consulta con «flags» en la terminal
+    const FLAG5 = atob('RkxBR3tyZXlfZGVfbGFfcmVkX3Byb2Z1bmRhfQ=='), F5 = 'la red profunda';
+    try { const got = JSON.parse(store.get('flags')) || []; if (!got.includes(F5)) got.push(F5); store.set('flags', JSON.stringify(got)); store.set('flags-txt', JSON.stringify({ ...(JSON.parse(store.get('flags-txt')) || {}), [F5]: FLAG5 })); } catch (e) {}
     reveal(m.scr, [
       '<span class="g-ok">[ OK ]</span> clave maestra verificada',
       '<span class="g-ok">[ OK ]</span> rescates cancelados en 10 capas',
@@ -1167,8 +1170,8 @@ function dungeon(T) {
       ` ${dots('armadura')}<b class="g-item">${esc(gearTxt(P.a))}</b>`,
       cols2(` ${dots('puntos')}<b class="g-me" data-n="${sc}">${sc}</b>`, `${dots('récord', 9)}${N(b)}`),
       '',
-      ` Tu recompensa: <b class="g-boss rv-blink">${atob('RkxBR3tyZXlfZGVfbGFfcmVkX3Byb2Z1bmRhfQ==')}</b>`,
-      ' <span class="g-dim">(guárdala y escríbela con «submit» en la terminal)</span>',
+      ` Tu recompensa: <b class="g-boss rv-blink">${FLAG5}</b>`,
+      ' <span class="g-dim">(ya quedó guardada en tus banderas: escribe «flags» en la terminal)</span>',
       '',
       ' [Espacio] jugar otra vez   [Esc] salir <span class="rv-cur"></span>',
     ].join('\n'), 110);

@@ -450,6 +450,9 @@ const FLAG_NAMES = {
   '5105eba6726eb985c2d9629e132bf677b9fbe608c537fd06de3564a80257be6e': 'la red profunda',
 };
 const gotFlags = () => { try { return JSON.parse(localStorage.getItem('flags')) || []; } catch (e) { return []; } };
+// Texto de cada bandera capturada, para poder consultarla después con «flags»
+const flagTxt = () => { try { return JSON.parse(localStorage.getItem('flags-txt')) || {}; } catch (e) { return {}; } };
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const HIDDEN = {
   '.secreto': 'Si lees esto, ya vas bien.\nHay 5 banderas con formato FLAG{…}:\n  1. donde hablan los navegadores cuando nadie los mira (F12)\n  2. en el código fuente de cualquier página\n  3. en el archivo que leen los robots de los buscadores\n  4. en el historial de alguien descuidado\n  5. al final de la red profunda (escribe dungeon)\nCuando tengas una: submit FLAG{…}',
   '.bash_history': 'ls -la\ncd /var/www\nnano config.php\ngit push --force   # perdón, equipo\necho RkxBR3tiYXNlNjRfbm9fZXNfY2lmcmFkb30= | base64 -d\nrm -rf node_modules\nhistory -c   # se me olvidó ejecutar esto',
@@ -668,8 +671,10 @@ Recuerda: escanear equipos ajenos sin permiso es delito. En tu laboratorio, todo
       } catch (e) { return print('base64: entrada no válida', 't-err'); }
     },
     flags: () => {
-      const got = gotFlags();
-      print(`banderas: ${got.length}/5\n${Object.values(FLAG_NAMES).map(n => `${got.includes(n) ? '<span class="t-ok">[✓]</span>' : '[ ]'} ${n}`).join('\n')}${got.length < 5 ? '\npista: escribe <b>secretos</b>' : ''}`);
+      const got = gotFlags(), txt = flagTxt();
+      const rows = Object.values(FLAG_NAMES).map(n => got.includes(n) ? `<span class="t-ok">[✓]</span> ${n}  <b>${escH(txt[n] || '(capturada)')}</b>` : `[ ] ${n}`);
+      const done = (k, label) => `${lsGet(k) ? '<span class="t-ok">[✓]</span>' : '[ ]'} ${label}`;
+      print(`banderas: ${got.length}/5\n${rows.join('\n')}${got.length < 5 ? '\npista: escribe <b>secretos</b>' : ''}\n\nlogros:\n${done('dungeon-win', 'terminaste La red profunda (dungeon)')}\n${done('city-win', 'terminaste Ciudad Zero-Day (ciudad)')}\nrécords: snake ${lsGet('hs-snake') || '—'} · phish ${lsGet('hs-phish') || '—'}/8 · dungeon ${lsGet('hs-dungeon') || '—'} · ciudad ${lsGet('hs-city') || '—'} · racha crack ${lsGet('crack-racha') || '—'}\n<span class="t-d">todo se guarda en este navegador (localStorage)</span>`);
     },
     submit: async a => {
       const f = (a || '').trim();
@@ -679,9 +684,9 @@ Recuerda: escanear equipos ajenos sin permiso es delito. En tu laboratorio, todo
       const name = FLAG_NAMES[hex];
       if (!name) return print('Bandera incorrecta. Revisa mayúsculas y llaves.', 't-err');
       const got = gotFlags();
-      if (got.includes(name)) return print(`Ya tenías «${name}».`);
+      if (got.includes(name)) { try { localStorage.setItem('flags-txt', JSON.stringify({ ...flagTxt(), [name]: f })); } catch (e) {} return print(`Ya tenías «${name}».`); }
       got.push(name);
-      try { localStorage.setItem('flags', JSON.stringify(got)); } catch (e) {}
+      try { localStorage.setItem('flags', JSON.stringify(got)); localStorage.setItem('flags-txt', JSON.stringify({ ...flagTxt(), [name]: f })); } catch (e) {}
       print(`<b>¡Bandera válida!</b> «${name}» · ${got.length}/5`, 't-ok');
       if (got.length === 5) { print('Las tienes todas. Eres de los que leen el código fuente: así empieza todo hacker de verdad. 🏁', 't-ok'); print('PREMIO DESBLOQUEADO: <b>Ciudad Zero-Day</b>, un mundo abierto con autos, armas y misiones. Escribe <b>ciudad</b>.', 't-ok'); setRoot(true); }
     },
