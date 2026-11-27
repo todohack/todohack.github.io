@@ -1016,6 +1016,61 @@ S['descargas-falsas-anuncios-hoy'] = {
   },
 };
 
+S['1password-cuenta-github-empleado'] = {
+  inks: [INK.blue, INK.yellow, INK.red],
+  m: { kicker: 'CASO 24 — IDENTIDAD', lines: ['1 cuenta'], size: 170, y: 340, sub: ['de GitHub abrió los servidores', '1Password · noviembre de 2026'] },
+  art() {
+    // una bóveda cerrada (a salvo) y, al lado, una pila de sobres con correos que sí salieron
+    const vx = 820, vy = 170, vw = 340, vh = 420;
+    let blu = rect(vx, vy, vw, vh, 'rx="18"') + `<circle cx="${vx + vw / 2}" cy="${vy + vh / 2}" r="90" fill="${PAPER}" stroke="none"/>` + `<circle cx="${vx + vw / 2}" cy="${vy + vh / 2}" r="60" fill="none" stroke-width="10"/>`;
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; blu += `<path d="M${f(vx + vw / 2 + Math.cos(a) * 30)} ${f(vy + vh / 2 + Math.sin(a) * 30)} L${f(vx + vw / 2 + Math.cos(a) * 60)} ${f(vy + vh / 2 + Math.sin(a) * 60)}" stroke-width="8"/>`; }
+    blu += T(vx + vw / 2, vy + vh + 50, 20, 'BÓVEDAS: A SALVO', { mono: true, a: 'middle', w: 700, ls: 1.5 });
+    let red = '';
+    for (let i = 0; i < 5; i++) { const x = 1220 + (i % 2) * 30, y = 200 + i * 90; red += rect(x, y, 200, 120, 'rx="6"') + `<path d="M${x} ${y} L${x + 100} ${y + 60} L${x + 200} ${y}" fill="none" stroke="${PAPER}" stroke-width="5"/>`; }
+    red += T(1330, 760, 20, 'CORREOS: EXPUESTOS', { mono: true, a: 'middle', w: 700, ls: 1.5 });
+    const yel = halftone(1180, 160, 320, 640, 12, (x, y) => .3 + fbm(x / 120, y / 120) * .3, 30);
+    return ink(INK.yellow, yel, .8) + ink(INK.blue, blu, .88) + ink(INK.red, red, .95);
+  },
+};
+
+S['drupal-instalador-reinstalar-sitios'] = {
+  inks: [INK.teal, INK.yellow, INK.red],
+  m: { kicker: 'CASO 25 — VULNERABILIDADES', lines: ['install', '.php'], size: 150, y: 290, sub: ['Drupal · atacado en un día', 'CVE-2026-132165'] },
+  art() {
+    // ventana del navegador mostrando el asistente de instalación sobre un sitio que ya existía
+    const x = 800, y = 120, w = 640, h = 620;
+    let tea = frame(x, y, w, h, 5, 'rx="14"') + rect(x, y, w, 56, 'rx="14"') + `<circle cx="${x + 30}" cy="${y + 28}" r="9" fill="${PAPER}" stroke="none"/><circle cx="${x + 58}" cy="${y + 28}" r="9" fill="${PAPER}" stroke="none"/>`;
+    tea += T(x + 100, y + 37, 20, 'tusitio.com/core/install.php', { mono: true, w: 700, raw: true }).replace('<text ', `<text fill="${PAPER}" `);
+    for (const yy of [110, 160, 560]) tea += rect(x + 40, y + yy, w - 80 - (yy % 3) * 40, 18, 'rx="9"');
+    let red = rect(x + 90, y + 220, w - 180, 300, 'rx="12"');
+    red += T(x + w / 2, y + 310, 34, 'Instalar Drupal', { a: 'middle' }).replace('<text ', `<text fill="${PAPER}" `);
+    red += T(x + w / 2, y + 370, 20, 'el sitio actual será reemplazado', { mono: true, a: 'middle', raw: true }).replace('<text ', `<text fill="${PAPER}" `);
+    red += rect(x + w / 2 - 110, y + 420, 220, 60, `rx="10" fill="${PAPER}"`);
+    red += T(x + w / 2, y + 460, 22, 'CONTINUAR', { mono: true, a: 'middle', w: 700, raw: true });
+    const yel = halftone(x + 40, y + 180, w - 80, 380, 12, (xx, yy) => .8 - Math.hypot(xx - x - w / 2, yy - y - 370) / 320, 25);
+    return ink(INK.yellow, yel, .82) + ink(INK.teal, tea, .86) + ink(INK.red, red, .95);
+  },
+};
+
+S['windows-parche-ntlm-autenticacion'] = {
+  inks: [INK.federal, INK.yellow, INK.red],
+  m: { kicker: 'CASO 26 — PARCHEO', lines: ['NTLM'], size: 210, y: 340, sub: ['el parche que rompió accesos', 'Windows · noviembre de 2026'] },
+  art() {
+    // un candado (parche aplicado) y una fila de usuarios: algunos ya no pueden entrar
+    let fed = '', red = '', yel = '';
+    const lx = 1080, ly = 150;
+    fed += rect(lx - 90, ly + 60, 180, 140, 'rx="14"') + `<path d="M${lx - 55} ${ly + 60} v-40 a55 55 0 0 1 110 0 v40" fill="none" stroke-width="18"/>`;
+    fed += T(lx, ly + 150, 28, 'KB', { mono: true, a: 'middle', w: 700, raw: true }).replace('<text ', `<text fill="${PAPER}" `);
+    for (let i = 0; i < 6; i++) {
+      const x = 840 + i * 110, y = 520, bad = i === 1 || i === 3 || i === 4;
+      const u = `<circle cx="${x + 40}" cy="${y}" r="30" stroke="none"/>` + `<path d="M${x} ${y + 110} a40 50 0 0 1 80 0z" stroke="none"/>`;
+      if (bad) red += u + `<path d="M${x + 10} ${y + 140} l60 40 M${x + 70} ${y + 140} l-60 40" stroke-width="7"/>`; else fed += u + `<path d="M${x + 15} ${y + 160} l15 15 l30 -30" fill="none" stroke-width="7"/>`;
+    }
+    yel += halftone(820, 440, 680, 340, 12, (x, y) => .25 + fbm(x / 120, y / 120) * .3, 30);
+    return ink(INK.yellow, yel, .8) + ink(INK.federal, fed, .88) + ink(INK.red, red, .95);
+  },
+};
+
 const META = {
   'Primer-Post': ['2024-08-18', '#PRESENTACIÓN', 'N.º 00'], 'Kali-Linux-para-Hackers': ['2024-08-22', '#LABORATORIO', 'LAB 01'], 'Virtualizadores': ['2024-08-26', '#VIRTUALIZACIÓN', 'LAB 02'],
   'deepseek-base-de-datos-expuesta': ['2025-02-01', 'T1595 · T1530', 'CASO 01'], 'bybit-robo-1500-millones': ['2025-02-26', 'T1195 · T1565', 'CASO 02'], 'ms-coop-llamada-mesa-de-ayuda': ['2025-05-09', 'T1656 · T1078', 'CASO 03'],
@@ -1023,7 +1078,7 @@ const META = {
   'collins-aerospace-aeropuertos': ['2025-09-25', 'T1486', 'CASO 07'], 'f5-codigo-big-ip-robado': ['2025-10-19', 'T1195.002 · T1190', 'CASO 08'], 'jaguar-land-rover-ciberataque': ['2025-10-24', 'T1486 · T1489', 'CASO 09'],
   'espionaje-dirigido-por-ia': ['2025-11-17', 'IA · APT', 'CASO 10'], 'stryker-equipos-borrados': ['2026-03-15', 'T1485 · T1561', 'CASO 11'], 'trivy-escaner-envenenado': ['2026-03-24', 'T1195.002 · T1552', 'CASO 12'],
   'canvas-shinyhunters-escuelas': ['2026-05-11', 'T1567 · T1491', 'CASO 13'], 'chatbot-meta-cuentas-instagram': ['2026-06-04', 'T1656 · T1098', 'CASO 14'],
-  'nmap-desde-cero': ['2024-10-14', '#LABORATORIO', 'LAB 03'], 'certificacion-ehca-hacking-etico': ['2026-10-12', '#CERTIFICACIONES', 'CERT 01'], 'pmj-pentester-mentor-junior': ['2026-10-19', '#CERTIFICACIONES', 'CERT 04'], 'iso-27001-auditor-interno': ['2026-11-02', '#CERTIFICACIONES', 'CERT 05'], 'ley-8968-proteccion-datos-costa-rica': ['2026-11-02', '#PRIVACIDAD', 'CERT 06'], 'maquinas-pmj-pentesting': ['2026-11-03', '#LABORATORIO', 'LAB 08'], 'comptia-security-plus-en-que-consiste': ['2026-11-03', '#CERTIFICACIONES', 'GUÍA'], 'octubre-negro-2026': ['2026-11-03', '#VULNERABILIDADES', 'CASO 16'], 'microsoft-authenticator-authmask': ['2026-11-03', '#IDENTIDAD', 'CASO 17'], 'caida-microsoft-365-noviembre': ['2026-11-17', '#RESILIENCIA', 'CASO 18'], 'faa-router-despegues-detenidos': ['2026-11-17', '#RESILIENCIA', 'CASO 19'], 'restaurantes-falsos-apps-de-comida': ['2026-11-17', '#FRAUDE', 'CASO 20'], 'optimizely-codigo-malicioso-178-sitios': ['2026-11-20', '#CADENA DE SUMINISTRO', 'CASO 21'], 'rakuten-datos-reales-en-pruebas': ['2026-11-20', '#PRIVACIDAD', 'CASO 22'], 'bulo-apagon-17-noviembre': ['2026-11-20', '#DESINFORMACIÓN', 'CASO 23'], 'efecto-mariposa-brain-1986': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 01'], 'efecto-mariposa-gusano-morris': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 02'], 'efecto-mariposa-iloveyou': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 03'], 'efecto-mariposa-blaster-patch-tuesday': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 04'], 'efecto-mariposa-stuxnet': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 05'], 'shareware-bbs-disquetes-infeccion': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'RETRO 06'], 'portales-descarga-adware-instaladores': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'RETRO 07'], 'descargas-falsas-anuncios-hoy': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'GUÍA'], 'cisco-ccna-redes': ['2026-09-14', '#CERTIFICACIONES', 'CERT 02'], 'azure-fundamentals-az-900': ['2026-08-10', '#CERTIFICACIONES', 'CERT 03'], 'wireshark-tu-primera-captura': ['2024-11-18', '#LABORATORIO', 'LAB 05'], 'contrasenas-2fa-y-passkeys': ['2025-01-20', '#IDENTIDAD', 'LAB 06'], 'es-phishing-lee-las-cabeceras': ['2025-04-07', '#PHISHING', 'LAB 07'], 'php2shell-rce-en-php': ['2026-10-27', 'T1190', 'CASO 15'], 'asegura-tu-cuenta-de-azure': ['2025-06-23', '#AZURE · #IDENTIDAD', 'LAB 04'],
+  'nmap-desde-cero': ['2024-10-14', '#LABORATORIO', 'LAB 03'], 'certificacion-ehca-hacking-etico': ['2026-10-12', '#CERTIFICACIONES', 'CERT 01'], 'pmj-pentester-mentor-junior': ['2026-10-19', '#CERTIFICACIONES', 'CERT 04'], 'iso-27001-auditor-interno': ['2026-11-02', '#CERTIFICACIONES', 'CERT 05'], 'ley-8968-proteccion-datos-costa-rica': ['2026-11-02', '#PRIVACIDAD', 'CERT 06'], 'maquinas-pmj-pentesting': ['2026-11-03', '#LABORATORIO', 'LAB 08'], 'comptia-security-plus-en-que-consiste': ['2026-11-03', '#CERTIFICACIONES', 'GUÍA'], 'octubre-negro-2026': ['2026-11-03', '#VULNERABILIDADES', 'CASO 16'], 'microsoft-authenticator-authmask': ['2026-11-03', '#IDENTIDAD', 'CASO 17'], 'caida-microsoft-365-noviembre': ['2026-11-17', '#RESILIENCIA', 'CASO 18'], 'faa-router-despegues-detenidos': ['2026-11-17', '#RESILIENCIA', 'CASO 19'], 'restaurantes-falsos-apps-de-comida': ['2026-11-17', '#FRAUDE', 'CASO 20'], 'optimizely-codigo-malicioso-178-sitios': ['2026-11-20', '#CADENA DE SUMINISTRO', 'CASO 21'], 'rakuten-datos-reales-en-pruebas': ['2026-11-20', '#PRIVACIDAD', 'CASO 22'], 'bulo-apagon-17-noviembre': ['2026-11-20', '#DESINFORMACIÓN', 'CASO 23'], 'efecto-mariposa-brain-1986': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 01'], 'efecto-mariposa-gusano-morris': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 02'], 'efecto-mariposa-iloveyou': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 03'], 'efecto-mariposa-blaster-patch-tuesday': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 04'], 'efecto-mariposa-stuxnet': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 05'], 'shareware-bbs-disquetes-infeccion': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'RETRO 06'], 'portales-descarga-adware-instaladores': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'RETRO 07'], 'descargas-falsas-anuncios-hoy': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'GUÍA'], '1password-cuenta-github-empleado': ['2026-11-26', '#IDENTIDAD', 'CASO 24'], 'drupal-instalador-reinstalar-sitios': ['2026-11-26', '#VULNERABILIDADES', 'CASO 25'], 'windows-parche-ntlm-autenticacion': ['2026-11-26', '#PARCHEO', 'CASO 26'], 'cisco-ccna-redes': ['2026-09-14', '#CERTIFICACIONES', 'CERT 02'], 'azure-fundamentals-az-900': ['2026-08-10', '#CERTIFICACIONES', 'CERT 03'], 'wireshark-tu-primera-captura': ['2024-11-18', '#LABORATORIO', 'LAB 05'], 'contrasenas-2fa-y-passkeys': ['2025-01-20', '#IDENTIDAD', 'LAB 06'], 'es-phishing-lee-las-cabeceras': ['2025-04-07', '#PHISHING', 'LAB 07'], 'php2shell-rce-en-php': ['2026-10-27', 'T1190', 'CASO 15'], 'asegura-tu-cuenta-de-azure': ['2025-06-23', '#AZURE · #IDENTIDAD', 'LAB 04'],
 };
 
 // número de serie = orden cronológico dentro de LAB/CASO/CERT; fecha = la del archivo del post
