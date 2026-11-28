@@ -236,7 +236,7 @@ ${post ? `<meta property="article:published_time" content="${post.date.toISOStri
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1522" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<script>/* Tema antes del primer pintado para evitar parpadeo */document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(!e.viewTransition||!e.viewTransition.types)return;var T=['glitch','crt','decrypt','terminal','rain','blinds','radar','packet','signal','firewall'],i=Math.random()*T.length|0;try{if(sessionStorage.getItem('vt')===T[i])i=(i+1)%T.length;sessionStorage.setItem('vt',T[i])}catch(x){}e.viewTransition.types.add(T[i])});try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>/* Tema antes del primer pintado para evitar parpadeo */document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(!e.viewTransition||!e.viewTransition.types)return;var T=['glitch','crt','decrypt','terminal','rain','blinds','radar','packet','signal','firewall'],i=Math.random()*T.length|0;try{if(sessionStorage.getItem('vt')===T[i])i=(i+1)%T.length;sessionStorage.setItem('vt',T[i])}catch(x){}e.viewTransition.types.add(T[i])});try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;var s=localStorage.getItem('skin');if(s)document.documentElement.dataset.skin=s}catch(e){}</script>
 <link rel="icon" href="/assets/img/favicon/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="/feed.xml">

@@ -479,11 +479,12 @@ const cases = () => casesP || (casesP = fetch('/terminal.json').then(r => r.json
 
 // ---------- Modo root: Konami (↑↑↓↓←→←→BA) o el comando «root». Fósforo verde y líneas de barrido ----------
 const setRoot = on => {
+  if (on) setSkin(null);
   root.classList.toggle('root-mode', on);
   if (on && root.dataset.theme !== 'dark') toggle.click();
   try { on ? sessionStorage.setItem('root', '1') : sessionStorage.removeItem('root'); } catch (e) {}
 };
-try { if (sessionStorage.getItem('root')) root.classList.add('root-mode'); } catch (e) {}
+try { if (sessionStorage.getItem('root') && !root.dataset.skin) root.classList.add('root-mode'); } catch (e) {}
 {
   const K = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
   let k = 0;
@@ -494,20 +495,54 @@ try { if (sessionStorage.getItem('root')) root.classList.add('root-mode'); } cat
   });
 }
 
+// ---------- Temas ocultos: cada uno se descubre escribiendo su palabra en cualquier página, o con «tema» en la terminal ----------
+const SKINS = {
+  ambar: { n: 'Fósforo ámbar', d: 'monitor CRT de los 80 · de día, papel continuo de impresora', h: 'el color del fósforo de las terminales viejas' },
+  vapor: { n: 'Vaporwave', d: 'sol rayado y pastel de los 90', h: 'una estética que suena a casete y a centro comercial vacío' },
+  plano: { n: 'Plano técnico', d: 'cuadrícula de ingeniería y cajetín', h: 'en lo que dibujas un edificio antes de construirlo' },
+  noir: { n: 'Cine negro', d: 'grano de película, persianas y titulares con serifa', h: 'el género de los detectives con gabardina, en francés' },
+  bios: { n: 'BIOS', d: 'pantalla de arranque azul · de día, escritorio clásico', h: 'lo primero que ve tu computadora al encenderse' },
+  onion: { n: 'Red cebolla', d: 'capas y capas, como el enrutamiento que protege el anonimato', h: 'una verdura con capas que da nombre a una red anónima, en inglés' },
+  aurora: { n: 'Aurora', d: 'luz boreal de noche · de día, nieve', h: 'luces que bailan en el cielo del polo' },
+  selva: { n: 'Pura vida', d: 'luciérnagas en la selva · de día, sombra de hojas', h: 'el saludo más tico que existe' },
+  arenal: { n: 'Arenal', d: 'lava y brasas · de día, volcán con fumarola', h: 'el volcán más famoso de Costa Rica' },
+  pixel: { n: 'Pantalla 8-bit', d: 'cuatro tonos de verde y rejilla de píxeles', h: 'la unidad más pequeña de una imagen' },
+};
+// la palabra secreta es el propio id, salvo la selva
+const SKIN_WORD = { ...Object.fromEntries(Object.keys(SKINS).map(k => [k, k])), selva: 'puravida' };
+const skinsFound = () => { try { return JSON.parse(localStorage.getItem('skins')) || []; } catch (e) { return []; } };
+function setSkin(id) {
+  if (id && !SKINS[id]) return;
+  if (id) {
+    // un disfraz a la vez
+    root.classList.remove('neon-mode', 'root-mode');
+    try { sessionStorage.removeItem('neon'); sessionStorage.removeItem('root'); } catch (e) {}
+    root.dataset.skin = id;
+    const f = skinsFound(); if (!f.includes(id)) f.push(id);
+    try { localStorage.setItem('skin', id); localStorage.setItem('skins', JSON.stringify(f)); } catch (e) {}
+  } else {
+    delete root.dataset.skin;
+    try { localStorage.removeItem('skin'); } catch (e) {}
+  }
+}
+
 // ---------- Modo neón (atardecer de los 80, rosa y cian): escribir NEONCITY en cualquier parte o el comando «neon» ----------
 const setNeon = on => {
-  if (on) setRoot(false); // un disfraz a la vez
+  if (on) { setRoot(false); setSkin(null); } // un disfraz a la vez
   root.classList.toggle('neon-mode', on);
   if (on && root.dataset.theme !== 'dark') toggle.click();
   try { on ? sessionStorage.setItem('neon', '1') : sessionStorage.removeItem('neon'); } catch (e) {}
 };
-try { if (sessionStorage.getItem('neon')) root.classList.add('neon-mode'); } catch (e) {}
+try { if (sessionStorage.getItem('neon') && !root.dataset.skin) root.classList.add('neon-mode'); } catch (e) {}
+if (root.dataset.skin && !SKINS[root.dataset.skin]) setSkin(null);
 {
   let typed = '';
   addEventListener('keydown', e => {
     if (e.key.length !== 1 || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
     typed = (typed + e.key.toLowerCase()).slice(-8);
-    if (typed === 'neoncity') { typed = ''; const on = !root.classList.contains('neon-mode'); setNeon(on); toast(on ? 'TRUCO ACTIVADO · modo neón' : 'Truco desactivado'); }
+    if (typed === 'neoncity') { typed = ''; const on = !root.classList.contains('neon-mode'); setNeon(on); toast(on ? 'TRUCO ACTIVADO · modo neón' : 'Truco desactivado'); return; }
+    const hit = Object.keys(SKIN_WORD).find(k => typed.endsWith(SKIN_WORD[k]));
+    if (hit) { typed = ''; const on = root.dataset.skin !== hit; const fresh = !skinsFound().includes(hit); setSkin(on ? hit : null); toast(on ? `${fresh ? 'TEMA OCULTO DESCUBIERTO' : 'Tema'} · ${SKINS[hit].n}` : 'Tema oculto desactivado'); }
   });
 }
 
@@ -559,6 +594,7 @@ function buildTerm() {
   <b>theme</b> [claro|oscuro]  <b>matrix</b>  <b>root</b>  <b>hack</b>
   <b>juegos</b>           minijuegos y un roguelike
   <b>flags</b>            tus banderas del CTF · <b>submit</b> FLAG{…}
+  <b>temas</b>            temas ocultos de la página · <b>tema</b> &lt;nombre&gt;
   <b>clear</b>  <b>exit</b>
 atajos: ↑ ↓ historial · Tab autocompleta · Esc cierra
 (hay comandos que no salen en esta lista)`),
@@ -617,6 +653,22 @@ atajos: ↑ ↓ historial · Tab autocompleta · Esc cierra
       print(`tema: ${want === 'dark' ? 'oscuro' : 'claro'}`);
     },
     matrix: () => { const on = root.classList.toggle('matrix-boost'); print(on ? 'matrix: al máximo. Mira el menú.' : 'matrix: de vuelta a la lluvia tenue.'); },
+    temas: () => {
+      const f = skinsFound(), cur = root.dataset.skin;
+      const rows = Object.entries(SKINS).map(([k, s]) => f.includes(k)
+        ? `${cur === k ? '<span class="t-ok">[●]</span>' : '<span class="t-ok">[✓]</span>'} <b>${k.padEnd(7)}</b> ${s.n} · <span class="t-d">${s.d}</span>`
+        : `<span class="t-d">[ ] ${'▒'.repeat(7)} pista: ${s.h}</span>`);
+      print(`temas ocultos: ${f.length}/${Object.keys(SKINS).length}\n${rows.join('\n')}\n\n<span class="t-d">[*] escribe la palabra en cualquier página (fuera de un campo de texto) o usa <b>tema &lt;nombre&gt;</b> · <b>tema off</b> vuelve al normal · el botón de sol/luna cambia entre la versión clara y la oscura</span>`);
+    },
+    tema: a => {
+      const id = (a || '').trim().toLowerCase();
+      if (!id) return C.temas();
+      if (['off', 'normal', 'ninguno'].includes(id)) { setSkin(null); return print('Tema oculto desactivado.'); }
+      const k = SKINS[id] ? id : Object.keys(SKIN_WORD).find(x => SKIN_WORD[x] === id);
+      if (!k) return print(`tema: «${escH(id)}» no existe. Escribe <b>temas</b> para ver las pistas.`, 't-err');
+      const fresh = !skinsFound().includes(k); setSkin(k);
+      print(`${fresh ? '<b>¡Tema oculto descubierto!</b> ' : ''}Tema «${SKINS[k].n}» activado. Prueba el botón de sol/luna para ver su otra cara.`, 't-ok');
+    },
     neon: () => { const on = !root.classList.contains('neon-mode'); setNeon(on); print(on ? 'TRUCO ACTIVADO · modo neón. Pista: escribir NEONCITY en cualquier página hace lo mismo.' : 'Modo neón apagado.'); },
     root: () => { const on = !root.classList.contains('root-mode'); if (on) setNeon(false); setRoot(on); print(on ? '# acceso root concedido. Pista: ↑↑↓↓←→←→BA hace lo mismo.' : '$ de vuelta a usuario normal.'); },
     sudo: a => /sandwich|sándwich/.test(a || '') ? print('Vale. 🥪') : print('[sudo] contraseña para visitante: ********\nvisitante no está en el archivo sudoers. Este incidente será reportado. (Es broma.)', 't-err'),
@@ -713,7 +765,7 @@ Recuerda: escanear equipos ajenos sin permiso es delito. En tu laboratorio, todo
     clear: () => { out.textContent = ''; },
     exit: () => dlg.close(),
   };
-  Object.assign(C, { city: C.ciudad, rampage: C.ciudad, dir: C.ls, ll: C.ls, man: C.help, cls: C.clear, quit: C.exit, games: C.juegos, gusano: C.snake, mazmorra: C.dungeon, roguelike: C.dungeon, descifra: C.crack, coffee: C.cafe, hello: C.hola, secret: C.secretos, banderas: C.flags });
+  Object.assign(C, { themes: C.temas, skin: C.tema, city: C.ciudad, rampage: C.ciudad, dir: C.ls, ll: C.ls, man: C.help, cls: C.clear, quit: C.exit, games: C.juegos, gusano: C.snake, mazmorra: C.dungeon, roguelike: C.dungeon, descifra: C.crack, coffee: C.cafe, hello: C.hola, secret: C.secretos, banderas: C.flags });
   const run = async line => {
     print(`<span class="term-ps">visitante@todohack:~$</span> ${escH(line)}`, 't-cmd');
     if (!line) return;
