@@ -826,6 +826,39 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 :root.neon-mode .matrix { filter: hue-rotate(170deg) saturate(2.2) brightness(1.2); }
 :root.neon-mode .progress { background: linear-gradient(90deg, #3ee8ff, #ff3fc8); box-shadow: 0 0 10px #ff3fc8; }
 :root.neon-mode ::selection { background: rgba(255, 63, 200, .45); color: #fff; }
+/* Modo neón + tema claro: la ciudad de día. Arena, mar turquesa, rosa flamenco y sol de atardecer */
+:root.neon-mode[data-theme="light"] {
+  --bg: #fff6ea; --surface: #ffeedd; --raised: #fffaf3; --line: #f5cdb4; --text: #4a2f45; --ink: #2b1236; --muted: #8f6a7d;
+  --accent: #ff3d8b; --accent-hover: #e42f7a; --accent-soft: #ffe0ec; --dot: #00b8c4; --amber: #ff7a3d; --amber-bg: #ffeede;
+  --link: #008c99; --code-bg: #fff1e2;
+}
+/* cielo con sol abajo a la derecha y una franja de mar con olas al pie de la pantalla */
+:root.neon-mode[data-theme="light"] body {
+  background:
+    radial-gradient(38vmax 38vmax at 92% 108%, rgba(255, 122, 61, .32), rgba(255, 61, 139, .16) 45%, transparent 70%) fixed,
+    linear-gradient(180deg, #e9fbff 0%, #fff6ea 38%, #fff6ea 100%) fixed;
+}
+:root.neon-mode[data-theme="light"] body::before {
+  height: 13vh; left: 0; right: 0; transform: none;
+  background:
+    radial-gradient(28px 10px at 28px 0, transparent 70%, rgba(255, 255, 255, .85) 72% 82%, transparent 84%) 0 6px / 56px 22px repeat-x,
+    radial-gradient(28px 10px at 28px 0, transparent 70%, rgba(255, 255, 255, .6) 72% 82%, transparent 84%) 28px 26px / 56px 22px repeat-x,
+    linear-gradient(180deg, rgba(0, 200, 210, .2), rgba(0, 150, 199, .3));
+  -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%);
+  animation: beach-waves 9s linear infinite;
+}
+@keyframes beach-waves { to { background-position: 56px 6px, -28px 26px, 0 0; } }
+:root.neon-mode[data-theme="light"] .sidebar { background: rgba(255, 246, 234, .86); }
+:root.neon-mode[data-theme="light"] :is(h1, h2, .welcome-h) { color: var(--ink); text-shadow: 2px 2px 0 rgba(255, 61, 139, .35), 4px 4px 0 rgba(0, 184, 196, .25); }
+:root.neon-mode[data-theme="light"] .prose a, :root.neon-mode[data-theme="light"] .welcome-link { text-shadow: none; }
+:root.neon-mode[data-theme="light"] .avatar img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #ff3d8b, 0 0 0 8px #00b8c4; }
+:root.neon-mode[data-theme="light"] .author-name::after { content: ' ☀'; color: #ff7a3d; text-shadow: none; }
+:root.neon-mode[data-theme="light"] .btn:not(.btn-ghost) { background: linear-gradient(90deg, #ff3d8b, #ff7a3d); color: #fff; box-shadow: 0 8px 18px -8px rgba(255, 61, 139, .7); }
+:root.neon-mode[data-theme="light"] .card-thumb, :root.neon-mode[data-theme="light"] .post-cover img, :root.neon-mode[data-theme="light"] .code-win { box-shadow: 0 0 0 1px rgba(255, 61, 139, .2), 0 12px 28px -14px rgba(0, 140, 153, .5); }
+:root.neon-mode[data-theme="light"] .matrix { filter: hue-rotate(140deg) saturate(1.6); }
+:root.neon-mode[data-theme="light"] .progress { background: linear-gradient(90deg, #00b8c4, #ff3d8b, #ff7a3d); box-shadow: none; }
+:root.neon-mode[data-theme="light"] ::selection { background: rgba(0, 184, 196, .3); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { :root.neon-mode[data-theme="light"] body::before { animation: none; } }
 .hud-cpu s { background: #22d3ee; }
 .hud-buff b, .hud-buff { color: #22d3ee; }
 .hud-gear b { color: #c084fc; }
