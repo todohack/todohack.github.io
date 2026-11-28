@@ -511,7 +511,7 @@ const SKINS = {
 // la palabra secreta es el propio id, salvo la selva
 const SKIN_WORD = { ...Object.fromEntries(Object.keys(SKINS).map(k => [k, k])), selva: 'puravida' };
 // tipografía propia de cada tema: solo se descarga cuando alguien lo activa
-const SKIN_FONT = { ambar: 'VT323', vapor: 'Righteous', plano: 'Architects+Daughter', noir: 'Playfair+Display:ital,wght@1,700;1,900', bios: 'Share+Tech+Mono', onion: 'Major+Mono+Display', aurora: 'Fraunces:opsz,wght@9..144,600', selva: 'Shrikhand', arenal: 'Anton', pixel: 'Silkscreen:wght@400;700' };
+const SKIN_FONT = { ambar: 'VT323', vapor: 'Righteous', plano: 'Architects+Daughter', noir: 'Playfair+Display:ital,wght@1,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600', bios: 'Share+Tech+Mono', onion: 'Major+Mono+Display', aurora: 'Fraunces:opsz,wght@9..144,600', selva: 'Shrikhand', arenal: 'Anton', pixel: 'Silkscreen:wght@400;700' };
 const loadSkinFont = id => {
   if (!SKIN_FONT[id] || document.getElementById('skin-font-' + id)) return;
   const l = document.createElement('link');
