@@ -1043,3 +1043,86 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 :root[data-skin="pixel"] :is(h1, h2, .welcome-h) { text-shadow: 2px 2px 0 color-mix(in srgb, var(--accent) 45%, transparent); }
 :root[data-skin="pixel"] .btn, :root[data-skin="pixel"] .btn-ghost { border-radius: 0; }
 @media (prefers-reduced-motion: reduce) { :root[data-skin] body::before, :root[data-skin] body::after { animation: none !important; } }
+
+/* ---------- Temas ocultos, segunda pasada: tipografía propia, superficies del navegador y un gesto fuerte por tema ---------- */
+:root[data-skin] { scrollbar-color: var(--accent) var(--surface); caret-color: var(--accent); accent-color: var(--accent); }
+:root[data-skin] ::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--ink); }
+:root[data-skin] :focus-visible { outline-color: var(--accent); }
+:root[data-skin] .welcome-h { text-wrap: balance; }
+
+/* Fósforo ámbar: letra de terminal VT323 enorme; de noche el fósforo parpadea apenas, de día parece impreso a puntos */
+:root[data-skin="ambar"] { --display: 'VT323', var(--mono); }
+:root[data-skin="ambar"] :is(h1, .welcome-h) { font-weight: 400; letter-spacing: .01em; line-height: 1; }
+:root[data-skin="ambar"] .hero h1 { font-size: clamp(46px, 6.2vw, 76px); }
+:root[data-skin="ambar"] .post-header h1 { font-size: clamp(40px, 5.2vw, 60px); }
+:root[data-skin="ambar"] h2 { font-weight: 400; letter-spacing: .01em; }
+:root[data-skin="ambar"][data-theme="dark"] :is(h1, h2, .welcome-h) { animation: ambar-flicker 7s steps(1) infinite; }
+@keyframes ambar-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .82; } 98% { opacity: 1; } 99% { opacity: .9; } }
+:root[data-skin="ambar"][data-theme="dark"] body::before { content: ''; inset: 0; z-index: 89; background: radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55) 100%); }
+:root[data-skin="ambar"][data-theme="light"] :is(h1, h2, .welcome-h) { color: #1f1d19; text-shadow: .5px .5px 0 rgba(31, 29, 25, .25); }
+
+/* Vaporwave: Righteous, y el sol que se pone de verdad: sus franjas bajan sin parar */
+:root[data-skin="vapor"] { --display: 'Righteous', var(--sans); }
+:root[data-skin="vapor"] :is(h1, .welcome-h) { font-weight: 400; letter-spacing: .005em; }
+:root[data-skin="vapor"] body::before { background: repeating-linear-gradient(to bottom, transparent 0 calc(5% + 2px), var(--bg) calc(5% + 2px) 6%) 0 0 / 100% 60% repeat-y, linear-gradient(180deg, #ffd319 10%, #ff901f 45%, #ff2975 75%, #b20fa6);
+  -webkit-mask-image: linear-gradient(#000 52%, transparent 52%, transparent), linear-gradient(transparent 52%, #000 52%); -webkit-mask-composite: source-over;
+  animation: vapor-rise 14s ease-in-out infinite alternate, vapor-bands 6s linear infinite; }
+@keyframes vapor-bands { from { background-position: 0 0, 0 0; } to { background-position: 0 6%, 0 0; } }
+:root[data-skin="vapor"][data-theme="dark"] :is(h1, .welcome-h) { color: #ffffff; text-shadow: 0 0 1px #fff, 3px 3px 0 rgba(1, 205, 254, .55), -3px -2px 0 rgba(255, 113, 206, .5); }
+
+/* Plano técnico: rotulación a mano de dibujante y una cota de medida bajo el título principal */
+:root[data-skin="plano"] { --display: 'Architects Daughter', var(--sans); }
+:root[data-skin="plano"] :is(h1, h2, .welcome-h) { font-weight: 400; letter-spacing: .01em; text-decoration: none; }
+:root[data-skin="plano"] .welcome-h { position: relative; padding-bottom: 22px; }
+:root[data-skin="plano"] .welcome-h::after { content: ''; position: absolute; left: 0; right: 12%; bottom: 0; height: 10px;
+  background: linear-gradient(var(--dot), var(--dot)) 0 50% / 100% 1.5px no-repeat, linear-gradient(var(--dot), var(--dot)) 0 0 / 1.5px 100% no-repeat, linear-gradient(var(--dot), var(--dot)) 100% 0 / 1.5px 100% no-repeat; }
+
+/* Cine negro: Playfair en cursiva negra, títulos como cartel de película y un viñeteado de lente */
+:root[data-skin="noir"] { --display: 'Playfair Display', Georgia, serif; }
+:root[data-skin="noir"] :is(h1, h2, .welcome-h) { font-weight: 900; font-style: italic; letter-spacing: -.015em; }
+:root[data-skin="noir"][data-theme="dark"] body { background: radial-gradient(ellipse 90% 80% at 50% 40%, #1c1c1c 0%, #060606 100%) fixed; }
+:root[data-skin="noir"][data-theme="dark"] :is(h1, .welcome-h) { color: #f4f4f4; text-shadow: 0 2px 18px rgba(0, 0, 0, .9); }
+:root[data-skin="noir"][data-theme="light"] :is(h1, .welcome-h) { color: #1d1710; }
+
+/* BIOS: Share Tech Mono, títulos en video inverso como el menú de arranque y cursor de bloque */
+:root[data-skin="bios"] { --display: 'Share Tech Mono', var(--mono); }
+:root[data-skin="bios"] :is(h1, h2, .welcome-h) { font-weight: 400; letter-spacing: 0; }
+:root[data-skin="bios"][data-theme="dark"] .welcome-h { display: inline; background: #c0c0c0; color: #0a1a8c; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 .18em; line-height: 1.35; }
+:root[data-skin="bios"][data-theme="light"] .welcome-h { display: inline; background: #000080; color: #ffffff; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 .18em; line-height: 1.35; }
+
+/* Red cebolla: Major Mono Display, letras de cifrado; las capas respiran y el título parece descifrarse */
+:root[data-skin="onion"] { --display: 'Major Mono Display', var(--mono); }
+:root[data-skin="onion"] :is(h1, h2, .welcome-h) { font-weight: 400; letter-spacing: .02em; }
+:root[data-skin="onion"] body::before { animation: onion-peel 9s ease-in-out infinite alternate; }
+:root[data-skin="onion"][data-theme="dark"] :is(h1, .welcome-h) { text-shadow: 0 0 22px rgba(199, 155, 240, .45); }
+
+/* Aurora: Fraunces, serifa suave y luminosa; de noche las cintas de luz tiñen también el título */
+:root[data-skin="aurora"] { --display: 'Fraunces', Georgia, serif; }
+:root[data-skin="aurora"] :is(h1, h2, .welcome-h) { font-weight: 600; letter-spacing: -.02em; }
+:root[data-skin="aurora"][data-theme="dark"] :is(h1, .welcome-h) { text-shadow: 0 0 28px rgba(111, 243, 197, .35), 0 0 60px rgba(177, 140, 255, .25); }
+
+/* Pura vida: Shrikhand, rotulación tropical con fuerza */
+:root[data-skin="selva"] { --display: 'Shrikhand', var(--sans); }
+:root[data-skin="selva"] :is(h1, h2, .welcome-h) { font-weight: 400; letter-spacing: .005em; }
+:root[data-skin="selva"][data-theme="dark"] :is(h1, .welcome-h) { text-shadow: 0 0 24px rgba(242, 201, 76, .3); }
+:root[data-skin="selva"][data-theme="light"] :is(h1, .welcome-h) { color: #1d4d21; }
+
+/* Arenal: Anton, títulos compactos y pesados como la roca, con el calor que sube por la página */
+:root[data-skin="arenal"] { --display: 'Anton', var(--sans); }
+:root[data-skin="arenal"] :is(h1, h2, .welcome-h) { font-weight: 400; letter-spacing: .005em; line-height: 1.05; }
+:root[data-skin="arenal"][data-theme="dark"] :is(h1, .welcome-h) { color: #fff2ea; text-shadow: 0 0 2px #ffb380, 0 0 26px rgba(255, 90, 31, .55); }
+:root[data-skin="arenal"][data-theme="dark"] body { animation: arenal-heat 6s ease-in-out infinite alternate; }
+@keyframes arenal-heat { from { background-size: 100% 100%, auto; } to { background-size: 108% 115%, auto; } }
+
+/* Pantalla 8-bit: Silkscreen, letra de píxel; títulos en escalones como en un cartucho */
+:root[data-skin="pixel"] { --display: 'Silkscreen', var(--mono); }
+:root[data-skin="pixel"] :is(h1, .welcome-h) { font-weight: 700; letter-spacing: 0; line-height: 1.2; }
+:root[data-skin="pixel"] .hero h1 { font-size: clamp(24px, 3.3vw, 38px); }
+:root[data-skin="pixel"] .post-header h1 { font-size: clamp(22px, 2.8vw, 32px); }
+:root[data-skin="pixel"] h2 { font-weight: 700; letter-spacing: 0; }
+:root[data-skin="pixel"] img { image-rendering: pixelated; }
+@media (prefers-reduced-motion: reduce) { :root[data-skin] :is(h1, h2, .welcome-h), :root[data-skin] body { animation: none !important; } }
+/* fila de tema recién descubierto: se «descifra» con un barrido de luz */
+.skin-new { display: inline-block; animation: skin-reveal 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes skin-reveal { from { clip-path: inset(0 100% 0 0); filter: brightness(2.2); background: rgba(74, 222, 128, .25); } 60% { filter: brightness(1.4); } to { clip-path: inset(0 0 0 0); filter: none; background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .skin-new { animation: none; } }

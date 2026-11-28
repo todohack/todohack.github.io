@@ -510,20 +510,45 @@ const SKINS = {
 };
 // la palabra secreta es el propio id, salvo la selva
 const SKIN_WORD = { ...Object.fromEntries(Object.keys(SKINS).map(k => [k, k])), selva: 'puravida' };
+// tipografía propia de cada tema: solo se descarga cuando alguien lo activa
+const SKIN_FONT = { ambar: 'VT323', vapor: 'Righteous', plano: 'Architects+Daughter', noir: 'Playfair+Display:ital,wght@1,700;1,900', bios: 'Share+Tech+Mono', onion: 'Major+Mono+Display', aurora: 'Fraunces:opsz,wght@9..144,600', selva: 'Shrikhand', arenal: 'Anton', pixel: 'Silkscreen:wght@400;700' };
+const loadSkinFont = id => {
+  if (!SKIN_FONT[id] || document.getElementById('skin-font-' + id)) return;
+  const l = document.createElement('link');
+  l.rel = 'stylesheet'; l.id = 'skin-font-' + id;
+  l.href = `https://fonts.googleapis.com/css2?family=${SKIN_FONT[id]}&display=swap`;
+  document.head.append(l);
+};
 const skinsFound = () => { try { return JSON.parse(localStorage.getItem('skins')) || []; } catch (e) { return []; } };
+// lista de «temas»: se vuelve a pintar sola cuando descubres o cambias de tema, aunque la terminal ya la mostrara
+const skinListHtml = (prev = null) => {
+  const f = skinsFound(), cur = root.dataset.skin;
+  const rows = Object.entries(SKINS).map(([k, s]) => {
+    if (!f.includes(k)) return `<span class="t-d">[ ] ${'▒'.repeat(7)} pista: ${s.h}</span>`;
+    const row = `${cur === k ? '<span class="t-ok">[●]</span>' : '<span class="t-ok">[✓]</span>'} <b>${k.padEnd(7)}</b> ${s.n} · <span class="t-d">${s.d}</span>`;
+    return prev && !prev.includes(k) ? `<span class="skin-new">${row}</span>` : row;
+  });
+  return `temas ocultos: <b>${f.length}</b>/${Object.keys(SKINS).length}\n${rows.join('\n')}\n\n<span class="t-d">[*] escribe la palabra en cualquier página (fuera de un campo de texto) o usa <b>tema &lt;nombre&gt;</b> · <b>tema off</b> vuelve al normal · el botón de sol/luna cambia entre la versión clara y la oscura</span>`;
+};
+const refreshSkinLists = () => document.querySelectorAll('.skin-list').forEach(el => {
+  const prev = el.dataset.found ? el.dataset.found.split(',') : [];
+  el.innerHTML = skinListHtml(prev);
+  el.dataset.found = skinsFound().join(',');
+});
 function setSkin(id) {
   if (id && !SKINS[id]) return;
   if (id) {
     // un disfraz a la vez
     root.classList.remove('neon-mode', 'root-mode');
     try { sessionStorage.removeItem('neon'); sessionStorage.removeItem('root'); } catch (e) {}
-    root.dataset.skin = id;
+    root.dataset.skin = id; loadSkinFont(id);
     const f = skinsFound(); if (!f.includes(id)) f.push(id);
     try { localStorage.setItem('skin', id); localStorage.setItem('skins', JSON.stringify(f)); } catch (e) {}
   } else {
     delete root.dataset.skin;
     try { localStorage.removeItem('skin'); } catch (e) {}
   }
+  refreshSkinLists();
 }
 
 // ---------- Modo neón (atardecer de los 80, rosa y cian): escribir NEONCITY en cualquier parte o el comando «neon» ----------
@@ -535,6 +560,7 @@ const setNeon = on => {
 };
 try { if (sessionStorage.getItem('neon') && !root.dataset.skin) root.classList.add('neon-mode'); } catch (e) {}
 if (root.dataset.skin && !SKINS[root.dataset.skin]) setSkin(null);
+if (root.dataset.skin) loadSkinFont(root.dataset.skin);
 {
   let typed = '';
   addEventListener('keydown', e => {
@@ -654,11 +680,7 @@ atajos: ↑ ↓ historial · Tab autocompleta · Esc cierra
     },
     matrix: () => { const on = root.classList.toggle('matrix-boost'); print(on ? 'matrix: al máximo. Mira el menú.' : 'matrix: de vuelta a la lluvia tenue.'); },
     temas: () => {
-      const f = skinsFound(), cur = root.dataset.skin;
-      const rows = Object.entries(SKINS).map(([k, s]) => f.includes(k)
-        ? `${cur === k ? '<span class="t-ok">[●]</span>' : '<span class="t-ok">[✓]</span>'} <b>${k.padEnd(7)}</b> ${s.n} · <span class="t-d">${s.d}</span>`
-        : `<span class="t-d">[ ] ${'▒'.repeat(7)} pista: ${s.h}</span>`);
-      print(`temas ocultos: ${f.length}/${Object.keys(SKINS).length}\n${rows.join('\n')}\n\n<span class="t-d">[*] escribe la palabra en cualquier página (fuera de un campo de texto) o usa <b>tema &lt;nombre&gt;</b> · <b>tema off</b> vuelve al normal · el botón de sol/luna cambia entre la versión clara y la oscura</span>`);
+      const p = print(skinListHtml()); p.classList.add('skin-list'); p.dataset.found = skinsFound().join(',');
     },
     tema: a => {
       const id = (a || '').trim().toLowerCase();
