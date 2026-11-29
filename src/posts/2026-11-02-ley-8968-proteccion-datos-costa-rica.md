@@ -1,6 +1,8 @@
 ---
 title: "Ley 8968: la protección de datos en Costa Rica en una página"
 description: Qué datos protege la ley costarricense, qué derechos te da, qué plazos y multas fija la PRODHAB y qué cambia para quien trabaja en seguridad.
+gancho: "¿Qué puede hacer una empresa con tu cédula en Costa Rica?"
+gancho_texto: "La Ley 8968 en una página: qué datos protege, qué derechos te da y qué multas fija la PRODHAB."
 tags: [certificaciones, privacidad]
 ---
 

@@ -1,6 +1,8 @@
 ---
 title: "Canvas bajo ShinyHunters: extorsión a miles de escuelas"
 description: ShinyHunters dice haber robado datos de miles de escuelas y secuestró pantallas de login en plena temporada de exámenes para presionar el pago.
+gancho: "En plena semana de exámenes, el login de las escuelas pedía rescate."
+gancho_texto: "ShinyHunters dice haber robado datos de miles de escuelas y secuestró pantallas de inicio de sesión para presionar."
 tags: [extorsion, educacion, privacidad]
 ---
 

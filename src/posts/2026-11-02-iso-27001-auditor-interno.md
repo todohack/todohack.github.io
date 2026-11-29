@@ -1,6 +1,8 @@
 ---
 title: "ISO 27001:2022 explicada por un auditor interno"
 description: Qué exige la norma de seguridad de la información, cómo se ordenan sus 93 controles y cómo es la certificación de auditor interno de CertiProf.
+gancho: "93 controles, una norma y muchas preguntas de auditor."
+gancho_texto: "ISO 27001:2022 explicada sin jerga: qué exige, cómo se ordena y cómo es la certificación de auditor interno."
 tags: [certificaciones]
 ---
 

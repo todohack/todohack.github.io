@@ -1,6 +1,8 @@
 ---
 title: "Salesloft Drift: tokens OAuth robados abren decenas de Salesforce"
 description: Los atacantes no necesitaron contraseñas. Usaron la llave que una integración de terceros ya tenía dentro.
+gancho: "No robaron contraseñas. Usaron la llave que ya estaba dentro."
+gancho_texto: "Tokens OAuth de una integración abrieron decenas de cuentas de Salesforce sin tocar un solo login."
 tags: [supply-chain, cloud, identidad]
 ---
 

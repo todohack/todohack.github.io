@@ -2,6 +2,8 @@
 title: "¿Qué hago aquí?"
 date: 2024-08-18 17:47:00 -0600
 description: Por qué nació Todohack: un laboratorio propio para aprender ciberseguridad y hacking ético, y compartir lo que aprendo con casos reales.
+gancho: "Todo blog de hacking empieza con una pregunta incómoda."
+gancho_texto: "Por qué nació Todohack: un laboratorio propio para aprender a romper cosas sin romper nada ajeno."
 tags: [presentacion]
 ---
 Todo blog empieza con una pregunta incómoda: ¿por qué alguien querría leerme? La mía es sencilla. Llevo un tiempo metido en la *ciberseguridad* y quiero compartir lo que voy aprendiendo.

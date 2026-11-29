@@ -1,6 +1,8 @@
 ---
 title: "F5 hackeada: roban el código de BIG-IP y CISA declara emergencia"
 description: Cuando roban el código fuente de los equipos que protegen tu red, el reloj empieza a correr para todos sus clientes.
+gancho: "Robaron el código de los equipos que protegen tu red."
+gancho_texto: "Cuando el atacante lee el código fuente de BIG-IP, el reloj empieza a correr para cada cliente."
 tags: [supply-chain, apt, vulnerabilidades]
 ---
 

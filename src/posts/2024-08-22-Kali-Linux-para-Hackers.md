@@ -2,6 +2,8 @@
 title: "Kali Linux para Hackers"
 date: 2024-08-22 17:47:00 -0600
 description: Guía paso a paso para instalar Kali Linux en una máquina virtual, actualizarlo y dejarlo listo para practicar hacking ético en tu propio laboratorio.
+gancho: "Tu primer laboratorio de hacking cabe en una máquina virtual."
+gancho_texto: "Instala Kali Linux paso a paso, actualízalo y déjalo listo para practicar sin arriesgar tu computadora."
 tags: [kali, laboratorio]
 ---
 

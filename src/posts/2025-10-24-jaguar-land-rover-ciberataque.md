@@ -1,6 +1,8 @@
 ---
 title: "Jaguar Land Rover: el ciberataque más caro de la historia británica"
 description: Semanas sin fabricar autos, miles de proveedores afectados y un rescate del gobierno: cuando un ciberataque se vuelve un problema de toda la economía.
+gancho: "Un ciberataque paró las fábricas de autos durante semanas."
+gancho_texto: "Miles de proveedores afectados y un rescate del gobierno: el ataque más caro de la historia británica."
 tags: [ransomware, infraestructura-critica, continuidad]
 ---
 

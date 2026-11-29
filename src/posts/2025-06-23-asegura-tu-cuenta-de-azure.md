@@ -1,6 +1,8 @@
 ---
 title: "Asegura tu cuenta de Azure: MFA, acceso condicional y mínimo privilegio"
 description: Cinco ajustes que cierran las puertas más usadas por los atacantes en Microsoft Azure, en el orden en que conviene aplicarlos.
+gancho: "Cinco ajustes de Azure que los atacantes esperan que no hagas."
+gancho_texto: "MFA, acceso condicional y mínimo privilegio, en el orden en que de verdad conviene aplicarlos."
 tags: [azure, identidad, cloud]
 ---
 

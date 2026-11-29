@@ -410,7 +410,10 @@ const groups = (xs, cls) => `<div class="${cls}">${xs.map(g => `<div><h3>${esc(g
 const latest = posts.slice(0, 6);
 // Bienvenida: un mensaje por post (gancho/gancho_texto, o título/descripción) + datos sueltos de site.json.
 // Un post nuevo añade su mensaje solo; el primero de site.json es el que se ve sin JavaScript.
-const welcome = [...site.welcome, ...posts.map(p => ({ h: p.gancho || p.title, p: p.gancho_texto || p.description, href: `/${p.slug}/` }))];
+// «y después»: el primer post que el propio artículo enlaza (una relación elegida por quien escribe); si no enlaza ninguno, no hay sugerencia
+const bySlug = new Map(posts.map(p => [p.slug, p]));
+const nextOf = p => { for (const m of p.html.matchAll(/href="\/([a-z0-9-]+)\/"/gi)) { const q = bySlug.get(m[1]); if (q && q !== p) return { t: q.gancho || q.title, href: `/${q.slug}/` }; } return null; };
+const welcome = [...site.welcome, ...posts.map(p => ({ h: p.gancho || p.title, p: p.gancho_texto || p.description, href: `/${p.slug}/`, n: nextOf(p) }))];
 assert(welcome.every(w => w.h && w.p), 'bienvenida: hay un mensaje sin titular o sin texto');
 write('index.html', layout({
   url: '/', nav: 'home',
@@ -418,6 +421,7 @@ write('index.html', layout({
   <div class="welcome">
     <h1 class="welcome-h">${esc(welcome[0].h)}</h1>
     <p class="hero-lead"><span class="welcome-p">${esc(welcome[0].p)}</span> <a class="welcome-link" href="${esc(welcome[0].href || '/blog/')}"${welcome[0].href ? '' : ' hidden'}>Leer el caso</a></p>
+    <p class="welcome-next" hidden><span>Y después:</span> <a href="/blog/"></a></p>
   </div>
   <script type="application/json" id="welcome-data">${JSON.stringify(welcome).replace(/</g, '\\u003c')}</script>
   <p class="hero-actions"><a class="btn" href="/sobre-mi/">Ver mi perfil</a> <a class="btn btn-ghost" href="https://www.linkedin.com/in/${site.social.linkedin}" target="_blank" rel="noopener">Contactar por LinkedIn</a></p>

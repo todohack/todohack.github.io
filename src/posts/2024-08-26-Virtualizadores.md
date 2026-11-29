@@ -1,6 +1,8 @@
 ---
 title: "Virtualizadores: VMware, VirtualBox o Hyper-V"
 description: Compara las tres opciones más usadas para montar tu laboratorio de hacking y elige la que mejor se adapta a tu equipo.
+gancho: "VMware, VirtualBox o Hyper-V: uno es para ti."
+gancho_texto: "Antes de hackear algo necesitas dónde hacerlo. Cuál conviene según tu equipo y por qué."
 tags: [virtualizacion, laboratorio]
 ---
 

@@ -1,6 +1,8 @@
 ---
 title: "La primera campaña de espionaje dirigida por IA"
 description: Un grupo estatal usó un agente de IA para hacer entre el 80 y el 90 % del trabajo de una intrusión. Esto cambia la velocidad de los ataques.
+gancho: "Esta vez, casi todo el ataque lo hizo una IA."
+gancho_texto: "Un grupo estatal delegó entre el 80 y el 90 % de una intrusión en un agente de IA. La velocidad ya no es humana."
 tags: [ia, apt, defensa]
 ---
 

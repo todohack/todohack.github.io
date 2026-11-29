@@ -1,6 +1,8 @@
 ---
 title: "Collins Aerospace: un ransomware paraliza el check-in europeo"
 description: Un solo proveedor de software compartido detuvo los mostradores de varios aeropuertos europeos en pleno fin de semana.
+gancho: "Un solo proveedor y varios aeropuertos europeos volvieron al papel."
+gancho_texto: "Un ransomware en el software de check-in compartido detuvo mostradores en pleno fin de semana."
 tags: [ransomware, supply-chain, infraestructura-critica]
 ---
 

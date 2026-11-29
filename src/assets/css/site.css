@@ -1280,3 +1280,12 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
   .mapa-rama::after, .mapa-rama:nth-of-type(odd)::after, .mapa-rama:nth-of-type(even)::after { left: -16px; right: auto; width: 14px; }
   .mapa::before { content: ''; position: absolute; left: 14px; top: 70px; bottom: 50px; width: 2px; background: color-mix(in srgb, var(--mapa-c) 45%, transparent); }
 }
+
+/* «Y después:» bajo el mensaje del inicio: el siguiente caso relacionado para seguir leyendo */
+.welcome-next { margin: -6px 0 22px; font-size: 14.5px; color: var(--muted); animation: welcome-next-in .6s .9s var(--ease) both; }
+.welcome-next span { margin-right: 4px; }
+.welcome-next a { color: var(--ink); font-weight: 600; text-decoration: none; background: linear-gradient(var(--dot), var(--dot)) 0 100% / 100% 1.5px no-repeat; padding-bottom: 1px; transition: background-size .3s var(--ease), color .2s; }
+.welcome-next a:hover { color: var(--link); background-size: 0 1.5px; background-position: 100% 100%; }
+.welcome-next a::after { content: ' →'; color: var(--dot); }
+@keyframes welcome-next-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .welcome-next { animation: none; } }

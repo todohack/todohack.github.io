@@ -1,6 +1,8 @@
 ---
 title: "ToolShell: el cero-día de SharePoint que acabó en ransomware"
 description: Una cadena de vulnerabilidades en SharePoint local permitió robar las llaves criptográficas del servidor. Parchear no bastaba.
+gancho: "Parchear SharePoint no bastaba: ya tenían las llaves."
+gancho_texto: "Una cadena de fallos permitió robar las llaves criptográficas del servidor. El parche llegó tarde para muchos."
 tags: [vulnerabilidades, ransomware, apt]
 ---
 

@@ -1,6 +1,8 @@
 ---
 title: "npm bajo ataque: de chalk y debug al gusano Shai-Hulud"
 description: Un phishing a un solo desarrollador envenenó paquetes con miles de millones de descargas. Una semana después llegó un gusano que se replicaba solo.
+gancho: "Un correo falso a un desarrollador envenenó miles de millones de descargas."
+gancho_texto: "Primero cayeron chalk y debug. Una semana después llegó un gusano que se copiaba solo por npm."
 tags: [supply-chain, phishing, desarrollo]
 ---
 

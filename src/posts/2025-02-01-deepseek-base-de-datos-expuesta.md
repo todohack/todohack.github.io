@@ -1,6 +1,8 @@
 ---
 title: "DeepSeek dejó su base de datos abierta a todo internet"
 description: Sin exploits ni malware: una base ClickHouse sin contraseña expuso chats y claves API en plena fiebre por la IA.
+gancho: "No hackearon DeepSeek. Su base de datos estaba abierta."
+gancho_texto: "Sin exploits ni malware: chats y claves API a la vista de cualquiera, en plena fiebre por la IA."
 tags: [ia, cloud, configuracion]
 ---
 

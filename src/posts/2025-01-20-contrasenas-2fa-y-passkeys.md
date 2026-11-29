@@ -1,6 +1,8 @@
 ---
 title: "Contraseñas, 2FA y passkeys: protege tus cuentas en 20 minutos"
 description: Tres cambios sencillos que frenan la mayoría de robos de cuentas, explicados para que cualquiera pueda aplicarlos hoy.
+gancho: "Veinte minutos hoy te ahorran perder tu cuenta mañana."
+gancho_texto: "Tres cambios sencillos frenan la mayoría de robos de cuentas. Ninguno requiere ser experto."
 tags: [identidad, cuentas, basico]
 ---
 

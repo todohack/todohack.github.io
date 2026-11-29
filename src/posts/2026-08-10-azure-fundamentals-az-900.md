@@ -1,6 +1,8 @@
 ---
 title: "AZ-900 Azure Fundamentals: tu puerta de entrada a la nube"
 description: Qué evalúa la certificación de fundamentos de Microsoft Azure, cómo es el examen y por qué también es una certificación de seguridad.
+gancho: "La certificación de nube que también es de seguridad."
+gancho_texto: "Qué evalúa AZ-900, cómo es el examen y por qué es una buena puerta de entrada aunque vengas de redes."
 tags: [certificaciones, azure]
 ---
 

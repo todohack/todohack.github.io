@@ -1,6 +1,8 @@
 ---
 title: "CompTIA Security+: en qué consiste y qué cubre"
 description: Qué es la certificación Security+ (SY0-701), cómo se reparte el examen en sus cinco dominios y qué conocimiento de seguridad resume, explicado sin rodeos.
+gancho: "Security+: cinco dominios que resumen la seguridad moderna."
+gancho_texto: "Qué cubre el examen SY0-701, cómo se reparte y qué conocimiento de verdad demuestra."
 tags: [certificaciones]
 ---
 

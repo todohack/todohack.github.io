@@ -1,6 +1,8 @@
 ---
 title: "Le pidieron al chatbot de Meta que les diera la cuenta"
 description: Atacantes secuestraron cuentas de Instagram pidiéndole al asistente de IA que cambiara el correo de recuperación. Y lo hizo.
+gancho: "Le pidieron al chatbot la cuenta de otro. Y se la dio."
+gancho_texto: "Atacantes convencieron al asistente de IA de Meta de cambiar el correo de recuperación de cuentas ajenas."
 tags: [ia, identidad, ingenieria-social]
 ---
 

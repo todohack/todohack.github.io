@@ -387,6 +387,8 @@ if (welcome && welcomeData) {
   p.textContent = m.p;
   link.hidden = !m.href;
   if (m.href) link.href = m.href;
+  const next = welcome.querySelector('.welcome-next');
+  if (next) { next.hidden = !m.n; if (m.n) { const a = next.querySelector('a'); a.textContent = m.n.t; a.href = m.n.href; } }
   const show = () => welcome.classList.add('is-ready');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     h.textContent = m.h;

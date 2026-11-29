@@ -1,6 +1,8 @@
 ---
 title: "EHCA: una certificación para empezar en hacking ético"
 description: Qué evalúa la Ethical Hacking Certified Associate de CertJoin, cómo es el examen y cómo prepararla sin perderte.
+gancho: "¿Por dónde empiezo en hacking ético? Una certificación para dar el paso."
+gancho_texto: "Qué evalúa la EHCA de CertJoin, cómo es el examen y cómo prepararla sin perderte."
 tags: [certificaciones, laboratorio]
 ---
 

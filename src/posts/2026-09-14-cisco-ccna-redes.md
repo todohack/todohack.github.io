@@ -1,6 +1,8 @@
 ---
 title: "Cisco CCNA 1, 2 y 3: las redes que todo hacker necesita entender"
 description: Los tres cursos de Cisco Networking Academy que preparan para el CCNA, qué enseña cada uno y por qué son la base de la ciberseguridad.
+gancho: "No puedes atacar lo que no entiendes: empieza por las redes."
+gancho_texto: "Los tres cursos de Cisco que preparan para el CCNA y por qué son la base de cualquier hacker."
 tags: [certificaciones, redes]
 ---
 
