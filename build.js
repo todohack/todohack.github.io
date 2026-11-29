@@ -420,7 +420,7 @@ write('index.html', layout({
   body: `<section class="hero">
   <div class="welcome">
     <h1 class="welcome-h">${esc(welcome[0].h)}</h1>
-    <p class="hero-lead"><span class="welcome-p">${esc(welcome[0].p)}</span> <a class="welcome-link" href="${esc(welcome[0].href || '/blog/')}"${welcome[0].href ? '' : ' hidden'}>Leer el caso</a></p>
+    <p class="hero-lead"><span class="welcome-kind" hidden></span><span class="welcome-p">${esc(welcome[0].p)}</span> <a class="welcome-link" href="${esc(welcome[0].href || '/blog/')}"${welcome[0].href ? '' : ' hidden'}>Leer el caso</a></p>
     <p class="welcome-next" hidden><span>Y después:</span> <a href="/blog/"></a></p>
   </div>
   <script type="application/json" id="welcome-data">${JSON.stringify(welcome).replace(/</g, '\\u003c')}</script>

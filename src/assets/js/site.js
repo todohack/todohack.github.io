@@ -387,6 +387,15 @@ if (welcome && welcomeData) {
   p.textContent = m.p;
   link.hidden = !m.href;
   if (m.href) link.href = m.href;
+  // consejos, datos y mitos: una etiqueta con icono propio y un enlace que dice qué vas a encontrar
+  const KIND = {
+    consejo: ['Consejo', 'Cómo aplicarlo', '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>'],
+    dato: ['¿Sabías que?', 'Leer la historia', '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'],
+    mito: ['Mito o realidad', 'Ver por qué', '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>'],
+  };
+  const kind = welcome.querySelector('.welcome-kind'), K = KIND[m.k];
+  if (kind) { kind.hidden = !K; if (K) { kind.className = 'welcome-kind welcome-kind--' + m.k; kind.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${K[2]}</svg>${K[0]}`; } }
+  link.textContent = K ? K[1] : 'Leer el caso';
   const next = welcome.querySelector('.welcome-next');
   if (next) { next.hidden = !m.n; if (m.n) { const a = next.querySelector('a'); a.textContent = m.n.t; a.href = m.n.href; } }
   const show = () => welcome.classList.add('is-ready');
