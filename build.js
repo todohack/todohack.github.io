@@ -148,7 +148,8 @@ const posts = fs.readdirSync(postsDir).filter(f => f.endsWith('.md')).map(file =
   const m = file.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/);
   if (!m || !meta.title) throw new Error(`${file}: necesita nombre AAAA-MM-DD-slug.md y "title"`);
   const headings = [];
-  const html = markdown(body, headings);
+  // tablas escritas en HTML dentro del post: se envuelven para que se desplacen en celular en vez de desbordar la página
+  const html = markdown(body, headings).replace(/(<div class="table-wrap">\s*)?(<table>[\s\S]*?<\/table>)/g, (m, w, t) => w ? m : '<div class="table-wrap">' + t + '</div>');
   const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   const lesson = (body.match(/^:::\s*leccion[^\n]*\n([\s\S]*?)\n:::/m) || [])[1];
   return {

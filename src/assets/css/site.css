@@ -1247,3 +1247,36 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 :root[data-skin="plano"] :is(.prose h2, .prose h3) { text-transform: none; letter-spacing: .01em; }
 :root[data-skin="selva"][data-theme="light"] body:has(.post-header)::before { opacity: .05; animation: none; }
 :root[data-skin].matrix-boost .matrix { filter: brightness(2.4) saturate(1.4); opacity: 1; }
+
+/* ---------- Anatomía de un virus: ficha técnica, cadena de infección y mapa conceptual (usan las variables del tema, así que también se visten con los temas ocultos) ---------- */
+.ficha { display: flex; flex-wrap: wrap; gap: 1px; margin: 1.6em 0 2em; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.ficha li { flex: 1 1 150px; margin: 0; padding: 14px 16px; background: var(--raised); }
+.ficha b { display: block; margin-bottom: 4px; color: var(--muted); font: 600 12px/1.3 var(--sans); letter-spacing: .02em; }
+.ficha span { color: var(--ink); font: 650 16px/1.35 var(--display); }
+
+.cadena { counter-reset: paso; display: grid; gap: 0; margin: 1.6em 0 2em; padding: 0; list-style: none; }
+.cadena li { position: relative; margin: 0; padding: 0 0 22px 52px; counter-increment: paso; }
+.cadena li::before { content: counter(paso); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 15px var(--sans); }
+.cadena li:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 36px; bottom: 2px; width: 2px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 20%, transparent)); }
+.cadena b { display: block; color: var(--ink); font: 650 17px/1.35 var(--display); margin-bottom: 2px; }
+
+.mapa { --mapa-c: var(--accent); position: relative; display: grid; grid-template-columns: 1fr minmax(170px, 220px) 1fr; grid-template-rows: repeat(3, auto); gap: 14px 34px; align-items: center; margin: 2em 0; padding: 26px 22px; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(60% 70% at 50% 50%, color-mix(in srgb, var(--mapa-c) 9%, transparent), transparent 70%), var(--surface); }
+.mapa-centro { grid-column: 2; grid-row: 1 / 4; position: relative; z-index: 1; padding: 20px 16px; border-radius: 50%; aspect-ratio: 1; display: grid; place-content: center; text-align: center; background: var(--mapa-c); color: #fff; box-shadow: 0 0 0 8px color-mix(in srgb, var(--mapa-c) 18%, transparent), 0 14px 30px -14px color-mix(in srgb, var(--mapa-c) 80%, transparent); }
+.mapa-centro b { display: block; font: 700 20px/1.1 var(--display); color: #fff; }
+.mapa-centro span { display: block; margin-top: 6px; font: 500 13px/1.3 var(--sans); opacity: .92; }
+.mapa-rama { position: relative; margin: 0; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--mapa-c) 35%, var(--line)); border-radius: 12px; background: var(--raised); font-size: 14.5px; line-height: 1.45; color: var(--text); }
+.mapa-rama b { display: block; margin-bottom: 2px; color: var(--ink); font: 700 15px/1.3 var(--sans); }
+.mapa-rama:nth-of-type(odd) { grid-column: 1; }
+.mapa-rama:nth-of-type(even) { grid-column: 3; }
+/* conector: una línea fina desde cada rama hasta el centro */
+.mapa-rama::after { content: ''; position: absolute; top: 50%; width: 34px; height: 2px; background: color-mix(in srgb, var(--mapa-c) 55%, transparent); }
+.mapa-rama:nth-of-type(odd)::after { right: -35px; }
+.mapa-rama:nth-of-type(even)::after { left: -35px; }
+.mapa figcaption { grid-column: 1 / -1; margin-top: 6px; color: var(--muted); font-size: 13.5px; text-align: center; }
+@media (max-width: 720px) {
+  .mapa { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 20px 30px; }
+  .mapa-centro { grid-column: 1; grid-row: auto; aspect-ratio: auto; border-radius: 14px; margin-left: -14px; }
+  .mapa-rama:nth-of-type(n) { grid-column: 1; }
+  .mapa-rama::after, .mapa-rama:nth-of-type(odd)::after, .mapa-rama:nth-of-type(even)::after { left: -16px; right: auto; width: 14px; }
+  .mapa::before { content: ''; position: absolute; left: 14px; top: 70px; bottom: 50px; width: 2px; background: color-mix(in srgb, var(--mapa-c) 45%, transparent); }
+}
