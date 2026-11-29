@@ -498,6 +498,627 @@
       "p": "Bien elegidas, te obligan a estudiar un mapa completo del área que nunca habrías recorrido solo.",
       "k": "mito",
       "href": "/comptia-security-plus-en-que-consiste/"
+    },
+    {
+      "h": "Tu contraseña más importante es la de tu correo.",
+      "p": "Con ella se recuperan casi todas las demás. Hazla larga, única y protégela con un segundo factor.",
+      "k": "consejo",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Una frase de cuatro palabras al azar le gana a «P@ssw0rd!».",
+      "p": "La longitud pesa más que los símbolos. «café-volcán-lunes-tortuga» es más fuerte y más fácil de recordar.",
+      "k": "consejo",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Si te piden un código que te llegó por SMS, es una trampa.",
+      "p": "Ningún banco, tienda ni soporte necesita que le dictes el código que te acaban de enviar.",
+      "k": "consejo",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Las preguntas de seguridad no tienen que ser verdad.",
+      "p": "El nombre de tu mascota está en tus redes. Responde algo falso y guárdalo en tu gestor de contraseñas.",
+      "k": "consejo",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Guarda los códigos de respaldo de tu 2FA en un lugar seguro.",
+      "p": "Si pierdes el teléfono, son la única llave que te devuelve la cuenta sin un drama de semanas.",
+      "k": "consejo",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Cierra sesión en las computadoras que no son tuyas.",
+      "p": "Un navegador de un café internet o del trabajo puede guardar tu sesión abierta para el siguiente.",
+      "k": "consejo",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Revisa los dispositivos conectados a tu cuenta cada cierto tiempo.",
+      "p": "Google, Microsoft y las redes te muestran dónde está abierta tu sesión. Cierra lo que no reconozcas.",
+      "k": "consejo",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Un QR pegado encima de otro QR merece desconfianza.",
+      "p": "En parqueos y restaurantes se han pegado códigos falsos que llevan a páginas de pago clonadas.",
+      "k": "consejo",
+      "href": "/es-phishing-lee-las-cabeceras/"
+    },
+    {
+      "h": "Si el correo dice «no responda», responde igual por otro canal.",
+      "p": "Verifica llamando al número oficial, nunca al que viene en el mensaje sospechoso.",
+      "k": "consejo",
+      "href": "/es-phishing-lee-las-cabeceras/"
+    },
+    {
+      "h": "Lee el dominio de derecha a izquierda.",
+      "p": "En «banco.com.seguridad-login.net», el dueño real es «seguridad-login.net», no tu banco.",
+      "k": "consejo",
+      "href": "/es-phishing-lee-las-cabeceras/"
+    },
+    {
+      "h": "Una factura que no esperabas no se abre: se verifica.",
+      "p": "Las facturas falsas en PDF o ZIP son de los cebos más usados para colar malware en empresas.",
+      "k": "consejo",
+      "href": "/es-phishing-lee-las-cabeceras/"
+    },
+    {
+      "h": "Desconfía de los premios que te piden pagar algo para cobrarlos.",
+      "p": "Si ganaste de verdad, nadie te va a pedir una «comisión» por adelantado.",
+      "k": "consejo",
+      "href": "/restaurantes-falsos-apps-de-comida/"
+    },
+    {
+      "h": "Antes de comprar en una tienda nueva, busca su nombre más «estafa».",
+      "p": "Diez segundos de búsqueda suelen bastar para encontrar las quejas de otros.",
+      "k": "consejo",
+      "href": "/restaurantes-falsos-apps-de-comida/"
+    },
+    {
+      "h": "Paga en línea con tarjeta de crédito o virtual, no de débito.",
+      "p": "Si algo sale mal, el dinero que se va no es directamente el de tu cuenta, y el reclamo es más fácil.",
+      "k": "consejo"
+    },
+    {
+      "h": "Activa las alertas de cada compra en la app de tu banco.",
+      "p": "Enterarte del cargo en el momento te da horas de ventaja frente a un fraude.",
+      "k": "consejo"
+    },
+    {
+      "h": "Tapa la cámara si te da tranquilidad, pero actualiza primero.",
+      "p": "Un sistema sin parches es un riesgo mucho mayor que una webcam descubierta.",
+      "k": "consejo",
+      "href": "/efecto-mariposa-blaster-patch-tuesday/"
+    },
+    {
+      "h": "Tu teléfono también necesita actualizaciones.",
+      "p": "Los kits de exploits para iPhone y Android viejos se usan de verdad, incluso desde sitios legítimos comprometidos.",
+      "k": "consejo",
+      "href": "/optimizely-codigo-malicioso-178-sitios/"
+    },
+    {
+      "h": "Instala apps solo desde la tienda oficial y revisa los permisos.",
+      "p": "¿Una linterna que pide tus contactos y tu ubicación? Desinstálala.",
+      "k": "consejo"
+    },
+    {
+      "h": "Las extensiones del navegador ven todo lo que haces.",
+      "p": "Instala pocas, de autores conocidos, y borra las que ya no usas.",
+      "k": "consejo",
+      "href": "/descargas-falsas-anuncios-hoy/"
+    },
+    {
+      "h": "Cifra el disco de tu laptop.",
+      "p": "BitLocker en Windows o FileVault en Mac: si te la roban, tus archivos quedan ilegibles.",
+      "k": "consejo"
+    },
+    {
+      "h": "Bloquea la pantalla siempre que te levantes.",
+      "p": "Windows + L en Windows, Control + Cmd + Q en Mac. Es la seguridad más barata del mundo.",
+      "k": "consejo"
+    },
+    {
+      "h": "Una red Wi-Fi pública no es el lugar para entrar a tu banco.",
+      "p": "Usa los datos de tu teléfono o una VPN de confianza cuando estés fuera de casa.",
+      "k": "consejo"
+    },
+    {
+      "h": "Nombra tu red Wi-Fi sin tu apellido ni tu número de casa.",
+      "p": "El nombre de la red lo ve cualquiera que pase cerca.",
+      "k": "consejo"
+    },
+    {
+      "h": "Apaga WPS en tu router.",
+      "p": "Ese botón de conexión rápida ha tenido fallos que permiten adivinar la clave del Wi-Fi.",
+      "k": "consejo"
+    },
+    {
+      "h": "Actualiza el firmware de tu router al menos una vez al año.",
+      "p": "Los routers domésticos casi nunca se actualizan solos y son objetivo favorito de las botnets.",
+      "k": "consejo"
+    },
+    {
+      "h": "Separa tu correo personal del que usas para registrarte en todo.",
+      "p": "Así, cuando una tienda se filtre, tu correo principal no termina en listas de spam y phishing.",
+      "k": "consejo"
+    },
+    {
+      "h": "Busca tu correo en Have I Been Pwned.",
+      "p": "Te dice en qué filtraciones apareció. Si está ahí, cambia esa contraseña donde la hayas repetido.",
+      "k": "consejo",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Desconfía de los videos de «crack gratis» en YouTube.",
+      "p": "Muchos llevan a descargas con ladrones de contraseñas y billeteras.",
+      "k": "consejo",
+      "href": "/descargas-falsas-anuncios-hoy/"
+    },
+    {
+      "h": "Antes de conectar una memoria USB que te encontraste, piénsalo dos veces.",
+      "p": "Dejar memorias «perdidas» en un parqueo es una técnica real de ataque a empresas.",
+      "k": "consejo",
+      "href": "/efecto-mariposa-stuxnet/"
+    },
+    {
+      "h": "Si administras sistemas, borra las cuentas de quien ya no trabaja ahí.",
+      "p": "Las cuentas huérfanas con contraseñas viejas son una entrada clásica a cualquier red.",
+      "k": "consejo",
+      "href": "/octubre-negro-2026/"
+    },
+    {
+      "h": "Rota las claves que alguna vez quedaron en un repositorio.",
+      "p": "Borrar el archivo no basta: el historial de git las sigue guardando.",
+      "k": "consejo",
+      "href": "/octubre-negro-2026/"
+    },
+    {
+      "h": "Dale a cada cuenta solo los permisos que necesita.",
+      "p": "Se llama mínimo privilegio: si roban esa cuenta, el daño queda contenido.",
+      "k": "consejo",
+      "href": "/asegura-tu-cuenta-de-azure/"
+    },
+    {
+      "h": "Un inventario de tus equipos es tu primer control de seguridad.",
+      "p": "No puedes proteger lo que no sabes que tienes conectado.",
+      "k": "consejo",
+      "href": "/iso-27001-auditor-interno/"
+    },
+    {
+      "h": "Prueba que tus respaldos se puedan restaurar.",
+      "p": "Un respaldo que nunca restauraste es solo una esperanza.",
+      "k": "consejo",
+      "href": "/rackspace-spot-cierre-tras-brecha/"
+    },
+    {
+      "h": "Ten anotado a quién llamar si te hackean.",
+      "p": "Banco, operadora, el soporte de tu correo y, en Costa Rica, el OIJ. En el pánico no se piensa claro.",
+      "k": "consejo"
+    },
+    {
+      "h": "Si te roban la cuenta, avisa a tus contactos de inmediato.",
+      "p": "Los atacantes usan cuentas robadas para pedir dinero a amigos y familia en tu nombre.",
+      "k": "consejo",
+      "href": "/chatbot-meta-cuentas-instagram/"
+    },
+    {
+      "h": "Para empezar en ciberseguridad, monta tu laboratorio en casa.",
+      "p": "Dos máquinas virtuales y muchas ganas: no necesitas permiso de nadie para romper lo tuyo.",
+      "k": "consejo",
+      "href": "/Kali-Linux-para-Hackers/"
+    },
+    {
+      "h": "Aprende a usar la terminal antes que cualquier herramienta de hacking.",
+      "p": "Casi todo en seguridad termina en una línea de comandos.",
+      "k": "consejo",
+      "href": "/Kali-Linux-para-Hackers/"
+    },
+    {
+      "h": "Documenta todo lo que pruebas en tu laboratorio.",
+      "p": "Tus notas de hoy son tu informe de pentesting de mañana.",
+      "k": "consejo",
+      "href": "/maquinas-pmj-pentesting/"
+    },
+    {
+      "h": "Lee al menos un incidente real por semana.",
+      "p": "Cada caso enseña cómo se encadenan los errores mejor que cualquier teoría.",
+      "k": "consejo",
+      "href": "/octubre-negro-2026/"
+    },
+    {
+      "h": "La palabra «bug» se popularizó por una polilla real.",
+      "p": "En 1947, en la Harvard Mark II, la pegaron con cinta en la bitácora con la nota «primer caso real de bug».",
+      "k": "dato"
+    },
+    {
+      "h": "El primer virus que circuló fuera de un laboratorio era un poema.",
+      "p": "Elk Cloner, de 1982, infectaba disquetes de Apple II y cada cierto número de arranques mostraba unos versos.",
+      "k": "dato",
+      "href": "/efecto-mariposa-brain-1986/"
+    },
+    {
+      "h": "El gusano Morris hizo nacer el primer equipo de respuesta a incidentes.",
+      "p": "Tras el caos de 1988 se creó el CERT/CC, abuelo de los CSIRT de cada país, incluido el de Costa Rica.",
+      "k": "dato",
+      "href": "/efecto-mariposa-gusano-morris/"
+    },
+    {
+      "h": "El autor del gusano Morris terminó siendo profesor del MIT.",
+      "p": "La misma institución desde cuya red lanzó el gusano en 1988.",
+      "k": "dato",
+      "href": "/efecto-mariposa-gusano-morris/"
+    },
+    {
+      "h": "ILOVEYOU se escondía detrás de una extensión oculta.",
+      "p": "Windows mostraba «LOVE-LETTER-FOR-YOU.TXT» y escondía el «.vbs» que lo convertía en programa.",
+      "k": "dato",
+      "href": "/efecto-mariposa-iloveyou/"
+    },
+    {
+      "h": "Brain, el primer virus de PC, no estaba hecho para destruir.",
+      "p": "Sus autores querían castigar a quien copiaba su programa médico. El virus se les escapó por el mundo.",
+      "k": "dato",
+      "href": "/efecto-mariposa-brain-1986/"
+    },
+    {
+      "h": "Stuxnet usaba cuatro fallos desconocidos a la vez.",
+      "p": "Un solo zero-day vale una fortuna. Usar cuatro en un programa era algo nunca visto.",
+      "k": "dato",
+      "href": "/efecto-mariposa-stuxnet/"
+    },
+    {
+      "h": "Stuxnet mostraba datos normales mientras saboteaba.",
+      "p": "Los operadores veían todo en orden en sus pantallas mientras las centrifugadoras se dañaban.",
+      "k": "dato",
+      "href": "/efecto-mariposa-stuxnet/"
+    },
+    {
+      "h": "Blaster tenía un mensaje escondido para Bill Gates.",
+      "p": "En su código le pedía que dejara de ganar dinero y arreglara su software.",
+      "k": "dato",
+      "href": "/efecto-mariposa-blaster-patch-tuesday/"
+    },
+    {
+      "h": "Code Red llegó a 359.000 servidores en un día.",
+      "p": "El 19 de julio de 2001 explotó un fallo de IIS que tenía parche desde hacía un mes.",
+      "k": "dato",
+      "href": "/efecto-mariposa-blaster-patch-tuesday/"
+    },
+    {
+      "h": "Un virus de 1998 podía dejar la computadora sin poder encender.",
+      "p": "CIH intentaba sobrescribir la BIOS; en muchas placas había que cambiar el chip.",
+      "k": "dato",
+      "href": "/anatomia-cih-chernobyl-1998/"
+    },
+    {
+      "h": "El virus «Chernobyl» no tenía nada que ver con Chernóbil.",
+      "p": "Se activaba un 26 de abril, aniversario del accidente nuclear, por pura coincidencia.",
+      "k": "dato",
+      "href": "/anatomia-cih-chernobyl-1998/"
+    },
+    {
+      "h": "Microsoft ofreció 250.000 dólares por el autor de Conficker.",
+      "p": "Nunca se pagó: los responsables nunca fueron identificados con certeza.",
+      "k": "dato",
+      "href": "/anatomia-conficker-2008/"
+    },
+    {
+      "h": "Conficker dejó aviones de la Marina francesa en tierra.",
+      "p": "No podían descargar sus planes de vuelo por un gusano que usaba un fallo ya parchado.",
+      "k": "dato",
+      "href": "/anatomia-conficker-2008/"
+    },
+    {
+      "h": "Melissa obligó a Microsoft a apagar su propio correo.",
+      "p": "En 1999 suspendió el correo saliente durante unas cinco horas para frenar la avalancha.",
+      "k": "dato",
+      "href": "/anatomia-melissa-1999/"
+    },
+    {
+      "h": "El autor de Melissa ayudó después al FBI.",
+      "p": "Según varias fuentes, colaboró en otras investigaciones, incluida la del virus de Anna Kournikova.",
+      "k": "dato",
+      "href": "/anatomia-melissa-1999/"
+    },
+    {
+      "h": "El shareware se basaba en confiar en que pagarías.",
+      "p": "En los 80, PC-File llegó a recibir unos 1.000 dólares diarios de usuarios que pagaban por voluntad propia.",
+      "k": "dato",
+      "href": "/shareware-bbs-disquetes-infeccion/"
+    },
+    {
+      "h": "Tucows nació como colección de programas para Windows en 1993.",
+      "p": "Hoy es uno de los mayores registradores de dominios del mundo.",
+      "k": "dato",
+      "href": "/portales-descarga-adware-instaladores/"
+    },
+    {
+      "h": "SourceForge llegó a tomar el control de proyectos abandonados.",
+      "p": "En 2015 sirvió el instalador de GIMP para Windows con adware incluido.",
+      "k": "dato",
+      "href": "/portales-descarga-adware-instaladores/"
+    },
+    {
+      "h": "El FBI advirtió en 2022 sobre anuncios que suplantan descargas.",
+      "p": "Recomendó escribir la dirección oficial en vez de hacer clic en los anuncios del buscador.",
+      "k": "dato",
+      "href": "/descargas-falsas-anuncios-hoy/"
+    },
+    {
+      "h": "Un programa de escritorio remoto real puede traer una puerta trasera.",
+      "p": "En 2026 circuló un RustDesk que funcionaba perfecto… y además dejaba entrar al atacante.",
+      "k": "dato",
+      "href": "/descargas-falsas-anuncios-hoy/"
+    },
+    {
+      "h": "Las bóvedas de 1Password quedaron a salvo porque nunca tuvieron la llave.",
+      "p": "Su diseño de conocimiento cero hace que la empresa no pueda leer tus contraseñas, ni siquiera si la atacan.",
+      "k": "dato",
+      "href": "/1password-cuenta-github-empleado/"
+    },
+    {
+      "h": "Una empresa prefirió cerrar un servicio entero antes que repararlo.",
+      "p": "Rackspace apagó Spot tras una intrusión y dio dos semanas a sus clientes para irse.",
+      "k": "dato",
+      "href": "/rackspace-spot-cierre-tras-brecha/"
+    },
+    {
+      "h": "A veces el parche de seguridad es el que rompe todo.",
+      "p": "En noviembre de 2026, endurecer NTLM en Windows dejó sin inicio de sesión a sistemas que lo usaban mal.",
+      "k": "dato",
+      "href": "/windows-parche-ntlm-autenticacion/"
+    },
+    {
+      "h": "Hubo un mes en que coincidieron diez incidentes graves en cuatro días.",
+      "p": "Lo llamaron el Octubre Negro de 2026, y no fue un ataque coordinado.",
+      "k": "dato",
+      "href": "/octubre-negro-2026/"
+    },
+    {
+      "h": "Un fallo en el propio intérprete de PHP afectó a casi cualquier servidor web.",
+      "p": "PHP2Shell permitía ejecutar código sin autenticarse. El mismo día del parche ya había ataques.",
+      "k": "dato",
+      "href": "/php2shell-rce-en-php/"
+    },
+    {
+      "h": "Una falla en la app de verificación de Microsoft dejaba robar cuentas de trabajo.",
+      "p": "Con AuthMask, una app sin permisos especiales podía llevarse el acceso de Microsoft Authenticator en Android.",
+      "k": "dato",
+      "href": "/microsoft-authenticator-authmask/"
+    },
+    {
+      "h": "Stryker vio sus equipos borrados sin un solo malware.",
+      "p": "Los atacantes usaron la consola legítima de administración para borrar dispositivos.",
+      "k": "dato",
+      "href": "/stryker-equipos-borrados/"
+    },
+    {
+      "h": "Un ataque a Jaguar Land Rover paró fábricas durante semanas.",
+      "p": "Fue considerado el ciberataque más caro de la historia británica, con miles de proveedores afectados.",
+      "k": "dato",
+      "href": "/jaguar-land-rover-ciberataque/"
+    },
+    {
+      "h": "Un solo proveedor de check-in dejó a aeropuertos europeos usando papel.",
+      "p": "El ransomware contra Collins Aerospace detuvo mostradores en pleno fin de semana.",
+      "k": "dato",
+      "href": "/collins-aerospace-aeropuertos/"
+    },
+    {
+      "h": "A los atacantes de F5 les interesaba el código, no los datos.",
+      "p": "Con el código fuente de BIG-IP pueden buscar fallos antes que nadie.",
+      "k": "dato",
+      "href": "/f5-codigo-big-ip-robado/"
+    },
+    {
+      "h": "Una sola cadena de fallos permitía robar las llaves de SharePoint.",
+      "p": "Con ToolShell, aun después de parchear, el atacante podía volver si ya tenía las llaves.",
+      "k": "dato",
+      "href": "/toolshell-sharepoint/"
+    },
+    {
+      "h": "Mito: «Borré el archivo, ya no existe».",
+      "p": "Borrar solo marca el espacio como libre. Hasta que se sobrescribe, muchas veces se puede recuperar.",
+      "k": "mito"
+    },
+    {
+      "h": "Mito: «Mi teléfono no necesita antivirus ni cuidado».",
+      "p": "Los teléfonos reciben phishing, apps maliciosas y exploits como cualquier computadora.",
+      "k": "mito"
+    },
+    {
+      "h": "Mito: «Una VPN me protege de todo».",
+      "p": "Cifra tu conexión, pero no te salva de un phishing, de una contraseña repetida ni de un archivo infectado.",
+      "k": "mito"
+    },
+    {
+      "h": "Mito: «Los hackers son genios encapuchados en un sótano».",
+      "p": "La mayoría de ataques los hacen grupos organizados como empresas, con horarios y hasta soporte técnico.",
+      "k": "mito",
+      "href": "/canvas-shinyhunters-escuelas/"
+    },
+    {
+      "h": "Mito: «Si la web tiene un sello de seguridad, es confiable».",
+      "p": "Cualquiera puede copiar la imagen de un sello. Lo que importa es el dominio real y su reputación.",
+      "k": "mito",
+      "href": "/es-phishing-lee-las-cabeceras/"
+    },
+    {
+      "h": "Mito: «Ya cambié la contraseña, problema resuelto».",
+      "p": "Si el atacante dejó una sesión abierta o una app conectada, puede seguir dentro. Cierra todas las sesiones.",
+      "k": "mito",
+      "href": "/salesloft-drift-tokens-oauth/"
+    },
+    {
+      "h": "Mito: «Los ataques grandes necesitan malware sofisticado».",
+      "p": "DeepSeek expuso sus datos por una base sin contraseña. A veces basta con dejar una puerta abierta.",
+      "k": "mito",
+      "href": "/deepseek-base-de-datos-expuesta/"
+    },
+    {
+      "h": "Mito: «La IA todavía no ataca a nadie».",
+      "p": "Ya hay campañas reales donde un agente de IA hizo la mayor parte del trabajo de una intrusión.",
+      "k": "mito",
+      "href": "/espionaje-dirigido-por-ia/"
+    },
+    {
+      "h": "Mito: «El código abierto es inseguro porque cualquiera lo ve».",
+      "p": "Que cualquiera lo vea ayuda a encontrar fallos. El riesgo está en no revisar lo que instalas.",
+      "k": "mito",
+      "href": "/npm-chalk-shai-hulud/"
+    },
+    {
+      "h": "Mito: «Hackear un sitio es ilegal, pero aprender hacking también».",
+      "p": "Aprender en tu laboratorio o con permiso es legal y es como se forman los profesionales de la seguridad.",
+      "k": "mito",
+      "href": "/certificacion-ehca-hacking-etico/"
+    },
+    {
+      "h": "Mito: «Para trabajar en ciberseguridad hay que ser ingeniero».",
+      "p": "Muchos profesionales vienen de soporte técnico, redes o hasta de otras carreras. Se aprende practicando.",
+      "k": "mito",
+      "href": "/pmj-pentester-mentor-junior/"
+    },
+    {
+      "h": "Mito: «Las caídas grandes siempre son ciberataques».",
+      "p": "Microsoft 365, la FAA y Apple cayeron la misma semana de 2026 por errores técnicos, no por ataques.",
+      "k": "mito",
+      "href": "/bulo-apagon-17-noviembre/"
+    },
+    {
+      "h": "Reto: ¿cuántas cuentas usan la misma contraseña que tu correo?",
+      "p": "Si la respuesta no es cero, ya sabes cuál es tu tarea de esta semana.",
+      "k": "reto",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Reto: encuentra el truco en «micros0ft-soporte.com».",
+      "p": "Un cero en lugar de una «o» y un dominio que no es de Microsoft. Así de fácil se cuela un phishing.",
+      "k": "reto",
+      "href": "/es-phishing-lee-las-cabeceras/"
+    },
+    {
+      "h": "Reto: abre la configuración de tu cuenta de Google o Microsoft hoy.",
+      "p": "Revisa la verificación en dos pasos, los dispositivos y las apps conectadas. Te toma cinco minutos.",
+      "k": "reto",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Reto: escribe en un papel cómo recuperarías tus cuentas si pierdes el teléfono.",
+      "p": "Si no sabes la respuesta, es mejor descubrirlo hoy que el día que pase.",
+      "k": "reto",
+      "href": "/contrasenas-2fa-y-passkeys/"
+    },
+    {
+      "h": "Reto: ¿cuándo fue la última vez que restauraste un respaldo?",
+      "p": "Si nunca lo has hecho, no sabes si tu respaldo funciona.",
+      "k": "reto",
+      "href": "/rackspace-spot-cierre-tras-brecha/"
+    },
+    {
+      "h": "Reto: escanea tu propia red con Nmap.",
+      "p": "Descubre qué aparatos tienes conectados y qué puertos abren. Te vas a sorprender.",
+      "k": "reto",
+      "href": "/nmap-desde-cero/"
+    },
+    {
+      "h": "Reto: captura tu propio tráfico con Wireshark durante un minuto.",
+      "p": "Ver cuántas conexiones hace tu computadora sin que toques nada es una lección en sí misma.",
+      "k": "reto",
+      "href": "/wireshark-tu-primera-captura/"
+    },
+    {
+      "h": "Reto: revisa las cabeceras del último correo sospechoso que recibiste.",
+      "p": "El remitente real casi siempre se delata en el camino que hizo el mensaje.",
+      "k": "reto",
+      "href": "/es-phishing-lee-las-cabeceras/"
+    },
+    {
+      "h": "Reto: pasa el mouse por tres enlaces de tu bandeja de entrada.",
+      "p": "¿Todos llevan a donde dicen? Esa costumbre te salva de la mayoría de engaños.",
+      "k": "reto",
+      "href": "/es-phishing-lee-las-cabeceras/"
+    },
+    {
+      "h": "Reto: encuentra las cinco banderas escondidas en esta página.",
+      "p": "No hace falta romper nada: solo mirar donde casi nadie mira. Abre la terminal con la tecla ` y escribe «secretos».",
+      "k": "reto",
+      "href": "#terminal"
+    },
+    {
+      "h": "Reto: termina las 10 capas de la red profunda.",
+      "p": "Abre la terminal y escribe «dungeon». Hay hechizos con nombres de técnicas reales de ataque.",
+      "k": "reto",
+      "href": "#terminal"
+    },
+    {
+      "h": "Reto: distingue 8 correos de phishing de los legítimos.",
+      "p": "Abre la terminal y escribe «phish». ¿Llegas a 8 de 8?",
+      "k": "reto",
+      "href": "#terminal"
+    },
+    {
+      "h": "376 bytes.",
+      "p": "Es lo que ocupaba SQL Slammer entero. Menos que este párrafo, y tumbó cajeros de un banco.",
+      "k": "cifra",
+      "href": "/efecto-mariposa-blaster-patch-tuesday/"
+    },
+    {
+      "h": "50 contactos por víctima.",
+      "p": "Melissa se reenviaba a 50 personas de cada libreta. En dos saltos, en teoría, 2.500.",
+      "k": "cifra",
+      "href": "/anatomia-melissa-1999/"
+    },
+    {
+      "h": "50.000 dominios al día.",
+      "p": "Entre ellos elegía Conficker dónde buscar órdenes. Bloquearlos requirió a registros de medio mundo.",
+      "k": "cifra",
+      "href": "/anatomia-conficker-2008/"
+    },
+    {
+      "h": "14 % de las veces.",
+      "p": "Es la probabilidad con que el gusano Morris se copiaba aunque la máquina ya estuviera infectada. Ese número lo volvió incontrolable.",
+      "k": "cifra",
+      "href": "/efecto-mariposa-gusano-morris/"
+    },
+    {
+      "h": "189 dólares a un apartado en Panamá.",
+      "p": "Era el rescate que pedía el troyano AIDS en 1989, uno de los primeros ransomware.",
+      "k": "cifra",
+      "href": "/shareware-bbs-disquetes-infeccion/"
+    },
+    {
+      "h": "1.500 millones de dólares.",
+      "p": "Es lo que robaron a Bybit en un solo ataque, sin romper la criptografía.",
+      "k": "cifra",
+      "href": "/bybit-robo-1500-millones/"
+    },
+    {
+      "h": "178 organizaciones en un día.",
+      "p": "Recibieron código malicioso por un script de pruebas A/B, sin que nadie hackeara sus webs.",
+      "k": "cifra",
+      "href": "/optimizely-codigo-malicioso-178-sitios/"
+    },
+    {
+      "h": "67.000 tiendas que no existían.",
+      "p": "Es lo que encontraron en China en siete apps de comida a domicilio.",
+      "k": "cifra",
+      "href": "/restaurantes-falsos-apps-de-comida/"
+    },
+    {
+      "h": "93 controles.",
+      "p": "Son los que tiene la ISO 27001:2022 para ordenar la seguridad de una organización.",
+      "k": "cifra",
+      "href": "/iso-27001-auditor-interno/"
+    },
+    {
+      "h": "22 horas.",
+      "p": "Es lo que unos atacantes estuvieron dentro de la nube Spot de Rackspace. Después, la empresa decidió cerrarla.",
+      "k": "cifra",
+      "href": "/rackspace-spot-cierre-tras-brecha/"
     }
   ],
   "focus": [

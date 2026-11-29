@@ -1295,6 +1295,10 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 .welcome-kind svg { width: 15px; height: 15px; fill: none; stroke: var(--wk); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .welcome-kind--dato { --wk: var(--dot); }
 .welcome-kind--mito { --wk: var(--amber); }
+.welcome-kind--reto { --wk: var(--accent); }
+.welcome-kind--cifra { --wk: var(--link); }
+/* las cifras se leen como un número grande: el titular gana peso tipográfico */
+.welcome:has(.welcome-kind--cifra) .welcome-h { font-size: clamp(42px, 6vw, 72px); letter-spacing: -.045em; }
 .welcome-kind--consejo svg { animation: wk-glow 2.4s ease-in-out 1s 2; }
 @keyframes wk-in { from { opacity: 0; transform: translateY(3px) scale(.96); } }
 @keyframes wk-glow { 50% { filter: drop-shadow(0 0 5px var(--wk)); } }
