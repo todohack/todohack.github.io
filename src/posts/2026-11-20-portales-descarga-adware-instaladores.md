@@ -4,7 +4,7 @@ description: Los portales de descargas nacieron para ordenar el shareware. Para 
 gancho: "Bajaste Nmap del sitio más famoso de descargas. Te instaló una barra de herramientas."
 gancho_texto: "Download.com, SourceForge y Softonic fueron sinónimo de descargar programas. Luego, de instaladores llenos de basura."
 tags: [historia, malware]
-relacionados: [shareware-bbs-disquetes-infeccion, descargas-falsas-anuncios-hoy, efecto-mariposa-brain-1986]
+relacionados: [q-dir-desktopok-instalador-oficial-troyano, shareware-bbs-disquetes-infeccion, descargas-falsas-anuncios-hoy]
 ---
 
 Con la llegada de la web, las BBS y los disquetes quedaron atrás. En su lugar aparecieron los portales de descargas: sitios con miles de programas ordenados por categoría, reseñas y un botón grande que decía "Descargar". Para millones de personas, fueron la puerta de entrada al software.
