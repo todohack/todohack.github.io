@@ -76,9 +76,12 @@ const KINDS = ['consejo', 'dato', 'mito', 'reto', 'cifra'];
 
 // ---------- encargo para Claude ----------
 async function preparar() {
-  const lista = await candidatas(); // si los feeds fallan todos, queda el plan B (temas atemporales)
+  const previas = process.env.PROPUESTAS ? JSON.parse(process.env.PROPUESTAS) : [];
+  // filtro duro: fuera las noticias cuyos enlaces ya salieron en un PR anterior (Claude solo ve las que quedan)
+  const usados = new Set(previas.flatMap(x => (x.body || '').match(/https?:\/\/[^\s)>\]]+/g) || []).map(u => u.replace(/[/.,]+$/, '')));
+  const lista = (await candidatas()).filter(x => !usados.has(x.link.replace(/[/.,]+$/, ''))); // sin feeds queda el plan B
   const temas = fs.readFileSync(path.join(import.meta.dirname, 'temas.md'), 'utf8');
-  const propuestas = process.env.PROPUESTAS ? JSON.parse(process.env.PROPUESTAS).map(x => x.title) : [];
+  const propuestas = previas.map(x => x.title);
   const post = path.join(SALIDA, 'post.json');
   const md = `${fs.readFileSync(path.join(import.meta.dirname, 'guia.md'), 'utf8')}
 
@@ -116,7 +119,7 @@ ${postsExistentes().slice(0, 60).map(x => `- /${x.slug}/ (${x.fecha}) ${x.titulo
 # Temas atemporales (plan B)
 ${temas}
 
-# Propuestas anteriores (no repetir)
+# Propuestas anteriores (no repetir el MISMO HECHO aunque otro medio lo cuente con otro título)
 ${propuestas.map(t => '- ' + t).join('\n') || '(ninguna)'}
 `;
   fs.mkdirSync(SALIDA, { recursive: true });

@@ -35,7 +35,7 @@ jobs:
           gh label create noticia --color 39ff14 --description "Propuesta del motor de noticias" --force >/dev/null
           n=$(gh pr list --label noticia --state open --json number --jq length)
           echo "abiertas=$n" >> "$GITHUB_OUTPUT"
-          echo "PROPUESTAS=$(gh pr list --label noticia --state all --limit 40 --json title --jq -c .)" >> "$GITHUB_ENV"
+          echo "PROPUESTAS=$(gh pr list --label noticia --state all --limit 40 --json title,body --jq -c .)" >> "$GITHUB_ENV"
 
       - name: Preparar encargo
         if: steps.pendiente.outputs.abiertas == '0'
