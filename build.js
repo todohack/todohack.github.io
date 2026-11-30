@@ -370,8 +370,9 @@ for (const [i, p] of posts.entries()) {
   const newer = posts[i - 1], older = posts[i + 1];
   const toc = p.headings.length >= 2
     ? `<aside class="toc-rail"><details class="toc" open><summary class="toc-title">En este artículo</summary><ol>${p.headings.map(h => `<li><a href="#${h.id}">${h.text}</a></li>`).join('')}</ol><a class="toc-top" href="#main">Volver arriba</a></details></aside>` : '';
-  // Enlazado interno: hasta 3 posts que comparten tema, sin repetir los de anterior/siguiente.
-  const related = posts.filter(q => q !== p && q !== newer && q !== older && q.temas.some(t => p.temas.includes(t))).slice(0, 3);
+  // Enlazado interno: primero los elegidos a mano (`relacionados:` en el encabezado), luego posts del mismo tema; hasta 3, sin repetir anterior/siguiente.
+  const elegidos = (p.relacionados || []).map(s => { const q = posts.find(x => x.slug === s); assert(q, `${p.slug}: relacionados apunta a "${s}", que no existe`); return q; });
+  const related = [...new Set([...elegidos, ...posts.filter(q => q.temas.some(t => p.temas.includes(t)))])].filter(q => q !== p && q !== newer && q !== older).slice(0, 3);
   write(`${p.slug}/index.html`, layout({
     title: p.title, description: p.description, url: `/${p.slug}/`, image: p.img, type: 'article', post: p,
     body: `<div class="progress" aria-hidden="true"></div>

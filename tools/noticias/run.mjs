@@ -103,11 +103,13 @@ async function preparar() {
                "tintas": ["3 distintas de: ${TINTAS.join(', ')} (forma, detalle, fondo; el fondo suele ser yellow o mint)"] },
   "inicio": [{ "h": "≤70 car.", "p": "≤140 car.", "k": "uno de: ${KINDS.join(', ')}" }],
   "resumen": "3 a 5 líneas para el editor: qué pasó, qué ángulo le das y por qué interesa",
-  "fuentes": ["URLs que leíste"]
+  "fuentes": ["URLs que leíste"],
+  "relacionados": ["1 a 3 slugs de posts del blog que de verdad continúan la historia (mismo tema, patrón o lección), el más cercano primero"]
 }
 \`\`\`
    **Plan B (nunca te quedes sin post):** si ninguna noticia cumple, o no hay noticias, elige el primer tema de la lista «Temas atemporales» que no esté ya en el blog ni en las propuestas anteriores. Busca y lee con WebFetch al menos 2 fuentes serias sobre él (informes oficiales, medios reconocidos, Wikipedia solo como apoyo) y escribe el post igual. En «resumen» empieza con «Plan B:».
    Solo si es imposible conseguir fuentes, escribe \`{"nada": "motivo en una frase"}\`.
+   **Encadenar (para que quien llega siga leyendo):** enlaza dentro del cuerpo, de forma natural, al menos uno de los «relacionados» con su ruta \`/slug/\` (el primero que enlaces aparece en el inicio como «Y después»). El motor además pondrá este post de primero en el «Sigue leyendo» de esos posts viejos: elige solo relaciones reales.
 4. Revisa con \`node tools/noticias/run.mjs --revisar ${post}\` y corrige hasta que imprima \`[]\`.
 
 # Noticias recientes${lista.length ? '' : ' (hoy no respondió ningún feed: usa el plan B)'}
@@ -138,6 +140,12 @@ function revisar(p, existentes) {
   len('title', 60, 20); len('description', 155, 120); len('gancho', 70, 15); len('gancho_texto', 140, 30); len('resumen', 900, 40);
   if (!Array.isArray(p.tags) || !p.tags.length || p.tags.length > 3 || p.tags.some(t => !TAGS.includes(t))) e.push('tags: 1 a 3 de la lista');
   if (!Array.isArray(p.fuentes) || !p.fuentes.length || p.fuentes.some(u => !/^https?:\/\//.test(u))) e.push('fuentes: lista de URLs');
+  if (!Array.isArray(p.relacionados) || !p.relacionados.length || p.relacionados.length > 3) e.push('relacionados: 1 a 3 slugs');
+  else {
+    const malos = p.relacionados.filter(s => !existentes.some(x => x.slug === s));
+    if (malos.length) e.push('relacionados que no existen en el blog: ' + malos.join(', '));
+    if (!p.relacionados.some(s => (p.cuerpo || '').includes(`/${s}/`))) e.push('enlaza dentro del cuerpo al menos uno de los relacionados con /slug/');
+  }
   const b = str('cuerpo');
   if (!/^::: leccion\n[\s\S]+?\n:::$/m.test(b)) e.push('falta el bloque ::: leccion … :::');
   if (!/^::: fuentes Fuentes\n[\s\S]+?\n:::$/m.test(b)) e.push('falta el bloque ::: fuentes Fuentes … :::');
@@ -165,7 +173,18 @@ function escribir() {
   if (errores.length) throw new Error('el post no pasó la revisión: ' + errores.join('; '));
   const q = s => `"${s.replace(/"/g, '«').trim()}"`;
   const archivo = `src/posts/${HOY}-${p.slug}.md`;
-  fs.writeFileSync(path.join(ROOT, archivo), `---\ntitle: ${q(p.title)}\ndescription: ${q(p.description)}\ngancho: ${q(p.gancho)}\ngancho_texto: ${q(p.gancho_texto)}\ntags: [${p.tags.join(', ')}]\n---\n\n${p.cuerpo.trim()}\n`);
+  fs.writeFileSync(path.join(ROOT, archivo), `---\ntitle: ${q(p.title)}\ndescription: ${q(p.description)}\ngancho: ${q(p.gancho)}\ngancho_texto: ${q(p.gancho_texto)}\ntags: [${p.tags.join(', ')}]\nrelacionados: [${p.relacionados.join(', ')}]\n---\n\n${p.cuerpo.trim()}\n`);
+
+  // retroenlaces: el post nuevo entra de primero en el «Sigue leyendo» de cada relacionado (máx. 3 por post)
+  for (const s of p.relacionados) {
+    const f = fs.readdirSync(path.join(ROOT, 'src/posts')).find(n => n.slice(11, -3) === s);
+    const fp = path.join(ROOT, 'src/posts', f), src = fs.readFileSync(fp, 'utf8');
+    const fin = src.indexOf('\n---', 4); // cierre del encabezado
+    const head = src.slice(0, fin), m = head.match(/^relacionados:\s*\[(.*)\]\s*$/m);
+    const lista = [p.slug, ...(m ? m[1].split(',').map(x => x.trim()).filter(x => x && x !== p.slug) : [])].slice(0, 3);
+    const linea = `relacionados: [${lista.join(', ')}]`;
+    fs.writeFileSync(fp, (m ? head.replace(m[0], linea) : head + '\n' + linea) + src.slice(fin));
+  }
 
   const autoP = path.join(ROOT, 'tools/portadas/auto.json');
   const auto = fs.existsSync(autoP) ? JSON.parse(fs.readFileSync(autoP, 'utf8')) : {};
