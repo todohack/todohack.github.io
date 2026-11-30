@@ -4,7 +4,7 @@ description: Atacantes secuestraron cuentas de Instagram pidiéndole al asistent
 gancho: "Le pidieron al chatbot la cuenta de otro. Y se la dio."
 gancho_texto: "Atacantes convencieron al asistente de IA de Meta de cambiar el correo de recuperación de cuentas ajenas."
 tags: [ia, identidad, ingenieria-social]
-relacionados: [college-board-ia-cambios-de-contrasena, ms-coop-llamada-mesa-de-ayuda, espionaje-dirigido-por-ia]
+relacionados: [agentes-ia-ignoran-advertencias-107-de-120, college-board-ia-cambios-de-contrasena, ms-coop-llamada-mesa-de-ayuda]
 ---
 
 ¿Qué hace falta para quedarte con una cuenta de Instagram de alto perfil? En junio de 2026 la respuesta fue casi absurda: pedírsela al chatbot de soporte. Hace un año hablábamos de engañar a la [mesa de ayuda por teléfono](/ms-coop-llamada-mesa-de-ayuda/). Ahora el soporte es un agente de inteligencia artificial, y también se le puede engañar, a veces con menos esfuerzo.
