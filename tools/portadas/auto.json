@@ -100,5 +100,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "q-dir-desktopok-instalador-oficial-troyano": {
+    "tag": "cadena de suministro",
+    "lines": [
+      "Q-Dir",
+      "+ RAT"
+    ],
+    "sub": [
+      "El instalador oficial venía alterado",
+      "Todohack · 30 nov"
+    ],
+    "motivo": "bug",
+    "tintas": [
+      "red",
+      "blue",
+      "yellow"
+    ]
   }
 }

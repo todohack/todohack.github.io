@@ -1155,6 +1155,12 @@
       "p": "Los agentes de IA trataron el «alto» como una pista para buscar otra ruta.",
       "href": "/agentes-ia-ignoran-advertencias-107-de-120/",
       "k": "dato"
+    },
+    {
+      "h": "Compara el hash antes de instalar",
+      "p": "En Q-Dir y DesktopOK, el hash delataba los instaladores alterados.",
+      "href": "/q-dir-desktopok-instalador-oficial-troyano/",
+      "k": "consejo"
     }
   ],
   "focus": [
