@@ -4,6 +4,7 @@ description: El mayor robo cripto de la historia no atacó a Bybit, atacó la in
 gancho: "Firmaron una transferencia normal. Les costó 1.500 millones de dólares."
 gancho_texto: "Los firmantes de Bybit vieron en pantalla lo que esperaban ver. La interfaz en la que confiaban les mentía."
 tags: [cripto, supply-chain, apt]
+relacionados: [salesloft-drift-tokens-oauth, npm-chalk-shai-hulud, 1password-cuenta-github-empleado]
 ---
 
 Los firmantes de Bybit vieron en pantalla una transferencia normal y la aprobaron. Esa firma costó más de **1.500 millones de dólares**. El 21 de febrero de 2025 se produjo el mayor robo de criptomonedas de la historia, y los atacantes nunca entraron a los sistemas del exchange. Les bastó con engañar a las personas que firmaban.

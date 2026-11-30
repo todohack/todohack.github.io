@@ -4,6 +4,7 @@ description: Qué evalúa la Ethical Hacking Certified Associate de CertJoin, c�
 gancho: "¿Por dónde empiezo en hacking ético? Una certificación para dar el paso."
 gancho_texto: "Qué evalúa la EHCA de CertJoin, cómo es el examen y cómo prepararla sin perderte."
 tags: [certificaciones, laboratorio]
+relacionados: [pmj-pentester-mentor-junior, maquinas-pmj-pentesting, comptia-security-plus-en-que-consiste]
 ---
 
 Hay un dato del examen EHCA que me parece revelador: casi un tercio de las preguntas no trata de hackear nada, sino de ética, leyes e informes. La **EHCA** (*Ethical Hacking Certified Associate*) de CertJoin es una certificación de nivel inicial para quien da sus primeros pasos en seguridad ofensiva. Yo la obtuve al completar el programa [PMJ de Hacker Mentor](/pmj-pentester-mentor-junior/). Te cuento qué evalúa y cómo prepararla.

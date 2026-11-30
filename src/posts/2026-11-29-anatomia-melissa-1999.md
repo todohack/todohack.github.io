@@ -4,6 +4,7 @@ description: Un documento de Word y una macro de pocas líneas tumbaron el corre
 gancho: "Te llegó un documento de un compañero. Abrirlo era mandarlo a 50 personas más."
 gancho_texto: "Melissa no rompió ninguna contraseña: usó Word, Outlook y la confianza entre colegas."
 tags: [historia, malware, phishing]
+relacionados: [efecto-mariposa-iloveyou, anatomia-cih-chernobyl-1998, es-phishing-lee-las-cabeceras]
 ---
 
 Hay virus que impresionan por lo sofisticados. Melissa impresiona por lo contrario: era una macro de Word bastante simple. Lo brillante (y lo peligroso) fue que no necesitaba romper nada. Usaba las herramientas que todas las oficinas tenían abiertas y la confianza que nos tenemos entre compañeros.

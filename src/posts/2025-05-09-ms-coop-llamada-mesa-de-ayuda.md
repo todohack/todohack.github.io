@@ -4,6 +4,7 @@ description: Dos gigantes del comercio británico cayeron por el mismo punto dé
 gancho: "A M&S y Co-op no les rompieron nada: les bastó una llamada."
 gancho_texto: "Los atacantes se hicieron pasar por empleados y la mesa de ayuda les restableció la contraseña."
 tags: [ingenieria-social, ransomware, identidad]
+relacionados: [chatbot-meta-cuentas-instagram, stryker-equipos-borrados, jaguar-land-rover-ciberataque]
 ---
 
 Si vienes del soporte técnico, como yo, este caso te va a doler. En abril de 2025, dos de las cadenas comerciales más grandes de Reino Unido, **Marks & Spencer** y **Co-op**, sufrieron ciberataques que arrancaron de la forma más simple: una llamada telefónica.

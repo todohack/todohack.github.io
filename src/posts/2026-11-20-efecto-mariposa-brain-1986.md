@@ -4,6 +4,7 @@ description: Dos hermanos de Lahore escribieron el primer virus para PC para pro
 gancho: "El primer virus de PC traía la dirección de sus autores. Y su teléfono."
 gancho_texto: "Dos hermanos paquistaníes querían frenar las copias piratas de su programa. Terminaron atendiendo llamadas de medio mundo."
 tags: [historia, malware]
+relacionados: [efecto-mariposa-gusano-morris, shareware-bbs-disquetes-infeccion, anatomia-cih-chernobyl-1998]
 ---
 
 Imagina insertar un disquete en tu computadora en 1987 y que, al revisarlo, aparezca una etiqueta que dice ©Brain. En el sector de arranque, un mensaje: "Welcome to the Dungeon", el nombre de una empresa, una dirección en Lahore, Pakistán, y **tres números de teléfono**. Y una frase al final que hoy suena casi cómica: contáctenos para la vacuna.

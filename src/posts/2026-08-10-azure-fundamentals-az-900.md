@@ -4,6 +4,7 @@ description: Qué evalúa la certificación de fundamentos de Microsoft Azure, c
 gancho: "La certificación de nube que también es de seguridad."
 gancho_texto: "Qué evalúa AZ-900, cómo es el examen y por qué es una buena puerta de entrada aunque vengas de redes."
 tags: [certificaciones, azure]
+relacionados: [asegura-tu-cuenta-de-azure, cisco-ccna-redes, iso-27001-auditor-interno]
 ---
 
 Cuando un atacante busca datos valiosos, casi siempre acaba en la nube. Ahí viven las bases de datos, los correos y las copias de seguridad de la mayoría de las empresas. Por eso una de mis certificaciones es la **AZ-900: Microsoft Azure Fundamentals**, el punto de partida oficial de Microsoft para cualquier carrera en Azure.

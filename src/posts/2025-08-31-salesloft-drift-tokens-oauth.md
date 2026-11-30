@@ -4,6 +4,7 @@ description: Los atacantes no necesitaron contraseñas. Usaron la llave que una 
 gancho: "No robaron contraseñas. Usaron la llave que ya estaba dentro."
 gancho_texto: "Tokens OAuth de una integración abrieron decenas de cuentas de Salesforce sin tocar un solo login."
 tags: [supply-chain, cloud, identidad]
+relacionados: [1password-cuenta-github-empleado, bybit-robo-1500-millones, trivy-escaner-envenenado]
 ---
 
 Piensa en cuántas aplicaciones conectaste alguna vez a tu correo, tu CRM o tu nube con un simple botón de "Permitir acceso". Cada una guarda un **token**, algo parecido a una llave que le dice al sistema "esta app ya tiene permiso". En agosto de 2025, alguien robó las llaves de una de esas integraciones y abrió las puertas de muchas empresas a la vez.

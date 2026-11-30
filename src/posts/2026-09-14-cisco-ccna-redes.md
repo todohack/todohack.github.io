@@ -4,6 +4,7 @@ description: Los tres cursos de Cisco Networking Academy que preparan para el CC
 gancho: "No puedes atacar lo que no entiendes: empieza por las redes."
 gancho_texto: "Los tres cursos de Cisco que preparan para el CCNA y por qué son la base de cualquier hacker."
 tags: [certificaciones, redes]
+relacionados: [wireshark-tu-primera-captura, azure-fundamentals-az-900, certificacion-ehca-hacking-etico]
 ---
 
 No puedes atacar ni defender lo que no entiendes, y casi todo lo que se ataca viaja por una red. Por eso, antes de lanzarme de lleno a la seguridad, completé la ruta **CCNA de Cisco Networking Academy**, que se divide en tres cursos.

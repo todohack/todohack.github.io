@@ -4,6 +4,7 @@ description: Un mensaje viral anunció un ciberataque global con bancos e intern
 gancho: "Te dijeron que sacaras efectivo y cargaras la batería. No pasó nada."
 gancho_texto: "El supuesto ciberataque global del 17 de noviembre salió de un simulacro de un minuto en la radio de Estados Unidos."
 tags: [desinformacion, ingenieria-social]
+relacionados: [faa-router-despegues-detenidos, caida-microsoft-365-noviembre, restaurantes-falsos-apps-de-comida]
 ---
 
 "Saca efectivo. Compra agua y comida para una semana. Carga las baterías externas. Pon el teléfono en 2G. Acuerda con tu familia a qué hora se van a comunicar." Ese era, más o menos, el consejo de un mensaje que circuló a mediados de noviembre de 2026. La razón: un **ciberataque global** el 17 de noviembre que iba a dejar sin luz, sin internet y sin cajeros a medio mundo.

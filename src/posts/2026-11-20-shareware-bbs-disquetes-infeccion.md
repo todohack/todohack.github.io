@@ -4,6 +4,7 @@ description: El shareware nació como un pacto de confianza: pruébalo y paga si
 gancho: "El primer ransomware no llegó por internet. Llegó por correo, en un disquete."
 gancho_texto: "Las BBS y los disquetes compartidos hicieron famoso al shareware. También fueron la primera autopista del malware."
 tags: [historia, malware]
+relacionados: [portales-descarga-adware-instaladores, efecto-mariposa-brain-1986, descargas-falsas-anuncios-hoy]
 ---
 
 En 1982, Andrew Fluegelman publicó un programa de comunicaciones para la IBM PC, PC-Talk, con una propuesta rara para la época: cópialo, compártelo, y si te sirve, mándame lo que te parezca justo. Lo llamó *freeware* y él mismo lo describió como un experimento de economía más que de altruismo. Casi al mismo tiempo, Jim Knopf hizo lo mismo con PC-File, y Bob Wallace, el noveno empleado de Microsoft, dejó la empresa en 1983 para distribuir su procesador de texto PC-Write con un nombre que se quedó: **shareware**.

@@ -4,6 +4,7 @@ description: "Usuarios de pCloud Pass vieron dispositivos desconocidos en sus cu
 gancho: "Un dispositivo «pd» entró a su gestor de claves"
 gancho_texto: "pCloud Pass confirmó un ataque tras alertas de dispositivos desconocidos, incluso con 2FA. Qué se sabe y qué revisar hoy."
 tags: [cuentas, identidad, defensa]
+relacionados: [1password-cuenta-github-empleado, contrasenas-2fa-y-passkeys, microsoft-authenticator-authmask]
 ---
 
 Llega una alerta: un dispositivo nuevo se conectó a tu gestor de contraseñas. Tú no fuiste. Y tenías la verificación en dos pasos (2FA) activada.

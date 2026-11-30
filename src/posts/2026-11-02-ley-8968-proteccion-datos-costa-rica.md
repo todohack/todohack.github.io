@@ -4,6 +4,7 @@ description: Qué datos protege la ley costarricense, qué derechos te da, qué 
 gancho: "¿Qué puede hacer una empresa con tu cédula en Costa Rica?"
 gancho_texto: "La Ley 8968 en una página: qué datos protege, qué derechos te da y qué multas fija la PRODHAB."
 tags: [certificaciones, privacidad]
+relacionados: [rakuten-datos-reales-en-pruebas, canvas-shinyhunters-escuelas, iso-27001-auditor-interno]
 ---
 
 Cada vez que das tu cédula, tu teléfono o tu correo para una promoción, alguien guarda esos datos. La pregunta es qué puede hacer con ellos y qué puedes exigirle tú. En el [post de ISO 27001](/iso-27001-auditor-interno/) vimos cómo se gestiona la seguridad de la información. Hoy toca la ley que dice qué se puede hacer con los datos de las personas. Hice el curso de Ley de Protección de Datos Personales de la Academia Hacker Mentor (40 horas), junto con los talleres de delegado de protección de datos, gestión de incidentes, borrado seguro y teletrabajo. Este es el resumen, aterrizado a Costa Rica.

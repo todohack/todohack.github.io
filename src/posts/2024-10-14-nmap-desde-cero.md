@@ -4,6 +4,7 @@ description: Los comandos de Nmap que de verdad vas a usar, explicados uno a uno
 gancho: "Todo internet se puede escanear en menos de seis minutos."
 gancho_texto: "Herramientas como masscan recorren todas las direcciones IPv4 en un puerto. Si tu servidor está expuesto, asume que alguien ya lo vio."
 tags: [laboratorio, reconocimiento, kali]
+relacionados: [wireshark-tu-primera-captura, Kali-Linux-para-Hackers, maquinas-pmj-pentesting]
 ---
 
 ## Antes de tocar nada, mira

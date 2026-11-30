@@ -4,6 +4,7 @@ description: Los portales de descargas casi desaparecieron, pero el riesgo no: h
 gancho: "Buscaste el programa en Google. El primer resultado era un anuncio. Y el anuncio era falso."
 gancho_texto: "El FBI ya advirtió que los delincuentes compran anuncios en buscadores para suplantar sitios de descarga."
 tags: [malware, fraude]
+relacionados: [portales-descarga-adware-instaladores, shareware-bbs-disquetes-infeccion, restaurantes-falsos-apps-de-comida]
 ---
 
 Hoy casi nadie entra a un portal de descargas como en los 2000. Buscas el programa en Google, haces clic en el primer resultado y lo bajas. Parece más seguro. El problema es que los delincuentes también lo saben, y ahora pagan para estar en ese primer resultado.

@@ -4,6 +4,7 @@ description: Un solo proveedor de software compartido detuvo los mostradores de 
 gancho: "Un solo proveedor y varios aeropuertos europeos volvieron al papel."
 gancho_texto: "Un ransomware en el software de check-in compartido detuvo mostradores en pleno fin de semana."
 tags: [ransomware, supply-chain, infraestructura-critica]
+relacionados: [jaguar-land-rover-ciberataque, caida-microsoft-365-noviembre, faa-router-despegues-detenidos]
 ---
 
 Miles de pasajeros haciendo fila con **tarjetas de embarque escritas a mano**, en pleno 2025. Esa imagen salió de un solo ataque a un proveedor de software que muchos aeropuertos europeos compartían sin darse cuenta de cuánto dependían de él.

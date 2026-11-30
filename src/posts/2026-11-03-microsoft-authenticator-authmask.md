@@ -4,6 +4,7 @@ description: Qué fue AuthMask (CVE-2026-80097): la falla de Microsoft Authentic
 gancho: "Una app decía «soy Teams» y Microsoft Authenticator le creía."
 gancho_texto: "Así funcionaba AuthMask: sin permisos especiales, se llevaba el acceso a tu cuenta de trabajo."
 tags: [identidad, vulnerabilidades, parcheo]
+relacionados: [contrasenas-2fa-y-passkeys, windows-parche-ntlm-autenticacion, pcloud-pass-dispositivo-desconocido-alerta]
 ---
 
 Instalamos Microsoft Authenticator para estar más seguros. Es la app que aprueba nuestros inicios de sesión y la que nos recomienda cualquier equipo de TI. Por eso este caso me parece tan incómodo: hasta su corrección en septiembre, en Android, esa misma app podía entregarle las llaves de tu cuenta de trabajo a cualquier otra app que se lo pidiera con el nombre correcto.

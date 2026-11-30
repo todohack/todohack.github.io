@@ -4,6 +4,7 @@ description: Captura, filtra y entiende lo que viaja por tu red de laboratorio, 
 gancho: "Tu contraseña puede cruzar la red escrita tal cual."
 gancho_texto: "Con Wireshark y una web sin cifrado, se ve en pantalla. Pruébalo en tu laboratorio, no en la red de otro."
 tags: [laboratorio, redes, wireshark]
+relacionados: [nmap-desde-cero, cisco-ccna-redes, es-phishing-lee-las-cabeceras]
 ---
 
 ## Ver una contraseña viajar por la red

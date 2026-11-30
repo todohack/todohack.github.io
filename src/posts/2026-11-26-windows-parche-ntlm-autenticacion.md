@@ -4,6 +4,7 @@ description: Las actualizaciones de noviembre de Windows cierran una falla grave
 gancho: "Instalaste el parche de seguridad. Ahora la mitad de tus usuarios no puede entrar."
 gancho_texto: "Microsoft endureció NTLM para cerrar una falla grave. Los sistemas que lo implementaban mal dejaron de funcionar."
 tags: [parcheo, identidad]
+relacionados: [microsoft-authenticator-authmask, caida-microsoft-365-noviembre, efecto-mariposa-blaster-patch-tuesday]
 ---
 
 Es el dilema clásico de cualquier administrador: aplicar el parche de seguridad o esperar a ver si rompe algo. Este mes, con Windows, pasaron las dos cosas.

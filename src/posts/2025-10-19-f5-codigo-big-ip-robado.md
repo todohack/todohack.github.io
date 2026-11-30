@@ -4,6 +4,7 @@ description: Cuando roban el código fuente de los equipos que protegen tu red, 
 gancho: "Robaron el código de los equipos que protegen tu red."
 gancho_texto: "Cuando el atacante lee el código fuente de BIG-IP, el reloj empieza a correr para cada cliente."
 tags: [supply-chain, apt, vulnerabilidades]
+relacionados: [toolshell-sharepoint, octubre-negro-2026, trivy-escaner-envenenado]
 ---
 
 Si alguien se llevara los planos de la cerradura que usa medio mundo, no tendrías que esperar a que abra una puerta para preocuparte. Algo así le pasó a **F5**: en octubre de 2025 supimos que un atacante se había llevado el código fuente de **BIG-IP**, unos equipos que están en el borde de la red de miles de empresas y gobiernos. Reparten el tráfico, publican aplicaciones y, muchas veces, son la puerta de entrada.

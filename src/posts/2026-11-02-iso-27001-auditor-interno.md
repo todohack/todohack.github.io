@@ -4,6 +4,7 @@ description: Qué exige la norma de seguridad de la información, cómo se orden
 gancho: "93 controles, una norma y muchas preguntas de auditor."
 gancho_texto: "ISO 27001:2022 explicada sin jerga: qué exige, cómo se ordena y cómo es la certificación de auditor interno."
 tags: [certificaciones]
+relacionados: [ley-8968-proteccion-datos-costa-rica, comptia-security-plus-en-que-consiste, azure-fundamentals-az-900]
 ---
 
 Un firewall de última generación no sirve de nada si nadie sabe qué hay que proteger, ni quién responde cuando algo falla. De esa pregunta trata la ISO 27001, y por eso me interesó tanto. Hasta ahora este blog ha sido muy técnico: escanear, capturar tráfico, analizar ataques. Hoy toca el lado de la gestión. Soy **auditor interno certificado en ISO/IEC 27001:2022** por CertiProf, y aquí resumo lo que aprendí en el curso y preparando el examen.

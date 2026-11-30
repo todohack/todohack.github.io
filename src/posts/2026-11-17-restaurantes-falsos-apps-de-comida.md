@@ -4,6 +4,7 @@ description: Cómo funcionan los restaurantes falsos en Uber Eats y otras apps, 
 gancho: "Pediste una hamburguesa a un restaurante que nunca existió."
 gancho_texto: "En Canadá, alguien registró restaurantes falsos en Uber Eats en minutos. En China encontraron 67.000."
 tags: [fraude, consumidor]
+relacionados: [descargas-falsas-anuncios-hoy, bulo-apagon-17-noviembre, es-phishing-lee-las-cabeceras]
 ---
 
 Tom Power pidió una hamburguesa por Uber Eats en Victoria, Canadá, el 13 de enero de 2025. Esperó horas. La app le insistía en que contactara al restaurante, Dushka Burger, en el 580 de Yates Street. El problema es que en esa dirección no había ningún restaurante. Dushka Burger nunca existió.

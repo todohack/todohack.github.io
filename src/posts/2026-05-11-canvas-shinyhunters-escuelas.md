@@ -4,6 +4,7 @@ description: ShinyHunters dice haber robado datos de miles de escuelas y secuest
 gancho: "En plena semana de exámenes, el login de las escuelas pedía rescate."
 gancho_texto: "ShinyHunters dice haber robado datos de miles de escuelas y secuestró pantallas de inicio de sesión para presionar."
 tags: [extorsion, educacion, privacidad]
+relacionados: [rakuten-datos-reales-en-pruebas, ley-8968-proteccion-datos-costa-rica, ms-coop-llamada-mesa-de-ayuda]
 ---
 
 Imagina que es época de exámenes finales, abres Canvas para entrar a tu curso y en lugar del login ves un mensaje de extorsión. Eso les pasó a estudiantes de tres escuelas el 7 de mayo de 2026. Canvas es la plataforma educativa de **Instructure**, y el grupo **ShinyHunters** la convirtió en el centro de una de las extorsiones más visibles del año.

@@ -4,6 +4,7 @@ description: Sin ransomware y sin pedir rescate, el objetivo era destruir. Así 
 gancho: "Borraron equipos en todo el mundo sin usar malware."
 gancho_texto: "Stryker no encontró ransomware ni malware. La pista apunta a la consola que administra los equipos."
 tags: [wiper, hacktivismo, identidad]
+relacionados: [efecto-mariposa-stuxnet, anatomia-cih-chernobyl-1998, ms-coop-llamada-mesa-de-ayuda]
 ---
 
 Imagina llegar a la oficina, encender la laptop y encontrarte con una pantalla vacía y el logo de un grupo de hackers. Ni un archivo. Ni una nota pidiendo dinero. Eso vivieron los empleados de **Stryker**, una de las grandes empresas de tecnología médica, el 11 de marzo de 2026.

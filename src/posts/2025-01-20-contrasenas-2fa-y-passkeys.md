@@ -4,6 +4,7 @@ description: Tres cambios sencillos que frenan la mayoría de robos de cuentas, 
 gancho: "Veinte minutos hoy te ahorran perder tu cuenta mañana."
 gancho_texto: "Tres cambios sencillos frenan la mayoría de robos de cuentas. Ninguno requiere ser experto."
 tags: [identidad, cuentas, basico]
+relacionados: [pcloud-pass-dispositivo-desconocido-alerta, microsoft-authenticator-authmask, 1password-cuenta-github-empleado]
 ---
 
 ## Casi nadie te hackea: te encuentran la llave

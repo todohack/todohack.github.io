@@ -4,6 +4,7 @@ description: Cómo un código inyectado en Optimizely Web robó cripto y tarjeta
 gancho: "Nadie hackeó la web de la BBC. Y aun así, la BBC sirvió malware."
 gancho_texto: "Un solo proveedor de pruebas A/B fue suficiente para inyectar código en 178 organizaciones durante casi un día."
 tags: [supply-chain, web]
+relacionados: [npm-chalk-shai-hulud, trivy-escaner-envenenado, salesloft-drift-tokens-oauth]
 ---
 
 El 16 de noviembre de 2026, a las 4:21 de la mañana (hora UTC), un fragmento de JavaScript apareció donde no debía. No estaba en el servidor de ninguna víctima. Estaba en el archivo que Optimizely, una plataforma de experimentos y pruebas A/B, sirve a sus clientes desde su propio dominio, `cdn.optimizely.com`.

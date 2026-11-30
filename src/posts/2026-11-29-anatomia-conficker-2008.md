@@ -4,6 +4,7 @@ description: Conficker infectó millones de PC con un fallo ya parchado y buscab
 gancho: "Para apagarlo había que bloquear 50.000 dominios. Cada día."
 gancho_texto: "Conficker obligó a registros de dominios de medio mundo a trabajar juntos para que su dueño no tomara el control."
 tags: [historia, malware, parcheo]
+relacionados: [efecto-mariposa-blaster-patch-tuesday, anatomia-cih-chernobyl-1998, efecto-mariposa-gusano-morris]
 ---
 
 En enero de 2009, aviones de la Marina francesa se quedaron en tierra porque no podían descargar sus planes de vuelo. La causa no era un ataque dirigido: era un gusano que se aprovechaba de un fallo de Windows parchado tres meses antes.

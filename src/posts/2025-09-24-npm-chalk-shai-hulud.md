@@ -4,6 +4,7 @@ description: Un phishing a un solo desarrollador envenenó paquetes con miles de
 gancho: "Un correo falso a un desarrollador envenenó miles de millones de descargas."
 gancho_texto: "Primero cayeron chalk y debug. Una semana después llegó un gusano que se copiaba solo por npm."
 tags: [supply-chain, phishing, desarrollo]
+relacionados: [trivy-escaner-envenenado, optimizely-codigo-malicioso-178-sitios, bybit-robo-1500-millones]
 ---
 
 Si programas en JavaScript, es muy probable que tu proyecto dependa de chalk o debug aunque nunca los hayas instalado a propósito. Vienen dentro de otras librerías, que vienen dentro de otras. En septiembre de 2025 esas dependencias invisibles se convirtieron en el vehículo de dos ataques encadenados a npm, el repositorio donde el mundo JavaScript comparte su código.

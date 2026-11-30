@@ -4,6 +4,7 @@ description: Por qué la FAA paró los despegues en todo EE. UU. el 13 de noviem
 gancho: "Un router nuevo dejó en tierra a todos los aviones de Estados Unidos."
 gancho_texto: "No fue un ataque, pero se comportó exactamente como uno: mil intentos de conexión cada pocos segundos contra una red antigua."
 tags: [resiliencia, caidas]
+relacionados: [caida-microsoft-365-noviembre, collins-aerospace-aeropuertos, bulo-apagon-17-noviembre]
 ---
 
 La tarde del 13 de noviembre de 2026, ningún avión pudo despegar en Estados Unidos. Los que ya estaban en el aire siguieron su ruta y aterrizaron con normalidad; los que estaban en tierra se quedaron ahí. En redes sociales nadie dudaba: tenía que ser un ciberataque.

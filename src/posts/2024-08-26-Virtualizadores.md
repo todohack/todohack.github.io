@@ -4,6 +4,7 @@ description: Compara las tres opciones más usadas para montar tu laboratorio de
 gancho: "VMware, VirtualBox o Hyper-V: uno es para ti."
 gancho_texto: "Antes de hackear algo necesitas dónde hacerlo. Cuál conviene según tu equipo y por qué."
 tags: [virtualizacion, laboratorio]
+relacionados: [Kali-Linux-para-Hackers, nmap-desde-cero, wireshark-tu-primera-captura]
 ---
 
 ## Dónde practicar sin romper nada

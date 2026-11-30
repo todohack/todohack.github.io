@@ -4,6 +4,7 @@ description: En mayo de 2000 un correo con asunto ILOVEYOU infectó a decenas de
 gancho: "Abriste una carta de amor. Era un programa que se reenviaba a todos tus contactos."
 gancho_texto: "Una tesis rechazada en Manila terminó en el gusano más famoso de la historia y en una ley que no existía."
 tags: [historia, phishing]
+relacionados: [anatomia-melissa-1999, es-phishing-lee-las-cabeceras, efecto-mariposa-brain-1986]
 ---
 
 El 4 de mayo de 2000 llegó un correo con un asunto que nadie quería ignorar: ILOVEYOU. Adentro, una línea pidiendo revisar la carta de amor adjunta, y un archivo: `LOVE-LETTER-FOR-YOU.TXT.vbs`.

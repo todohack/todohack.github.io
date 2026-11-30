@@ -5,6 +5,7 @@ description: Por qué nació Todohack: un laboratorio propio para aprender ciber
 gancho: "Todo blog de hacking empieza con una pregunta incómoda."
 gancho_texto: "Por qué nació Todohack: un laboratorio propio para aprender a romper cosas sin romper nada ajeno."
 tags: [presentacion]
+relacionados: [Kali-Linux-para-Hackers, contrasenas-2fa-y-passkeys, efecto-mariposa-gusano-morris]
 ---
 Todo blog empieza con una pregunta incómoda: ¿por qué alguien querría leerme? La mía es sencilla. Llevo un tiempo metido en la *ciberseguridad* y quiero compartir lo que voy aprendiendo.
 

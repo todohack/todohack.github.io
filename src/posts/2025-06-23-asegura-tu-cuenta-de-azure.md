@@ -4,6 +4,7 @@ description: Cinco ajustes que cierran las puertas más usadas por los atacantes
 gancho: "Cinco ajustes de Azure que los atacantes esperan que no hagas."
 gancho_texto: "MFA, acceso condicional y mínimo privilegio, en el orden en que de verdad conviene aplicarlos."
 tags: [azure, identidad, cloud]
+relacionados: [azure-fundamentals-az-900, contrasenas-2fa-y-passkeys, salesloft-drift-tokens-oauth]
 ---
 
 ## Por dónde entran de verdad

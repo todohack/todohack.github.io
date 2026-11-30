@@ -4,6 +4,7 @@ description: Qué es la certificación Security+ (SY0-701), cómo se reparte el 
 gancho: "Security+: cinco dominios que resumen la seguridad moderna."
 gancho_texto: "Qué cubre el examen SY0-701, cómo se reparte y qué conocimiento de verdad demuestra."
 tags: [certificaciones]
+relacionados: [certificacion-ehca-hacking-etico, iso-27001-auditor-interno, azure-fundamentals-az-900]
 ---
 
 Abre cualquier oferta de empleo de ciberseguridad para principiantes y haz la prueba: tarde o temprano aparece "Security+". Esta certificación no la tengo, la estoy estudiando. Aun así, creo que vale la pena resumir en qué consiste y, sobre todo, qué conocimiento organiza. Si estás empezando, su temario es un mapa muy útil de lo que un analista de seguridad debería dominar.

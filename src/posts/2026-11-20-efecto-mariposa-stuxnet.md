@@ -4,6 +4,7 @@ description: Una memoria USB, cuatro fallos desconocidos y centrifugadoras en Ir
 gancho: "No robó datos. Hizo girar centrifugadoras hasta romperlas."
 gancho_texto: "Stuxnet cruzó una red aislada en una memoria USB y mostró a los operadores datos normales mientras saboteaba las máquinas."
 tags: [historia, infraestructura-critica]
+relacionados: [anatomia-cih-chernobyl-1998, stryker-equipos-borrados, anatomia-conficker-2008]
 ---
 
 El 17 de junio de 2010, Sergey Ulasen, de una pequeña empresa antivirus de Bielorrusia llamada VirusBlokAda, encontró un programa extraño en computadoras de clientes en Irán. Lo bautizaron primero como Rootkit.Tmphider. El mundo lo conoce como **Stuxnet**.

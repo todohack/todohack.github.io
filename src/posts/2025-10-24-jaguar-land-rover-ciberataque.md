@@ -4,6 +4,7 @@ description: Semanas sin fabricar autos, miles de proveedores afectados y un res
 gancho: "Un ciberataque paró las fábricas de autos durante semanas."
 gancho_texto: "Miles de proveedores afectados y un rescate del gobierno: el ataque más caro de la historia británica."
 tags: [ransomware, infraestructura-critica, continuidad]
+relacionados: [collins-aerospace-aeropuertos, ms-coop-llamada-mesa-de-ayuda, rackspace-spot-cierre-tras-brecha]
 ---
 
 Casi siempre medimos un ciberataque en datos robados. Con **Jaguar Land Rover (JLR)** hay que cambiar la vara: fábricas detenidas, empleos en riesgo y dinero público para sostener a toda una cadena de proveedores.

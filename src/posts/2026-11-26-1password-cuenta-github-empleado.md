@@ -4,6 +4,7 @@ description: Un atacante usó la cuenta de GitHub de un empleado de 1Password pa
 gancho: "Las contraseñas estaban a salvo. Tu correo, no tanto."
 gancho_texto: "El gestor de contraseñas confirmó un acceso indebido. Su diseño protegió las bóvedas, pero el atacante se llevó lo necesario para un buen phishing."
 tags: [identidad, devsecops]
+relacionados: [pcloud-pass-dispositivo-desconocido-alerta, salesloft-drift-tokens-oauth, trivy-escaner-envenenado]
 ---
 
 El 25 de noviembre de 2026, 1Password, uno de los gestores de contraseñas más usados, publicó que un atacante había entrado en parte de sus sistemas. Lo empezaron a investigar el 19 de noviembre.

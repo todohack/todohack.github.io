@@ -4,6 +4,7 @@ description: Sin exploits ni malware: una base ClickHouse sin contraseña expuso
 gancho: "No hackearon DeepSeek. Su base de datos estaba abierta."
 gancho_texto: "Sin exploits ni malware: chats y claves API a la vista de cualquiera, en plena fiebre por la IA."
 tags: [ia, cloud, configuracion]
+relacionados: [rakuten-datos-reales-en-pruebas, rackspace-spot-cierre-tras-brecha, asegura-tu-cuenta-de-azure]
 ---
 
 Todo el mundo hablaba de lo barato que había sido entrenar el modelo de **DeepSeek**. Mientras tanto, un equipo de investigadores encontró algo mucho menos glamuroso: una base de datos de la empresa abierta a cualquiera que supiera dónde mirar. No hizo falta ningún exploit. Bastó una mala configuración.

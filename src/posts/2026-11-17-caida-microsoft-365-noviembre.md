@@ -4,6 +4,7 @@ description: Qué tumbó Outlook, Teams y Copilot del 12 al 14 de noviembre de 2
 gancho: "Un cambio de julio tumbó el correo de medio mundo en noviembre."
 gancho_texto: "Microsoft 365 estuvo caído casi dos días. No fue un ataque: fue un defecto escondido durante meses."
 tags: [resiliencia, caidas, nube]
+relacionados: [faa-router-despegues-detenidos, collins-aerospace-aeropuertos, windows-parche-ntlm-autenticacion]
 ---
 
 En un hotel de Alemania, el sistema que dosifica el cloro de la piscina falló. La alarma funcionó y quiso avisar al personal, como siempre, por correo electrónico. El correo no salió. Cinco personas resultaron heridas.

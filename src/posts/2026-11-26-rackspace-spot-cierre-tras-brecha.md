@@ -4,6 +4,7 @@ description: Tras una intrusión de 22 horas, Rackspace decidió cerrar su nube 
 gancho: "Tu proveedor de nube sufrió un ataque. Su solución fue apagar el servicio."
 gancho_texto: "Rackspace no arregló Spot: lo cerró. Sus clientes tienen hasta el 8 de diciembre para sacar todo."
 tags: [nube, continuidad]
+relacionados: [caida-microsoft-365-noviembre, deepseek-base-de-datos-expuesta, jaguar-land-rover-ciberataque]
 ---
 
 Normalmente, después de un ciberataque, la empresa limpia, parcha, pide disculpas y sigue. Rackspace hizo algo distinto: **cerró el servicio**.

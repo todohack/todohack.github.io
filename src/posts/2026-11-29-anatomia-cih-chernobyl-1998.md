@@ -4,6 +4,7 @@ description: CIH se escondía en los huecos de los programas y un 26 de abril bo
 gancho: "El archivo pesaba exactamente lo mismo. Por dentro, ya estaba infectado."
 gancho_texto: "CIH esperó a una fecha, borró discos enteros y dejó computadoras que ya no encendían."
 tags: [historia, malware]
+relacionados: [anatomia-melissa-1999, anatomia-conficker-2008, efecto-mariposa-stuxnet]
 ---
 
 La mayoría de los virus de los 90 eran molestos. CIH era otra cosa: el 26 de abril de 1999 dejó computadoras que ya no arrancaban, porque además de borrar el disco intentaba sobrescribir la BIOS, el pequeño programa de la placa base que se ejecuta antes que todo lo demás.

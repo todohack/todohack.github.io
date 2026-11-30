@@ -4,6 +4,7 @@ description: Hasta 11,25 millones de cuentas de una correduría japonesa expuest
 gancho: "El ataque no fue a producción. Fue al servidor de pruebas."
 gancho_texto: "Rakuten Securities guardaba datos reales de millones de clientes donde se prueban cambios. Alguien llegó primero."
 tags: [privacidad, devsecops]
+relacionados: [deepseek-base-de-datos-expuesta, ley-8968-proteccion-datos-costa-rica, canvas-shinyhunters-escuelas]
 ---
 
 En casi cualquier empresa que desarrolla software hay dos mundos. Producción, donde están los clientes reales, vigilada y con todos los controles. Y el entorno de pruebas, donde se ensayan los cambios antes de publicarlos, que suele tener menos vigilancia porque, en teoría, ahí no hay nada valioso.

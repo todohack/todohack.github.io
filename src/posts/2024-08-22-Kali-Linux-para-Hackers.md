@@ -5,6 +5,7 @@ description: Guía paso a paso para instalar Kali Linux en una máquina virtual,
 gancho: "Tu primer laboratorio de hacking cabe en una máquina virtual."
 gancho_texto: "Instala Kali Linux paso a paso, actualízalo y déjalo listo para practicar sin arriesgar tu computadora."
 tags: [kali, laboratorio]
+relacionados: [Virtualizadores, nmap-desde-cero, maquinas-pmj-pentesting]
 ---
 
 ## Tu herramienta más importante

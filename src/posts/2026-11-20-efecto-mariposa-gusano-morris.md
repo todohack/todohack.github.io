@@ -4,6 +4,7 @@ description: Un estudiante de Cornell quiso medir internet y un error de cálcul
 gancho: "Quería contar cuántas computadoras había en internet. La dejó de rodillas."
 gancho_texto: "Un error en una sola línea de lógica convirtió un experimento de estudiante en la primera gran crisis de internet."
 tags: [historia, malware]
+relacionados: [efecto-mariposa-brain-1986, efecto-mariposa-blaster-patch-tuesday, anatomia-conficker-2008]
 ---
 
 El 2 de noviembre de 1988, a las 8:30 de la noche, alguien lanzó un programa desde la red del MIT. No era del MIT: era de Robert Tappan Morris, un estudiante de doctorado de primer año en Cornell, que según la sentencia de apelación usó la red del MIT para que el rastro no llevara directo a su universidad.
