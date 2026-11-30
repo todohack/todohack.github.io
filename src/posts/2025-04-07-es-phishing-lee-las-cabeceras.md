@@ -4,7 +4,7 @@ description: El remitente que ves se puede falsificar. Las cabeceras no mienten 
 gancho: "El remitente de un correo es lo más fácil de falsificar."
 gancho_texto: "Las cabeceras no mienten tanto. Leerlas lleva dos minutos y te salva de más de un phishing."
 tags: [phishing, correo, ingenieria-social]
-relacionados: [efecto-mariposa-iloveyou, anatomia-melissa-1999, chatbot-meta-cuentas-instagram]
+relacionados: [madape-phishing-codigo-dispositivo-microsoft, efecto-mariposa-iloveyou, anatomia-melissa-1999]
 ---
 
 El nombre que aparece como remitente en tu bandeja es lo más fácil de falsificar de todo el correo. Cualquiera puede escribir "Tu Banco" en ese campo. Por eso, en casos como el de [M&S y Co-op](/ms-coop-llamada-mesa-de-ayuda/), el engaño sigue siendo la puerta de entrada favorita.
