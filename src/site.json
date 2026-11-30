@@ -1119,6 +1119,12 @@
       "p": "Es lo que unos atacantes estuvieron dentro de la nube Spot de Rackspace. Después, la empresa decidió cerrarla.",
       "k": "cifra",
       "href": "/rackspace-spot-cierre-tras-brecha/"
+    },
+    {
+      "h": "Un dispositivo «pd» entró a su gestor",
+      "p": "Usuarios de pCloud Pass vieron un equipo desconocido en sus cuentas aun con 2FA.",
+      "href": "/pcloud-pass-dispositivo-desconocido-alerta/",
+      "k": "dato"
     }
   ],
   "focus": [
