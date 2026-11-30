@@ -387,16 +387,19 @@ if (welcome && welcomeData) {
   link.hidden = !m.href;
   if (m.href) link.href = m.href;
   // consejos, datos y mitos: una etiqueta con icono propio y un enlace que dice qué vas a encontrar
+  // cada tipo es un pictograma que actúa su significado (piezas con clase wk-*, animadas en CSS)
   const KIND = {
-    caso: ['Caso real', 'Leer el caso', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/>'],
-    consejo: ['Consejo', 'Cómo aplicarlo', '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>'],
-    dato: ['¿Sabías que?', 'Leer la historia', '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'],
-    reto: ['Reto', 'Ponte a prueba', '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'],
-    cifra: ['En cifras', 'Ver el caso', '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'],
-    mito: ['Mito o realidad', 'Ver por qué', '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>'],
+    caso: ['Caso real', 'Leer el caso', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><g class="wk-mark"><path d="M12 8v4"/><path d="M12 16h.01"/></g>'],
+    dato: ['¿Sabías que?', 'Leer la historia', '<circle cx="12" cy="12" r="10"/><path class="wk-stem" d="M12 17v-6"/><path class="wk-dot" d="M12 7.5h.01"/>'],
+    reto: ['Reto', 'Ponte a prueba', '<circle class="wk-r3" cx="12" cy="12" r="10"/><circle class="wk-r2" cx="12" cy="12" r="6"/><circle class="wk-r1" cx="12" cy="12" r="2"/>'],
+    cifra: ['En cifras', 'Ver el caso', '<path d="M3 3v18h18"/><path class="wk-bar" d="M8 17v-3"/><path class="wk-bar" d="M13 17V5"/><path class="wk-bar" d="M18 17V9"/>'],
+    consejo: ['Consejo', 'Cómo aplicarlo', '<path d="M9 18h6"/><path d="M10 22h4"/><path class="wk-bulb" d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>'],
+    mito: ['Mito o realidad', 'Ver por qué', '<path d="M12 5v16"/><path d="M7 21h10"/><g class="wk-beam"><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/></g>'],
   };
   const kind = welcome.querySelector('.welcome-kind'), K = KIND[m.k];
-  if (kind) { kind.hidden = !K; if (K) { kind.className = 'welcome-kind welcome-kind--' + m.k; kind.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${K[2]}</svg>${K[0]}`; } }
+  if (kind) { kind.hidden = !K; if (K) { kind.className = 'welcome-kind welcome-kind--' + m.k; kind.innerHTML = `<span class="wk-badge"><svg viewBox="0 0 24 24" aria-hidden="true">${K[2]}</svg></span><span class="wk-label">${K[0]}</span>`; } }
+  // al pasar el ratón, el pictograma vuelve a actuar
+  if (kind && !kind.dataset.replay) { kind.dataset.replay = 1; kind.addEventListener('mouseenter', () => { kind.classList.remove('wk-play'); void kind.offsetWidth; kind.classList.add('wk-play'); }); }
   link.textContent = m.href === '#terminal' ? 'Abrir la terminal' : K ? K[1] : 'Leer el caso';
   const next = welcome.querySelector('.welcome-next');
   if (next) { next.hidden = !m.n; if (m.n) { const a = next.querySelector('a'); a.textContent = m.n.t; a.href = m.n.href; } }

@@ -1281,19 +1281,88 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 @keyframes welcome-next-in { from { opacity: 0; transform: translateY(4px); } }
 
 /* Inicio: consejos, datos y mitos con su propia etiqueta e icono (colores del tema activo) */
-.welcome-kind { --wk: var(--link); display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; padding: 3px 10px 3px 7px; border-radius: 999px; vertical-align: 2px; background: color-mix(in srgb, var(--wk) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wk) 35%, transparent); color: var(--ink); font: 650 13px/1.3 var(--sans); white-space: nowrap; animation: wk-in .5s .35s var(--ease) both; }
-.welcome-kind svg { width: 15px; height: 15px; fill: none; stroke: var(--wk); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Tipo del mensaje: un pictograma que actúa lo que significa al aparecer (y otra vez al pasar el ratón); sin caja */
+.welcome-kind { --wk: var(--link); display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; vertical-align: -6px; color: color-mix(in srgb, var(--wk) 55%, var(--ink)); font: 650 14px/1 var(--sans); white-space: nowrap; cursor: default; }
 .welcome-kind[hidden] { display: none; }
-.welcome-kind--caso { --wk: var(--accent); }
-.welcome-kind--dato { --wk: var(--dot); }
-.welcome-kind--mito { --wk: var(--amber); }
-.welcome-kind--reto { --wk: var(--accent); }
-.welcome-kind--cifra { --wk: var(--link); }
+.wk-badge { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--wk) 16%, transparent); }
+.wk-badge svg { width: 16px; height: 16px; fill: none; stroke: var(--wk); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.wk-label { opacity: 0; transform: translateX(-4px); }
+.welcome.is-ready .wk-label { animation: wk-label .4s .55s var(--ease) both; }
+@keyframes wk-label { to { opacity: 1; transform: none; } }
+/* un color por tipo (claro / oscuro), para distinguirlos de un vistazo */
+.welcome-kind--caso { --wk: #dc2626; }
+.welcome-kind--dato { --wk: #0891b2; }
+.welcome-kind--consejo { --wk: #c2410c; }
+.welcome-kind--mito { --wk: #7c3aed; }
+.welcome-kind--reto { --wk: #059669; }
+.welcome-kind--cifra { --wk: #2563eb; }
+:root[data-theme="dark"] .welcome-kind--caso { --wk: #f87171; }
+:root[data-theme="dark"] .welcome-kind--dato { --wk: #22d3ee; }
+:root[data-theme="dark"] .welcome-kind--consejo { --wk: #fbbf24; }
+:root[data-theme="dark"] .welcome-kind--mito { --wk: #a78bfa; }
+:root[data-theme="dark"] .welcome-kind--reto { --wk: #4ade80; }
+:root[data-theme="dark"] .welcome-kind--cifra { --wk: #60a5fa; }
 /* las cifras se leen como un número grande: el titular gana peso tipográfico */
 .welcome:has(.welcome-kind--cifra) .welcome-h { font-size: clamp(42px, 6vw, 72px); letter-spacing: -.045em; }
-.welcome-kind--consejo svg { animation: wk-glow 2.4s ease-in-out 1s 2; }
-@keyframes wk-in { from { opacity: 0; transform: translateY(3px) scale(.96); } }
-@keyframes wk-glow { 50% { filter: drop-shadow(0 0 5px var(--wk)); } }
+
+/* cada actuación corre al aparecer el mensaje (.is-ready) y se repite con .wk-play (ratón encima) */
+.wk-badge svg * { transform-box: fill-box; }
+/* Caso real: alerta que late y una onda de radar que sale del escudo */
+.welcome-kind--caso .wk-badge::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--wk); opacity: 0; }
+.welcome.is-ready .welcome-kind--caso .wk-badge::after { animation: wk-ping 1.6s .4s ease-out 2; }
+.welcome .welcome-kind--caso.wk-play .wk-badge::after { animation: wk-ping2 1.6s ease-out 1; }
+.welcome.is-ready .welcome-kind--caso .wk-mark { animation: wk-beat .5s .4s ease-out 3; transform-origin: center; }
+.welcome .welcome-kind--caso.wk-play .wk-mark { animation: wk-beat2 .5s ease-out 2; }
+@keyframes wk-ping { from { opacity: .7; transform: scale(.9); } to { opacity: 0; transform: scale(1.9); } }
+@keyframes wk-ping2 { from { opacity: .7; transform: scale(.9); } to { opacity: 0; transform: scale(1.9); } }
+@keyframes wk-beat { 40% { transform: scale(1.35); } }
+@keyframes wk-beat2 { 40% { transform: scale(1.35); } }
+/* ¿Sabías que?: la «i» se escribe y el punto cae */
+.welcome-kind--dato .wk-stem { stroke-dasharray: 7; stroke-dashoffset: 7; }
+.welcome-kind--dato .wk-dot { opacity: 0; }
+.welcome.is-ready .welcome-kind--dato .wk-stem { animation: wk-draw .45s .45s ease-out both; }
+.welcome.is-ready .welcome-kind--dato .wk-dot { animation: wk-drop .4s .85s cubic-bezier(.3, 1.6, .5, 1) both; }
+.welcome .welcome-kind--dato.wk-play .wk-stem { animation: wk-draw2 .45s ease-out both; }
+.welcome .welcome-kind--dato.wk-play .wk-dot { animation: wk-drop2 .4s .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes wk-draw { to { stroke-dashoffset: 0; } }
+@keyframes wk-draw2 { from { stroke-dashoffset: 7; } to { stroke-dashoffset: 0; } }
+@keyframes wk-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes wk-drop2 { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+/* Consejo: la bombilla se enciende con un parpadeo de filamento */
+.welcome.is-ready .welcome-kind--consejo .wk-bulb { animation: wk-light 1.1s .45s steps(1, end) both; }
+.welcome .welcome-kind--consejo.wk-play .wk-bulb { animation: wk-light2 1.1s steps(1, end) both; }
+@keyframes wk-light { 0% { fill: transparent; } 20% { fill: color-mix(in srgb, var(--wk) 70%, transparent); } 30% { fill: transparent; } 45%, 100% { fill: color-mix(in srgb, var(--wk) 55%, transparent); filter: drop-shadow(0 0 4px var(--wk)); } }
+@keyframes wk-light2 { 0% { fill: transparent; } 20% { fill: color-mix(in srgb, var(--wk) 70%, transparent); } 30% { fill: transparent; } 45%, 100% { fill: color-mix(in srgb, var(--wk) 55%, transparent); filter: drop-shadow(0 0 4px var(--wk)); } }
+/* Mito o realidad: la balanza duda y se asienta */
+.welcome-kind--mito .wk-beam { transform-box: view-box; transform-origin: 12px 5px; }
+.welcome.is-ready .welcome-kind--mito .wk-beam { animation: wk-weigh 1.4s .4s cubic-bezier(.3, .7, .3, 1) both; }
+.welcome .welcome-kind--mito.wk-play .wk-beam { animation: wk-weigh2 1.4s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes wk-weigh { 0% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-5deg); } 100% { transform: rotate(0); } }
+@keyframes wk-weigh2 { 0% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-5deg); } 100% { transform: rotate(0); } }
+/* Reto: los anillos se cierran sobre el centro, como un dardo que acierta */
+.welcome-kind--reto :is(.wk-r1, .wk-r2, .wk-r3) { transform-origin: center; }
+.welcome.is-ready .welcome-kind--reto .wk-r3 { animation: wk-aim .5s .4s ease-out both; }
+.welcome.is-ready .welcome-kind--reto .wk-r2 { animation: wk-aim .5s .55s ease-out both; }
+.welcome.is-ready .welcome-kind--reto .wk-r1 { animation: wk-hit .4s .8s cubic-bezier(.3, 1.8, .5, 1) both; }
+.welcome .welcome-kind--reto.wk-play .wk-r3 { animation: wk-aim2 .5s ease-out both; }
+.welcome .welcome-kind--reto.wk-play .wk-r2 { animation: wk-aim2 .5s .15s ease-out both; }
+.welcome .welcome-kind--reto.wk-play .wk-r1 { animation: wk-hit2 .4s .4s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes wk-aim { from { transform: scale(1.6); opacity: 0; } }
+@keyframes wk-aim2 { from { transform: scale(1.6); opacity: 0; } }
+@keyframes wk-hit { from { transform: scale(0); fill: var(--wk); } to { fill: var(--wk); } }
+@keyframes wk-hit2 { from { transform: scale(0); fill: var(--wk); } to { fill: var(--wk); } }
+/* En cifras: las barras crecen desde cero, una tras otra */
+.welcome-kind--cifra .wk-bar { transform-origin: bottom; }
+.welcome.is-ready .welcome-kind--cifra .wk-bar { animation: wk-grow .45s ease-out both; }
+.welcome .welcome-kind--cifra.wk-play .wk-bar { animation: wk-grow2 .45s ease-out both; }
+.welcome.is-ready .welcome-kind--cifra .wk-bar:nth-of-type(2) { animation-delay: .45s; }
+.welcome.is-ready .welcome-kind--cifra .wk-bar:nth-of-type(3) { animation-delay: .6s; }
+.welcome.is-ready .welcome-kind--cifra .wk-bar:nth-of-type(4) { animation-delay: .75s; }
+.welcome .welcome-kind--cifra.wk-play .wk-bar:nth-of-type(2) { animation-delay: 0s; }
+.welcome .welcome-kind--cifra.wk-play .wk-bar:nth-of-type(3) { animation-delay: .12s; }
+.welcome .welcome-kind--cifra.wk-play .wk-bar:nth-of-type(4) { animation-delay: .24s; }
+@keyframes wk-grow { from { transform: scaleY(0); } }
+@keyframes wk-grow2 { from { transform: scaleY(0); } }
 
 /* Blog: enlaces a las páginas por tema (indexables) */
 .tema-links { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.9; }
