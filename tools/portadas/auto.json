@@ -32,5 +32,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "college-board-ia-cambios-de-contrasena": {
+    "tag": "cuentas",
+    "lines": [
+      "CLAVE",
+      "¿IA?"
+    ],
+    "sub": [
+      "Cambios que nadie pidió",
+      "Todohack · 30 nov"
+    ],
+    "motivo": "llave",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
   }
 }
