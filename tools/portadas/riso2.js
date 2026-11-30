@@ -1137,6 +1137,36 @@ const META = {
   'nmap-desde-cero': ['2024-10-14', '#LABORATORIO', 'LAB 03'], 'certificacion-ehca-hacking-etico': ['2026-10-12', '#CERTIFICACIONES', 'CERT 01'], 'pmj-pentester-mentor-junior': ['2026-10-19', '#CERTIFICACIONES', 'CERT 04'], 'iso-27001-auditor-interno': ['2026-11-02', '#CERTIFICACIONES', 'CERT 05'], 'ley-8968-proteccion-datos-costa-rica': ['2026-11-02', '#PRIVACIDAD', 'CERT 06'], 'maquinas-pmj-pentesting': ['2026-11-03', '#LABORATORIO', 'LAB 08'], 'comptia-security-plus-en-que-consiste': ['2026-11-03', '#CERTIFICACIONES', 'GUÍA'], 'octubre-negro-2026': ['2026-11-03', '#VULNERABILIDADES', 'CASO 16'], 'microsoft-authenticator-authmask': ['2026-11-03', '#IDENTIDAD', 'CASO 17'], 'caida-microsoft-365-noviembre': ['2026-11-17', '#RESILIENCIA', 'CASO 18'], 'faa-router-despegues-detenidos': ['2026-11-17', '#RESILIENCIA', 'CASO 19'], 'restaurantes-falsos-apps-de-comida': ['2026-11-17', '#FRAUDE', 'CASO 20'], 'optimizely-codigo-malicioso-178-sitios': ['2026-11-20', '#CADENA DE SUMINISTRO', 'CASO 21'], 'rakuten-datos-reales-en-pruebas': ['2026-11-20', '#PRIVACIDAD', 'CASO 22'], 'bulo-apagon-17-noviembre': ['2026-11-20', '#DESINFORMACIÓN', 'CASO 23'], 'efecto-mariposa-brain-1986': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 01'], 'efecto-mariposa-gusano-morris': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 02'], 'efecto-mariposa-iloveyou': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 03'], 'efecto-mariposa-blaster-patch-tuesday': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 04'], 'efecto-mariposa-stuxnet': ['2026-11-20', '#EFECTO MARIPOSA', 'RETRO 05'], 'shareware-bbs-disquetes-infeccion': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'RETRO 06'], 'portales-descarga-adware-instaladores': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'RETRO 07'], 'descargas-falsas-anuncios-hoy': ['2026-11-20', '#DESCARGAS PELIGROSAS', 'GUÍA'], '1password-cuenta-github-empleado': ['2026-11-26', '#IDENTIDAD', 'CASO 24'], 'rackspace-spot-cierre-tras-brecha': ['2026-11-26', '#NUBE', 'CASO 25'], 'windows-parche-ntlm-autenticacion': ['2026-11-26', '#PARCHEO', 'CASO 26'], 'anatomia-melissa-1999': ['2026-11-29', '#ANATOMÍA DE UN VIRUS', 'RETRO 08'], 'anatomia-cih-chernobyl-1998': ['2026-11-29', '#ANATOMÍA DE UN VIRUS', 'RETRO 09'], 'anatomia-conficker-2008': ['2026-11-29', '#ANATOMÍA DE UN VIRUS', 'RETRO 10'], 'cisco-ccna-redes': ['2026-09-14', '#CERTIFICACIONES', 'CERT 02'], 'azure-fundamentals-az-900': ['2026-08-10', '#CERTIFICACIONES', 'CERT 03'], 'wireshark-tu-primera-captura': ['2024-11-18', '#LABORATORIO', 'LAB 05'], 'contrasenas-2fa-y-passkeys': ['2025-01-20', '#IDENTIDAD', 'LAB 06'], 'es-phishing-lee-las-cabeceras': ['2025-04-07', '#PHISHING', 'LAB 07'], 'php2shell-rce-en-php': ['2026-10-27', 'T1190', 'CASO 15'], 'asegura-tu-cuenta-de-azure': ['2025-06-23', '#AZURE · #IDENTIDAD', 'LAB 04'],
 };
 
+// ---------- Portadas automáticas (motor de noticias) ----------
+// tools/portadas/auto.json: { slug: { tag, lines, sub:[2], motivo, tintas:[3] } } → escena genérica con un motivo dibujado
+const MOTIVO = {
+  candado: (c1, c2) => [rect(980, 260, 260, 210, 'rx="20"') , `<path d="M1030 260 v-70 a80 80 0 0 1 160 0 v70" fill="none" stroke-width="26"/>` + `<circle cx="1110" cy="350" r="26" stroke="none" fill="${PAPER}"/>`],
+  nube: () => [`<path d="M880 430 a100 100 0 0 1 50 -190 a130 130 0 0 1 240 -40 a110 110 0 0 1 200 70 a90 90 0 0 1 10 160z" stroke="none"/>`, line(940, 520, 1360, 520, 6, 'stroke-dasharray="18 12"')],
+  escudo: () => [`<path d="M1110 130 L1300 200 V350 C1300 470 1210 540 1110 590 C1010 540 920 470 920 350 V200 Z" stroke="none"/>`, `<path d="M1030 360 l60 60 l110 -120" fill="none" stroke-width="26"/>`],
+  correo: () => [rect(900, 210, 420, 290, 'rx="14"'), `<path d="M905 220 L1110 380 L1315 220" fill="none" stroke-width="18"/>` + T(1320, 210, 64, '!', { a: 'middle', raw: true })],
+  bug: () => [`<ellipse cx="1110" cy="370" rx="120" ry="160" stroke="none"/><circle cx="1110" cy="190" r="60" stroke="none"/>`, [0, 1, 2].map(i => line(990, 300 + i * 80, 900, 270 + i * 90, 12) + line(1230, 300 + i * 80, 1320, 270 + i * 90, 12)).join('') + line(1110, 230, 1110, 520, 8)],
+  servidor: () => [[0, 1, 2].map(i => rect(940, 180 + i * 130, 340, 100, 'rx="10"')).join(''), [0, 1, 2].map(i => `<circle cx="1240" cy="${230 + i * 130}" r="14" stroke="none"/>` + line(970, 230 + i * 130, 1100, 230 + i * 130, 10)).join('')],
+  alerta: () => [`<path d="M1110 140 L1340 540 H880 Z" stroke="none"/>`, rect(1096, 260, 28, 170, 'rx="10"') + `<circle cx="1110" cy="480" r="20" stroke="none"/>`],
+  llave: () => [`<circle cx="980" cy="330" r="110" stroke="none"/>` + rect(1060, 305, 340, 50, 'rx="10"') + rect(1310, 340, 34, 80) + rect(1250, 340, 34, 60), `<circle cx="980" cy="330" r="40" stroke="none" fill="${PAPER}"/>`],
+  red: () => { const n = [[1110, 330], [940, 200], [1290, 200], [920, 480], [1300, 480], [1110, 600]]; return [n.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i ? 34 : 60}" stroke="none"/>`).join(''), n.slice(1).map(([x, y]) => line(1110, 330, x, y, 8)).join('')]; },
+};
+const AUTO = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'auto.json'), 'utf8')); } catch (e) { if (e.code === 'ENOENT') return {}; throw e; } })();
+for (const [slug, a] of Object.entries(AUTO)) {
+  if (!MOTIVO[a.motivo]) throw new Error(`${slug}: motivo desconocido ${a.motivo}`);
+  const [c1, c2, c3] = a.tintas.map(t => { if (!INK[t]) throw new Error(`${slug}: tinta desconocida ${t}`); return INK[t]; });
+  META[slug] = ['', '#' + a.tag.toUpperCase(), 'CASO 00'];
+  S[slug] = {
+    inks: [c1, c2, c3],
+    m: { kicker: 'CASO 00 — ' + a.tag.toUpperCase(), lines: a.lines, size: a.lines.some(l => l.length > 7) ? 150 : 200, y: 340, sub: a.sub },
+    art() {
+      const [base, detalle] = MOTIVO[a.motivo]();
+      const fondo = halftone(820, 110, 640, 560, 12, (x, y) => .75 - Math.hypot(x - 1110, y - 360) / 380, 25);
+      const textura = halftone(820, 600, 680, 180, 12, (x, y) => .3 + fbm(x / 120, y / 120) * .35 - Math.abs(x - 1160) / 700 - Math.abs(y - 690) / 260, 30);
+      return ink(c3, fondo + textura, .8) + ink(c1, base, .88) + ink(c2, detalle, .95);
+    },
+  };
+}
+
 // número de serie = orden cronológico dentro de LAB/CASO/CERT; fecha = la del archivo del post
 const POSTS = fs.readdirSync(path.join(__dirname, '../../src/posts'));
 for (const slug of Object.keys(S)) {

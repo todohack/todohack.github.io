@@ -1,0 +1,79 @@
+# Motor de noticias: cada día elige una noticia, la redacta (Claude) con portada y abre un PR.
+# Telegram solo recibe el resumen con botones al PR: publicar = aprobar y fusionar el PR (deploy.yml publica al llegar a master).
+# Cerrar el PR = descartar. Si ya hay una propuesta abierta, no se genera otra.
+# Secretos: ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+# Requisito: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
+name: Noticia del día
+
+on:
+  schedule:
+    - cron: '0 13 * * *' # 7:00 en Costa Rica
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  proponer:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SALIDA: ${{ runner.temp }}/noticias
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: ¿Hay una propuesta pendiente?
+        id: pendiente
+        run: |
+          gh label create noticia --color 39ff14 --description "Propuesta del motor de noticias" --force >/dev/null
+          n=$(gh pr list --label noticia --state open --json number --jq length)
+          echo "abiertas=$n" >> "$GITHUB_OUTPUT"
+          echo "PROPUESTAS=$(gh pr list --label noticia --state all --limit 40 --json title --jq -c .)" >> "$GITHUB_ENV"
+
+      - name: Redactar
+        id: redactar
+        if: steps.pendiente.outputs.abiertas == '0'
+        working-directory: tools/noticias
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npm ci --no-audit --no-fund
+          node run.mjs
+
+      - name: Portada y prueba del sitio
+        if: steps.redactar.outputs.slug != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter fonts-cascadia-code >/dev/null
+          pip install --quiet pillow
+          PY=python3 sh tools/portadas/render.sh "${{ steps.redactar.outputs.slug }}"
+          node build.js
+
+      - name: Abrir PR
+        id: pr
+        if: steps.redactar.outputs.slug != ''
+        env:
+          SLUG: ${{ steps.redactar.outputs.slug }}
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git switch -c "noticia/$SLUG"
+          git add src/posts src/site.json src/assets/img/posts tools/portadas/auto.json
+          titulo=$(jq -r .titulo "$SALIDA/salida.json")
+          git commit -q -m "Noticia: $titulo"
+          git push -q origin "noticia/$SLUG"
+          jq -r '"## " + .titulo + "\n\n" + .descripcion + "\n\n" + .resumen + "\n\n**Fuentes**\n" + (.fuentes | map("- " + .) | join("\n")) + "\n\n---\nAprobar y fusionar = publicar. Cerrar = descartar. Revisa los hechos contra las fuentes antes de fusionar."' "$SALIDA/salida.json" > "$RUNNER_TEMP/cuerpo.md"
+          url=$(gh pr create --base master --head "noticia/$SLUG" --label noticia --title "Noticia: $titulo" --body-file "$RUNNER_TEMP/cuerpo.md")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Avisar por Telegram
+        if: steps.pr.outputs.url != ''
+        working-directory: tools/noticias
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node run.mjs --telegram "${{ steps.pr.outputs.url }}"
