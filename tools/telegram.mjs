@@ -172,8 +172,7 @@ async function esperar(num, horas = 5.75) {
 }
 
 // cualquier fallo queda como anotación en Actions (se ve sin abrir el log)
-process.on('unhandledRejection', e => { console.log(`::error::telegram.mjs ${process.argv[2]}: ${String(e?.stack || e).replace(/?
-/g, ' ').slice(0, 900)}`); process.exit(1); });
+process.on('unhandledRejection', e => { console.log(`::error::telegram.mjs ${process.argv[2]}: ${String(e?.stack || e).replace(/\s+/g, ' ').slice(0, 900)}`); process.exit(1); });
 
 const [, , modo, arg] = process.argv;
 if (modo === '--avisar') await avisar(arg);
