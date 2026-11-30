@@ -1,7 +1,8 @@
 # Motor de noticias: cada día elige una noticia, la redacta (Claude, con la suscripción) con portada y abre un PR.
-# Telegram solo recibe el resumen con botones al PR: publicar = aprobar y fusionar el PR (deploy.yml publica al llegar a master).
+# Aviso: el PR se asigna al dueño del repo (notificación en la app de GitHub) y, si hay secretos de Telegram, también llega allí.
+# Publicar = fusionar el PR (deploy.yml publica al llegar a master).
 # Cerrar el PR = descartar. Si ya hay una propuesta abierta, no se genera otra.
-# Secretos: CLAUDE_CODE_OAUTH_TOKEN (suscripción de Claude, sin costo extra), TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+# Secretos: CLAUDE_CODE_OAUTH_TOKEN (suscripción de Claude, sin costo extra). Opcionales: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 # Requisito: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
 name: Noticia del día
 
@@ -77,8 +78,9 @@ jobs:
           titulo=$(jq -r .titulo "$SALIDA/salida.json")
           git commit -q -m "Noticia: $titulo"
           git push -q origin "noticia/$SLUG"
-          jq -r '"## " + .titulo + "\n\n" + .descripcion + "\n\n" + .resumen + "\n\n**Fuentes**\n" + (.fuentes | map("- " + .) | join("\n")) + "\n\n---\nAprobar y fusionar = publicar. Cerrar = descartar. Revisa los hechos contra las fuentes antes de fusionar."' "$SALIDA/salida.json" > "$RUNNER_TEMP/cuerpo.md"
-          url=$(gh pr create --base master --head "noticia/$SLUG" --label noticia --title "Noticia: $titulo" --body-file "$RUNNER_TEMP/cuerpo.md")
+          img="https://github.com/$GITHUB_REPOSITORY/raw/noticia/$SLUG/src/assets/img/posts/$SLUG.jpg"
+          jq -r --arg img "$img" '"![portada](" + $img + ")\n\n## " + .titulo + "\n\n" + .descripcion + "\n\n" + .resumen + "\n\n**Fuentes**\n" + (.fuentes | map("- " + .) | join("\n")) + "\n\n---\nAprobar y fusionar = publicar. Cerrar = descartar. Revisa los hechos contra las fuentes antes de fusionar."' "$SALIDA/salida.json" > "$RUNNER_TEMP/cuerpo.md"
+          url=$(gh pr create --base master --head "noticia/$SLUG" --label noticia --assignee "$GITHUB_REPOSITORY_OWNER" --title "Noticia: $titulo" --body-file "$RUNNER_TEMP/cuerpo.md")
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
       - name: Avisar por Telegram
@@ -87,4 +89,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node run.mjs --telegram "${{ steps.pr.outputs.url }}"
+        # opcional: sin secretos de Telegram, el aviso llega solo por la app de GitHub (el PR se te asigna)
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "Sin Telegram: aviso solo por GitHub"; exit 0; fi
+          node run.mjs --telegram "${{ steps.pr.outputs.url }}"
