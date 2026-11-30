@@ -66,5 +66,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "greedyrat-cajas-android-tv-ancho-de-banda": {
+    "tag": "botnet",
+    "lines": [
+      "450 000",
+      "TV box"
+    ],
+    "sub": [
+      "Cajas Android que vendían tu internet",
+      "Todohack · 30 nov"
+    ],
+    "motivo": "red",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
   }
 }
