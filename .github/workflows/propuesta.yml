@@ -39,7 +39,7 @@ jobs:
         run: node tools/telegram.mjs --avisar "${{ steps.pr.outputs.num }}"
       # se queda escuchando los botones: al pulsar ✅ o 🗑 responde en segundos (repo público = minutos gratis)
       - name: Esperar tu decisión en Telegram
-        timeout-minutes: 320
+        timeout-minutes: 355 # máximo de un job: 6 h
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

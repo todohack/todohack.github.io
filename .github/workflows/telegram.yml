@@ -1,4 +1,4 @@
-# Lee los botones de Telegram (✅ Publicar / 🗑 Descartar) y fusiona o cierra la propuesta.
+# Lee los botones de Telegram (✅ Publicar / 🗑 Descartar), fusiona o cierra la propuesta y manda los recordatorios.
 # Corre cada 10 minutos (GitHub puede retrasarlo un poco). A mano: «Run workflow»; con un n.º de PR, reenvía su aviso.
 name: Telegram
 
@@ -37,3 +37,4 @@ jobs:
           git checkout FETCH_HEAD -- src/posts src/assets/img/posts
           node tools/telegram.mjs --avisar "${{ inputs.avisar }}"
       - run: node tools/telegram.mjs --botones
+      - run: node tools/telegram.mjs --recordar # cada 4 h sin decisión; a las 24 h, aviso de pausa

@@ -1,9 +1,11 @@
 // Propuestas de noticia por Telegram: aviso bonito con botones y aprobación desde el chat.
 //   node tools/telegram.mjs --avisar <n.º PR>   → manda la portada + resumen con ✅ Publicar / 🗑 Descartar (lo llama propuesta.yml)
 //   node tools/telegram.mjs --esperar <n.º PR>  → escucha los botones hasta que decidas sobre ese PR (lo llama propuesta.yml)
+//   node tools/telegram.mjs --recordar          → recordatorio cada 4 h sin decisión y aviso de pausa a las 24 h
 //   node tools/telegram.mjs --botones           → lee los botones pulsados y fusiona o cierra el PR (lo llama telegram.yml cada 10 min)
 // Variables: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, GH_TOKEN (gh). Solo obedece al chat de TELEGRAM_CHAT_ID.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -128,13 +130,36 @@ async function botones(espera = 0) {
   return decididos;
 }
 
-// tras avisar, propuesta.yml se queda escuchando hasta que decidas (o ~5 h; luego sigue telegram.yml cada 10 min)
-async function esperar(num, horas = 5) {
+// ---------- Recordatorios: cada 4 h sin decisión; a las 24 h, último aviso (pausa: el motor no propone otra mientras haya una abierta) ----------
+const AVISOS = 6;
+export const avisoToca = (horas, enviados) => { const k = Math.min(AVISOS, Math.floor(horas / 4)); return k > enviados ? k : 0; };
+async function recordar() {
+  const prs = JSON.parse(gh('pr', 'list', '--label', 'noticia', '--state', 'open', '--json', 'number,title,body,createdAt'));
+  for (const pr of prs) {
+    const enviados = +(pr.body.match(/<!-- avisos:(\d+) -->/)?.[1] || 0); // contador oculto en el cuerpo del PR
+    const k = avisoToca((Date.now() - Date.parse(pr.createdAt)) / 3600e3, enviados);
+    if (!k) continue;
+    // primero se anota (si dos procesos coinciden, solo uno avisa); luego se avisa
+    const tmp = path.join(process.env.RUNNER_TEMP || os.tmpdir(), `cuerpo-${pr.number}.md`);
+    fs.writeFileSync(tmp, pr.body.replace(/\n?<!-- avisos:\d+ -->/, '') + `\n<!-- avisos:${k} -->`);
+    gh('pr', 'edit', String(pr.number), '--body-file', tmp);
+    const titulo = esc(pr.title.replace(/^Noticia:\s*/, ''));
+    const text = k < AVISOS
+      ? `⏰ <b>Sin publicar</b> (${k * 4} h): «${titulo}»`
+      : `⏸ <b>Propuestas en pausa.</b> «${titulo}» lleva 24 h sin aprobarse: no llegarán noticias nuevas hasta que la publiques o la descartes.`;
+    await tg('sendMessage', { chat_id: CHAT, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: '✅ Publicar', callback_data: `pub:${pr.number}` }, { text: '🗑 Descartar', callback_data: `des:${pr.number}` }]] } });
+    console.log(`Recordatorio ${k}/${AVISOS} para #${pr.number}`);
+  }
+}
+
+// tras avisar, propuesta.yml se queda escuchando (y recordando) hasta que decidas o ~5,75 h; luego sigue telegram.yml cada 10 min
+async function esperar(num, horas = 5.75) {
   const fin = Date.now() + horas * 3600e3;
   while (Date.now() < fin) {
     try {
       if ((await botones(50)).has(String(num))) return;
       if (JSON.parse(gh('pr', 'view', String(num), '--json', 'state')).state !== 'OPEN') return; // lo decidió telegram.yml o GitHub
+      await recordar();
     }
     catch (e) { console.log('reintento:', e.message); await new Promise(r => setTimeout(r, 15e3)); }
   }
@@ -145,8 +170,11 @@ const [, , modo, arg] = process.argv;
 if (modo === '--avisar') await avisar(arg);
 else if (modo === '--botones') await botones();
 else if (modo === '--esperar') await esperar(arg);
+else if (modo === '--recordar') await recordar();
 else if (modo === '--probar') { // autoprueba del lector del cuerpo del PR (sin red)
   const p = leerPropuesta('![portada](x.jpg)\n\n## Título\n\nDesc.\n\nResumen uno.\n\n**Fuentes**\n- https://www.a.com/x\n- https://b.org/y\n\n---\nAprobar…');
   console.assert(p.titulo === 'Título' && p.descripcion === 'Desc.' && p.resumen === 'Resumen uno.' && p.fuentes.length === 2, p);
+  const t = [[3.9, 0, 0], [4.1, 0, 1], [8.5, 1, 2], [8.5, 2, 0], [13, 0, 3], [30, 3, 6], [30, 6, 0]];
+  for (const [h, e, k] of t) console.assert(avisoToca(h, e) === k, `avisoToca(${h}, ${e}) debía ser ${k}`);
   console.log('ok', p);
 }
