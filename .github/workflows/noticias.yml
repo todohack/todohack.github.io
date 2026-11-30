@@ -85,10 +85,12 @@ jobs:
       - name: Portada y prueba del sitio
         if: steps.redactar.outputs.slug != ''
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter fonts-cascadia-code >/dev/null
-          pip install --quiet pillow
-          PY=python3 sh tools/portadas/render.sh "${{ steps.redactar.outputs.slug }}"
-          node build.js
+          # cada paso que falle deja su salida como anotación (visible sin abrir el log)
+          paso() { if ! out=$("$@" 2>&1); then echo "::error::$1 falló: $(printf %s "$out" | tail -c 900 | tr '\r\n' '  ')"; exit 1; fi; }
+          paso sudo apt-get update -qq
+          paso sudo apt-get install -y -qq fonts-inter fonts-cascadia-code python3-pil
+          PY=python3 paso sh tools/portadas/render.sh "${{ steps.redactar.outputs.slug }}"
+          paso node build.js
 
       - name: Abrir PR
         id: pr
