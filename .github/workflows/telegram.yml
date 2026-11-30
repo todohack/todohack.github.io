@@ -23,6 +23,7 @@ concurrency:
 jobs:
   botones:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     env:
       GH_TOKEN: ${{ github.token }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -36,5 +37,6 @@ jobs:
           git fetch -q origin "pull/${{ inputs.avisar }}/head"
           git checkout FETCH_HEAD -- src/posts src/assets/img/posts
           node tools/telegram.mjs --avisar "${{ inputs.avisar }}"
+          node tools/telegram.mjs --esperar "${{ inputs.avisar }}" # y escucha los botones, como propuesta.yml
       - run: node tools/telegram.mjs --botones
       - run: node tools/telegram.mjs --recordar # cada 4 h sin decisión; a las 24 h, aviso de pausa

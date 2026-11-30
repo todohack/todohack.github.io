@@ -70,6 +70,8 @@ async function avisar(num) {
   console.log(`Telegram: propuesta #${pr.number} enviada`);
 }
 
+const borrarRama = rama => { try { gh('api', '-X', 'DELETE', `repos/{owner}/{repo}/git/refs/heads/${rama}`); } catch {} }; // si ya no existe, da igual
+
 // espera a que el post responda en el sitio (deploy de 1–3 min) y lo confirma en el chat
 async function confirmarEnLinea(url, responderA) {
   for (let i = 0; i < 30; i++) {
@@ -103,14 +105,17 @@ async function botones(espera = 0) {
       if (!pr.labels.some(l => l.name === 'noticia')) texto = `⚠️ El PR #${num} no es una propuesta de noticia.`;
       else if (pr.state !== 'OPEN') (decididos.add(num), texto = `ℹ️ La propuesta #${num} ya estaba ${pr.state === 'MERGED' ? 'publicada' : 'cerrada'}.`);
       else if (accion === 'pub') {
-        gh('pr', 'merge', num, '--merge', '--delete-branch');
+        // por la API: `gh pr merge --delete-branch` intenta cambiar de rama en la copia local y falla en Actions
+        gh('api', '-X', 'PUT', `repos/{owner}/{repo}/pulls/${num}/merge`, '-f', 'merge_method=merge');
+        borrarRama(pr.headRefName);
         gh('workflow', 'run', 'deploy.yml', '--ref', 'master'); // un merge hecho con el token del workflow no dispara deploy.yml por sí solo
         texto = `✅ <b>Aprobado y fusionado.</b> Publicando el sitio… te aviso aquí cuando esté en línea (1–3 min).`;
         botonesNuevos = [[{ text: '🌐 Ver publicado', url: `${SITIO}/${slug}/` }]];
         decididos.add(num);
         enLinea = `${SITIO}/${slug}/`;
       } else {
-        gh('pr', 'close', num, '--delete-branch');
+        gh('pr', 'close', num);
+        borrarRama(pr.headRefName);
         decididos.add(num);
         texto = '🗑 <b>Descartado.</b> El motor propondrá otra noticia en su próxima vuelta (7:00) o cuando lo lances a mano.';
       }
