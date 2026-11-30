@@ -1,5 +1,6 @@
 // Propuestas de noticia por Telegram: aviso bonito con botones y aprobación desde el chat.
 //   node tools/telegram.mjs --avisar <n.º PR>   → manda la portada + resumen con ✅ Publicar / 🗑 Descartar (lo llama propuesta.yml)
+//   node tools/telegram.mjs --esperar <n.º PR>  → escucha los botones hasta que decidas sobre ese PR (lo llama propuesta.yml)
 //   node tools/telegram.mjs --botones           → lee los botones pulsados y fusiona o cierra el PR (lo llama telegram.yml cada 10 min)
 // Variables: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, GH_TOKEN (gh). Solo obedece al chat de TELEGRAM_CHAT_ID.
 import fs from 'node:fs';
@@ -67,28 +68,48 @@ async function avisar(num) {
   console.log(`Telegram: propuesta #${pr.number} enviada`);
 }
 
-async function botones() {
-  const updates = await tg('getUpdates', { allowed_updates: ['callback_query'], timeout: 0 });
+// espera a que el post responda en el sitio (deploy de 1–3 min) y lo confirma en el chat
+async function confirmarEnLinea(url, responderA) {
+  for (let i = 0; i < 30; i++) {
+    await new Promise(r => setTimeout(r, 20e3));
+    const ok = await fetch(url, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
+    if (ok) return tg('sendMessage', { chat_id: CHAT, text: `🎉 <b>¡Ya está en línea!</b>
+${url}`, parse_mode: 'HTML', reply_to_message_id: responderA });
+  }
+  await tg('sendMessage', { chat_id: CHAT, text: `⚠️ Se fusionó, pero el post aún no responde tras 10 min. Revisa «Publicar sitio» en Actions.
+${url}`, reply_to_message_id: responderA });
+}
+
+// procesa los botones pulsados; con espera > 0 hace long-polling (respuesta casi inmediata). Devuelve los PR decididos.
+async function botones(espera = 0) {
+  let updates;
+  try { updates = await tg('getUpdates', { allowed_updates: ['callback_query'], timeout: espera }); }
+  catch (e) { if (/Conflict/.test(e.message)) return new Set(); throw e; } // otro proceso ya está escuchando: él se encarga
+  const decididos = new Set();
   for (const { callback_query: q } of updates) {
     if (!q?.message) continue;
     const [accion, num] = (q.data || '').split(':');
     const responder = texto => tg('answerCallbackQuery', { callback_query_id: q.id, text: texto }).catch(() => {}); // caduca a los minutos: no importa
     if (String(q.message.chat.id) !== String(CHAT)) { await responder('No autorizado'); continue; }
     if (!['pub', 'des'].includes(accion) || !/^\d+$/.test(num)) continue;
+    await responder(accion === 'pub' ? '⏳ Publicando…' : '🗑 Descartando…'); // aviso instantáneo al pulsar
 
-    let texto, botonesNuevos = [];
+    let texto, botonesNuevos = [], enLinea;
     try {
       const pr = JSON.parse(gh('pr', 'view', num, '--json', 'state,headRefName,labels'));
       const slug = pr.headRefName.replace(/^noticia\//, '');
       if (!pr.labels.some(l => l.name === 'noticia')) texto = `⚠️ El PR #${num} no es una propuesta de noticia.`;
-      else if (pr.state !== 'OPEN') texto = `ℹ️ La propuesta #${num} ya estaba ${pr.state === 'MERGED' ? 'publicada' : 'cerrada'}.`;
+      else if (pr.state !== 'OPEN') (decididos.add(num), texto = `ℹ️ La propuesta #${num} ya estaba ${pr.state === 'MERGED' ? 'publicada' : 'cerrada'}.`);
       else if (accion === 'pub') {
         gh('pr', 'merge', num, '--merge', '--delete-branch');
         gh('workflow', 'run', 'deploy.yml', '--ref', 'master'); // un merge hecho con el token del workflow no dispara deploy.yml por sí solo
-        texto = `✅ <b>Publicado.</b> En 2–3 minutos estará en ${SITIO}/${slug}/`;
+        texto = `✅ <b>Aprobado y fusionado.</b> Publicando el sitio… te aviso aquí cuando esté en línea (1–3 min).`;
         botonesNuevos = [[{ text: '🌐 Ver publicado', url: `${SITIO}/${slug}/` }]];
+        decididos.add(num);
+        enLinea = `${SITIO}/${slug}/`;
       } else {
         gh('pr', 'close', num, '--delete-branch');
+        decididos.add(num);
         texto = '🗑 <b>Descartado.</b> El motor propondrá otra noticia en su próxima vuelta (7:00) o cuando lo lances a mano.';
       }
     } catch (e) { // deja los botones para reintentar
@@ -96,19 +117,34 @@ async function botones() {
       botonesNuevos = q.message.reply_markup?.inline_keyboard || [];
     }
 
-    await responder(texto.replace(/<[^>]+>/g, '').slice(0, 190));
     // quita los botones (la rama ya no existe); si se publicó, deja el enlace al post
     await tg('editMessageReplyMarkup', { chat_id: CHAT, message_id: q.message.message_id, reply_markup: { inline_keyboard: botonesNuevos } }).catch(() => {});
     await tg('sendMessage', { chat_id: CHAT, text: texto, parse_mode: 'HTML', reply_to_message_id: q.message.message_id });
     console.log(`Botón ${accion} en #${num}: ${texto.replace(/<[^>]+>/g, '')}`);
+    if (enLinea) await confirmarEnLinea(enLinea, q.message.message_id);
   }
   // confirma lo leído para no procesarlo dos veces
   if (updates.length) await tg('getUpdates', { offset: updates.at(-1).update_id + 1, timeout: 0 });
+  return decididos;
+}
+
+// tras avisar, propuesta.yml se queda escuchando hasta que decidas (o ~5 h; luego sigue telegram.yml cada 10 min)
+async function esperar(num, horas = 5) {
+  const fin = Date.now() + horas * 3600e3;
+  while (Date.now() < fin) {
+    try {
+      if ((await botones(50)).has(String(num))) return;
+      if (JSON.parse(gh('pr', 'view', String(num), '--json', 'state')).state !== 'OPEN') return; // lo decidió telegram.yml o GitHub
+    }
+    catch (e) { console.log('reintento:', e.message); await new Promise(r => setTimeout(r, 15e3)); }
+  }
+  console.log(`Sin decisión sobre #${num} en ${horas} h: queda para telegram.yml`);
 }
 
 const [, , modo, arg] = process.argv;
 if (modo === '--avisar') await avisar(arg);
 else if (modo === '--botones') await botones();
+else if (modo === '--esperar') await esperar(arg);
 else if (modo === '--probar') { // autoprueba del lector del cuerpo del PR (sin red)
   const p = leerPropuesta('![portada](x.jpg)\n\n## Título\n\nDesc.\n\nResumen uno.\n\n**Fuentes**\n- https://www.a.com/x\n- https://b.org/y\n\n---\nAprobar…');
   console.assert(p.titulo === 'Título' && p.descripcion === 'Desc.' && p.resumen === 'Resumen uno.' && p.fuentes.length === 2, p);
