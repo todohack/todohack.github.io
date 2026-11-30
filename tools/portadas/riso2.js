@@ -71,9 +71,10 @@ function poster(slug, m, inks, art) {
   const kicker = T(80, 118, 26, m.kicker, { mono: true, ls: 2.5, w: 500 });
   // Subtítulos en Inter, con salto de línea para no invadir el gráfico (ancho útil ~570 px)
   const wrap = (txt, size, max = 570) => { const out = [['']]; for (const w of txt.split(' ')) { const cur = out[out.length - 1]; const next = cur[0] ? cur[0] + ' ' + w : w; if (next.length * size * .52 > max && cur[0]) out.push([w]); else cur[0] = next; } return out.map(x => x[0]); };
-  let sy = m.y + (m.lines.length - 1) * m.size * .92 + 66;
+  const lh = m.lh || .92; // interlineado del titular (las portadas automáticas lo abren para que respire)
+  let sy = m.y + (m.lines.length - 1) * m.size * lh + (m.gap || 66);
   const subs = m.sub.map((l, i) => { const size = i ? 27 : 34; return wrap(l, size).map(ln => { const t = T(82, sy, size, ln, { w: i ? 500 : 650, ls: i ? -.2 : -.6, op: i ? .78 : 1 }); sy += size * 1.25; return t; }).join('') + ((sy += i ? 0 : 6), ''); }).join('');
-  const text = m.lines.map((l, i) => T(78, m.y + i * m.size * .92, m.size, l)).join('') + subs;
+  const text = m.lines.map((l, i) => T(78, m.y + i * m.size * lh, m.size, l, m.ls != null ? { ls: m.ls } : {})).join('') + subs;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <defs>
 ${[0, 1, 2].map(k => `<filter id="ink${k}" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="${.75 + k * .2}" numOctaves="2" seed="${slug.length * 3 + k}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${1.4 + k * .4}" result="d"/><feTurbulence type="fractalNoise" baseFrequency="${1.8 + k * .3}" numOctaves="1" seed="${slug.length + k * 7}" result="s"/><feComponentTransfer in="s" result="m"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 .82 .55"/></feComponentTransfer><feComposite in="d" in2="m" operator="in"/></filter>`).join('')}
@@ -1157,7 +1158,9 @@ for (const [slug, a] of Object.entries(AUTO)) {
   META[slug] = ['', '#' + a.tag.toUpperCase(), 'CASO 00'];
   S[slug] = {
     inks: [c1, c2, c3],
-    m: { kicker: 'CASO 00 — ' + a.tag.toUpperCase(), lines: a.lines, size: a.lines.some(l => l.length > 7) ? 150 : 200, y: 340, sub: a.sub },
+    // titular equilibrado: el tamaño sale de la línea más larga (cabe en ~600 px), con aire entre líneas y letras
+    m: (() => { const n = Math.max(...a.lines.map(l => l.length)), size = Math.round(Math.min(a.lines.length > 1 ? 150 : 190, 600 / (n * .6))), lh = 1.08;
+      return { kicker: 'CASO 00 — ' + a.tag.toUpperCase(), lines: a.lines, size, lh, ls: -size * .02, gap: 86, y: (a.lines.length > 1 ? 250 : 300) + size * .75, sub: a.sub }; })(),
     art() {
       const [base, detalle] = MOTIVO[a.motivo]();
       const fondo = halftone(820, 110, 640, 560, 12, (x, y) => .75 - Math.hypot(x - 1110, y - 360) / 380, 25);
