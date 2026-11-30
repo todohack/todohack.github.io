@@ -44,6 +44,7 @@ jobs:
       # Claude con la suscripción (token de `claude setup-token`), no con la API de pago.
       # Solo puede leer, escribir archivos, leer páginas web y correr la revisión del post.
       - name: Claude elige y redacta
+        id: claude
         if: steps.pendiente.outputs.abiertas == '0'
         uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
         with:
@@ -53,6 +54,16 @@ jobs:
           claude_args: >-
             --permission-mode default --max-turns 40
             --allowedTools "Read,Write,WebFetch,Bash(node tools/noticias/run.mjs --revisar:*)"
+
+      # si Claude falla, su mensaje final queda como anotación (visible sin abrir el log)
+      - name: Motivo del fallo de Claude
+        if: failure() && steps.claude.outcome == 'failure'
+        env:
+          EXEC: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          [ -f "$EXEC" ] || { echo "::error::sin archivo de ejecución"; exit 0; }
+          msg=$(jq -r '[.[] | select(.type=="result" or (.type=="assistant"))] | last | (.result // (.message.content | map(.text? // "") | join(" "))) // "?"' "$EXEC" | tr -d '\n' | cut -c1-900)
+          echo "::error::Claude dijo: $msg"
 
       - name: Pasar el post al sitio
         id: redactar
