@@ -11,5 +11,5 @@ node_modules/
 Thumbs.db
 desktop.ini
 
-# Motor de noticias (salida temporal)
-tools/noticias/salida/
+# Motor de noticias: vive en un repo privado aparte (se clona aquí para usarlo en local)
+tools/noticias/

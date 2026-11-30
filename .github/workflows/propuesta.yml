@@ -1,0 +1,27 @@
+# Cuando llega una rama noticia/<slug>, abre el PR de propuesta (título y cuerpo = mensaje del commit) y te lo asigna.
+# Publicar = fusionar el PR (deploy.yml publica al llegar a master). Cerrar = descartar.
+# Requisito: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
+name: Propuesta de noticia
+
+on:
+  push:
+    branches: ['noticia/**']
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write # etiqueta y asignación
+
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RAMA: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          [ -n "$(gh pr list --head "$RAMA" --state open --json number --jq '.[]')" ] && { echo "ya hay PR para $RAMA"; exit 0; }
+          gh label create noticia --color 39ff14 --description "Propuesta de noticia" --force >/dev/null
+          git log -1 --format=%b > "$RUNNER_TEMP/cuerpo.md"
+          gh pr create --base master --head "$RAMA" --label noticia --assignee "$GITHUB_REPOSITORY_OWNER" --title "$(git log -1 --format=%s)" --body-file "$RUNNER_TEMP/cuerpo.md"
