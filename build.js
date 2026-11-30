@@ -181,9 +181,13 @@ function layout({ title, description, url, image, type = 'website', body, nav = 
   const full = !title ? `${site.title} · ${site.tagline}` : `${title} · ${site.title}`.length <= 60 ? `${title} · ${site.title}` : title;
   const abs = site.url + url;
   const img = site.url + '/assets/img/' + (image || site.ogImage);
-  const author = { '@type': 'Person', name: site.author, url: site.url + '/sobre-mi/' };
+  const author = { '@type': 'Person', name: site.author, url: site.url + '/sobre-mi/', jobTitle: 'Especialista en ciberseguridad y cloud', description: site.credenciales,
+    sameAs: [`https://github.com/${site.social.github}`, `https://www.linkedin.com/in/${site.social.linkedin}`], knowsAbout: ['Ciberseguridad', 'Hacking ético', 'Seguridad en la nube', 'ISO 27001', 'Respuesta a incidentes'],
+    alumniOf: (site.education || []).filter(e => /Maestr/.test(e.name)).map(e => ({ '@type': 'EducationalOrganization', name: e.org })),
+    hasCredential: (site.certifications || []).flatMap(g => g.items).filter(c => /ISO 27001|EHCA|PMJ|AZ-900|CCNA/.test(c)).map(c => ({ '@type': 'EducationalOccupationalCredential', name: c })) };
   const ld = post ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, image: img, datePublished: post.date.toISOString().slice(0, 10), inLanguage: 'es', author, publisher: author, mainEntityOfPage: abs, keywords: post.temas.map(t => TEMAS[t]).join(', ') }
-    : url === '/' ? { '@context': 'https://schema.org', '@type': 'WebSite', name: site.title, url: site.url + '/', description: site.description, inLanguage: 'es', author } : null;
+    : url === '/' ? { '@context': 'https://schema.org', '@type': 'WebSite', name: site.title, url: site.url + '/', description: site.description, inLanguage: 'es', author }
+    : url === '/sobre-mi/' ? { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs, inLanguage: 'es', mainEntity: author } : null;
   const s = site.social;
   const NAV_ICONS = {
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -390,6 +394,12 @@ for (const [i, p] of posts.entries()) {
 ${p.html}
   </div>
   <footer class="post-footer">
+    <aside class="author-box" aria-label="Sobre el autor">
+      <img src="/assets/img/${site.authorImg}" alt="" width="64" height="64" loading="lazy">
+      <div><p class="author-box-name">Escrito por <a href="/sobre-mi/">${esc(site.author)}</a></p>
+      <p class="author-box-cred">${esc(site.credenciales || '')}</p>
+      <p class="author-box-text">Más de diez años en tecnología, de soporte técnico a la nube. Cada caso, con sus fuentes enlazadas. <a href="/sobre-mi/#como-escribo">Cómo escribo</a></p></div>
+    </aside>
     ${shareBar(p, true)}
     ${related.length ? `<section class="related" aria-label="Sigue leyendo"><h2>Sigue leyendo</h2><ul>${related.map(q => `<li><a href="/${q.slug}/">${esc(q.title)}</a></li>`).join('')}</ul></section>` : ''}
     <nav class="post-nav" aria-label="Más artículos">
@@ -404,7 +414,7 @@ ${toc}
   }));
 }
 
-const proofList = () => site.proof?.length ? `<dl class="proof">${site.proof.map(p => `<div><dt>${esc(p.value)}</dt><dd>${esc(p.label)}</dd></div>`).join('')}</dl>` : '';
+const proofList = () => site.proof?.length ? `<dl class="proof">${site.proof.map(p => `<div><dt>${esc(p.value.replace('{posts}', posts.length).replace('{series}', 3))}</dt><dd>${esc(p.label)}</dd></div>`).join('')}</dl>` : '';
 const groups = (xs, cls) => `<div class="${cls}">${xs.map(g => `<div><h3>${esc(g.group)}</h3><ul>${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`;
 
 // ---------- Inicio (portafolio + últimos posts) ----------
@@ -500,6 +510,7 @@ write('sobre-mi/index.html', layout({
   ${proofList()}
   <p class="hero-actions"><a class="btn" href="https://www.linkedin.com/in/${site.social.linkedin}" target="_blank" rel="noopener">Contactar por LinkedIn</a> ${site.cv ? `<a class="btn btn-ghost" href="/assets/${site.cv}" download>Descargar CV</a>` : ''}</p>
 </header>
+${site.editorial?.length ? `<section class="section" id="como-escribo"><h2 class="section-title">Cómo escribo cada artículo</h2><ul class="editorial">${site.editorial.map(x => `<li>${inline(x)}</li>`).join('')}</ul></section>` : ''}
 ${sec('Certificaciones', site.certifications, xs => groups(xs, 'skills certs'))}
 ${sec('Experiencia', site.experience, xs => `<ol class="timeline">${xs.map(x => `<li><p class="meta">${esc(x.period)}</p><h3>${esc(x.role)} <span class="muted">· ${esc(x.org)}</span></h3><p>${inline(x.text)}</p></li>`).join('')}</ol>`)}
 ${sec('Proyectos de seguridad y automatización', site.projects, xs => `<ul class="projects">${xs.map(x => `<li><h3>${x.url ? `<a href="${x.url}"${x.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(x.name)}</a>` : esc(x.name)}</h3><p>${inline(x.text)}</p></li>`).join('')}</ul>`)}

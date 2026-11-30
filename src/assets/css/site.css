@@ -1307,3 +1307,13 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 /* Blog: enlaces a las páginas por tema (indexables) */
 .tema-links { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.9; }
 .tema-links a { color: var(--text); }
+
+/* Caja de autor al final de cada post y criterios editoriales en Sobre mí */
+.author-box { display: flex; gap: 16px; align-items: flex-start; margin: 8px 0 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.author-box img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
+.author-box p { margin: 0; }
+.author-box-name { font-weight: 700; color: var(--ink); }
+.author-box-cred { font-size: 13.5px; color: var(--muted); margin: 2px 0 6px !important; }
+.author-box-text { font-size: 15px; line-height: 1.55; }
+.editorial { margin: 0; padding-left: 1.2em; display: grid; gap: 12px; line-height: 1.6; }
+@media (max-width: 560px) { .author-box { flex-direction: column; } }
