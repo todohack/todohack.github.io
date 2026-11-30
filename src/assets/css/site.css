@@ -1303,3 +1303,7 @@ html:active-view-transition-type(firewall)::view-transition-new(root) { animatio
 @keyframes wk-in { from { opacity: 0; transform: translateY(3px) scale(.96); } }
 @keyframes wk-glow { 50% { filter: drop-shadow(0 0 5px var(--wk)); } }
 @media (prefers-reduced-motion: reduce) { .welcome-kind, .welcome-kind svg { animation: none; } }
+
+/* Blog: enlaces a las páginas por tema (indexables) */
+.tema-links { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.9; }
+.tema-links a { color: var(--text); }

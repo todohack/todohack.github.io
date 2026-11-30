@@ -285,7 +285,7 @@ ${foot}</footer>
 `;
 }
 
-const tagList = temas => temas.slice(0, 2).map(t => `<a class="tag" href="/blog/?tema=${t}">${esc(TEMAS[t])}</a>`).join(' ');
+const tagList = temas => temas.slice(0, 2).map(t => `<a class="tag" href="/tema/${t}/">${esc(TEMAS[t])}</a>`).join(' ');
 const meta = p => `<time datetime="${p.date.toISOString().slice(0, 10)}">${fecha(p.date)}</time> <span>${p.minutes} min de lectura</span>`;
 
 const cardData = p => `data-temas="${p.temas.join(' ')}" data-search="${esc(norm([p.title, p.description, ...p.tags, ...p.temas.map(t => TEMAS[t])].join(' ')))}"`;
@@ -455,10 +455,39 @@ write('blog/index.html', layout({
     ${Object.keys(TEMAS).filter(count).map(t => `<button type="button" class="filter" data-tema="${t}" aria-pressed="false">${esc(TEMAS[t])} <span>${count(t)}</span></button>`).join('\n    ')}
   </div>
   <p class="results" aria-live="polite"></p>
+  <nav class="tema-links" aria-label="Páginas por tema">Ver por tema: ${Object.keys(TEMAS).filter(count).map(t => `<a href="/tema/${t}/">${esc(TEMAS[t])}</a>`).join(' · ')}</nav>
 </header>
 <p class="empty" hidden>No hay artículos que coincidan. Prueba con otra palabra o elige <button type="button" class="link-reset">todos los temas</button>.</p>
 ${years.map((y, i) => `<section class="year"><h2 class="year-title">${y}</h2><div class="${i ? 'rows' : 'cards'}">${posts.filter(p => p.date.getUTCFullYear() === y).map(p => i ? row(p) : card(p, false)).join('\n')}</div></section>`).join('\n')}`,
 }));
+
+// ---------- Páginas por tema (/tema/<id>/): indexables, a diferencia de los filtros ?tema= ----------
+const TEMA_DESC = {
+  laboratorio: 'Laboratorios prácticos para aprender ciberseguridad desde cero: Kali, Nmap, Wireshark y máquinas virtuales, paso a paso.',
+  identidad: 'Contraseñas, 2FA, passkeys y cuentas robadas: casos reales de accesos indebidos y cómo proteger tus cuentas.',
+  nube: 'Brechas y errores en la nube explicados sin jerga: bases expuestas, configuraciones débiles y cómo evitarlas.',
+  'cadena-de-suministro': 'Ataques a la cadena de suministro: paquetes, scripts y proveedores de confianza que terminan infectando a sus clientes.',
+  ransomware: 'Ransomware y extorsión: ataques que paralizaron empresas, aeropuertos y escuelas, y qué se aprende de cada uno.',
+  'ingenieria-social': 'Phishing, llamadas falsas, estafas y bulos: cómo engañan a las personas y cómo reconocer cada truco.',
+  vulnerabilidades: 'Fallos críticos, parches y virus que hicieron historia: qué pasó, por qué importó y qué revisar hoy.',
+  ia: 'Inteligencia artificial y seguridad: ataques dirigidos por IA, chatbots engañados y datos expuestos.',
+  certificaciones: 'Certificaciones de ciberseguridad explicadas: qué cubre cada una, para quién sirve y cómo prepararla.',
+  resiliencia: 'Caídas y resiliencia: cuando un cambio, un router o un proveedor detiene servicios enteros, y cómo prepararse.',
+};
+for (const t of Object.keys(TEMAS).filter(count)) {
+  const lista = posts.filter(p => p.temas.includes(t));
+  write(`tema/${t}/index.html`, layout({
+    title: `${TEMAS[t]}: artículos`, description: TEMA_DESC[t] || `Artículos de Todohack sobre ${TEMAS[t].toLowerCase()}.`, url: `/tema/${t}/`, nav: 'blog',
+    body: `<header class="page-header">
+  <p class="meta"><a href="/blog/">Artículos</a> › Tema</p>
+  <h1>${esc(TEMAS[t])}</h1>
+  <p class="section-lead">${esc(TEMA_DESC[t] || '')} ${lista.length} artículos.</p>
+  <nav class="tags" aria-label="Otros temas">${Object.keys(TEMAS).filter(x => x !== t && count(x)).map(x => `<a class="tag" href="/tema/${x}/">${esc(TEMAS[x])}</a>`).join(' ')}</nav>
+</header>
+<div class="cards">${lista.slice(0, 6).map(p => card(p, false)).join('\n')}</div>
+${lista.length > 6 ? `<div class="rows">${lista.slice(6).map(row).join('\n')}</div>` : ''}`,
+  }));
+}
 
 // ---------- Sobre mí ----------
 const sec = (title, items, render) => items && items.length ? `<section class="section"><h2 class="section-title">${title}</h2>${render(items)}</section>` : '';
@@ -489,7 +518,7 @@ write('404.html', layout({ title: 'Página no encontrada', url: '/404.html', noi
 
 // ---------- sitemap y RSS ----------
 const day = d => d.toISOString().slice(0, 10);
-const urls = [['/', posts[0].date], ['/blog/', posts[0].date], ['/sobre-mi/', posts[0].date], ...posts.map(p => [`/${p.slug}/`, p.date])];
+const urls = [['/', posts[0].date], ['/blog/', posts[0].date], ['/sobre-mi/', posts[0].date], ...posts.map(p => [`/${p.slug}/`, p.date]), ...Object.keys(TEMAS).filter(count).map(t => [`/tema/${t}/`, posts.find(p => p.temas.includes(t)).date])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${site.url}${u}</loc><lastmod>${day(d)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('terminal.json', JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, d: p.description || '', f: day(p.date), g: p.tags || [] }))));
 write('robots.txt', `# Hola, robot. Y hola, humano curioso: FLAG{los_robots_tambien_leen}

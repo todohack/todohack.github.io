@@ -39,3 +39,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Avisa a Bing por IndexNow qué posts cambiaron (Google no usa IndexNow; para Google está el sitemap)
+  indexnow:
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Avisar a IndexNow
+        run: node tools/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}"
