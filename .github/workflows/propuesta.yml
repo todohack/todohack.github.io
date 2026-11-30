@@ -1,4 +1,5 @@
-# Cuando llega una rama noticia/<slug>, abre el PR de propuesta (título y cuerpo = mensaje del commit) y te lo asigna.
+# Cuando llega una rama noticia/<slug>, abre el PR de propuesta (título y cuerpo = mensaje del commit), te lo asigna
+# y, si hay secretos de Telegram, te manda la propuesta con botones ✅ Publicar / 🗑 Descartar (los lee telegram.yml).
 # Publicar = fusionar el PR (deploy.yml publica al llegar a master). Cerrar = descartar.
 # Requisito: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
 name: Propuesta de noticia
@@ -20,8 +21,18 @@ jobs:
       RAMA: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: |
-          [ -n "$(gh pr list --head "$RAMA" --state open --json number --jq '.[]')" ] && { echo "ya hay PR para $RAMA"; exit 0; }
-          gh label create noticia --color 39ff14 --description "Propuesta de noticia" --force >/dev/null
-          git log -1 --format=%b > "$RUNNER_TEMP/cuerpo.md"
-          gh pr create --base master --head "$RAMA" --label noticia --assignee "$GITHUB_REPOSITORY_OWNER" --title "$(git log -1 --format=%s)" --body-file "$RUNNER_TEMP/cuerpo.md"
+      - id: pr
+        run: |
+          n=$(gh pr list --head "$RAMA" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            gh label create noticia --color 39ff14 --description "Propuesta de noticia" --force >/dev/null
+            git log -1 --format=%b > "$RUNNER_TEMP/cuerpo.md"
+            url=$(gh pr create --base master --head "$RAMA" --label noticia --assignee "$GITHUB_REPOSITORY_OWNER" --title "$(git log -1 --format=%s)" --body-file "$RUNNER_TEMP/cuerpo.md")
+            n=${url##*/}
+          fi
+          echo "num=$n" >> "$GITHUB_OUTPUT"
+      - name: Avisar por Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node tools/telegram.mjs --avisar "${{ steps.pr.outputs.num }}"

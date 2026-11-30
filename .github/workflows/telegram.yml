@@ -1,0 +1,39 @@
+# Lee los botones de Telegram (✅ Publicar / 🗑 Descartar) y fusiona o cierra la propuesta.
+# Corre cada 10 minutos (GitHub puede retrasarlo un poco). A mano: «Run workflow»; con un n.º de PR, reenvía su aviso.
+name: Telegram
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      avisar:
+        description: 'N.º de PR para reenviar su aviso (vacío = solo leer botones)'
+        required: false
+
+permissions:
+  contents: write # fusionar
+  pull-requests: write
+  actions: write # lanzar deploy.yml tras fusionar
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+jobs:
+  botones:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: inputs.avisar
+        run: | # el post y la portada vienen de la rama del PR; el script, de master
+          git fetch -q origin "pull/${{ inputs.avisar }}/head"
+          git checkout FETCH_HEAD -- src/posts src/assets/img/posts
+          node tools/telegram.mjs --avisar "${{ inputs.avisar }}"
+      - run: node tools/telegram.mjs --botones

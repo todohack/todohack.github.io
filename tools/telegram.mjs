@@ -1,0 +1,116 @@
+// Propuestas de noticia por Telegram: aviso bonito con botones y aprobación desde el chat.
+//   node tools/telegram.mjs --avisar <n.º PR>   → manda la portada + resumen con ✅ Publicar / 🗑 Descartar (lo llama propuesta.yml)
+//   node tools/telegram.mjs --botones           → lee los botones pulsados y fusiona o cierra el PR (lo llama telegram.yml cada 10 min)
+// Variables: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, GH_TOKEN (gh). Solo obedece al chat de TELEGRAM_CHAT_ID.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const { TELEGRAM_BOT_TOKEN: TOK, TELEGRAM_CHAT_ID: CHAT } = process.env;
+const SITIO = 'https://todohack.github.io';
+if ((!TOK || !CHAT) && process.argv[2] !== '--probar') { console.log('Sin secretos de Telegram: nada que hacer'); process.exit(0); }
+
+const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8' }).trim();
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+async function tg(metodo, datos) {
+  const body = datos instanceof FormData ? datos : JSON.stringify(datos);
+  const r = await fetch(`https://api.telegram.org/bot${TOK}/${metodo}`, { method: 'POST', body, headers: datos instanceof FormData ? {} : { 'content-type': 'application/json' } });
+  const j = await r.json();
+  if (!j.ok) throw new Error(`Telegram ${metodo}: ${j.description}`); // el token nunca se imprime
+  return j.result;
+}
+
+// cuerpo del PR (lo arma el motor): ![portada](…) / ## título / descripción / resumen / **Fuentes** - … / ---
+export function leerPropuesta(body) {
+  const partes = body.replace(/\r/g, '').split('\n---')[0].split(/\n\n+/).map(s => s.trim()).filter(Boolean);
+  const i = partes.findIndex(s => s.startsWith('## '));
+  const f = partes.findIndex(s => s.startsWith('**Fuentes**'));
+  return {
+    titulo: partes[i]?.slice(3) || '',
+    descripcion: partes[i + 1] || '',
+    resumen: partes.slice(i + 2, f < 0 ? undefined : f).join(' '),
+    fuentes: f < 0 ? [] : partes[f].split('\n').slice(1).map(l => l.replace(/^-\s*/, '').trim()).filter(Boolean),
+  };
+}
+const dominio = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const recorta = (t, n) => (t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t);
+
+async function avisar(num) {
+  const pr = JSON.parse(gh('pr', 'view', String(num), '--json', 'number,url,body,headRefName'));
+  const slug = pr.headRefName.replace(/^noticia\//, '');
+  const p = leerPropuesta(pr.body);
+  const archivo = fs.readdirSync(path.join(ROOT, 'src/posts')).find(n => n.slice(11, -3) === slug);
+  const md = archivo ? fs.readFileSync(path.join(ROOT, 'src/posts', archivo), 'utf8') : '';
+  const cuerpo = md.split(/\n---\r?\n/).slice(1).join('\n');
+  const minutos = Math.max(1, Math.round(cuerpo.split(/\s+/).filter(Boolean).length / 200));
+  const tags = (md.match(/^tags: \[(.*)\]/m)?.[1] || '').split(',').map(s => s.trim()).filter(Boolean);
+  const fecha = new Date().toLocaleDateString('es-CR', { day: 'numeric', month: 'short', timeZone: 'America/Costa_Rica' });
+
+  const cabeza = `🗞 <b>NUEVA PROPUESTA</b> · ${esc(fecha)}\n\n<b>${esc(p.titulo)}</b>\n<i>${esc(p.descripcion)}</i>\n\n`;
+  const pie = `\n\n⏱ ${minutos} min · 🏷 ${esc(tags.join(', ') || '—')} · 📚 ${p.fuentes.length} fuentes\n📎 ${esc([...new Set(p.fuentes.map(dominio))].join(' · '))}\n\n👇 <b>¿Te gusta el tema y cómo quedó?</b>`;
+  const resumen = `💡 <b>El ángulo:</b> ${esc(recorta(p.resumen, Math.max(80, 1000 - cabeza.length - pie.length - 30)))}`;
+  const caption = (cabeza + resumen + pie).slice(0, 1024); // límite de Telegram para pies de foto
+
+  const form = new FormData();
+  form.append('chat_id', CHAT);
+  form.append('caption', caption);
+  form.append('parse_mode', 'HTML');
+  form.append('reply_markup', JSON.stringify({ inline_keyboard: [
+    [{ text: '📖 Leer el post completo', url: `${pr.url.split('/pull/')[0]}/blob/${pr.headRefName}/src/posts/${archivo}` }],
+    [{ text: '✅ Publicar', callback_data: `pub:${pr.number}` }, { text: '🗑 Descartar', callback_data: `des:${pr.number}` }],
+    [{ text: '🔍 Ver cambios en GitHub', url: `${pr.url}/files` }],
+  ] }));
+  const img = path.join(ROOT, `src/assets/img/posts/${slug}.jpg`);
+  if (fs.existsSync(img)) { form.append('photo', new Blob([fs.readFileSync(img)], { type: 'image/jpeg' }), `${slug}.jpg`); await tg('sendPhoto', form); }
+  else { form.set('text', caption); form.delete('caption'); await tg('sendMessage', form); }
+  console.log(`Telegram: propuesta #${pr.number} enviada`);
+}
+
+async function botones() {
+  const updates = await tg('getUpdates', { allowed_updates: ['callback_query'], timeout: 0 });
+  for (const { callback_query: q } of updates) {
+    if (!q?.message) continue;
+    const [accion, num] = (q.data || '').split(':');
+    const responder = texto => tg('answerCallbackQuery', { callback_query_id: q.id, text: texto }).catch(() => {}); // caduca a los minutos: no importa
+    if (String(q.message.chat.id) !== String(CHAT)) { await responder('No autorizado'); continue; }
+    if (!['pub', 'des'].includes(accion) || !/^\d+$/.test(num)) continue;
+
+    let texto, botonesNuevos = [];
+    try {
+      const pr = JSON.parse(gh('pr', 'view', num, '--json', 'state,headRefName,labels'));
+      const slug = pr.headRefName.replace(/^noticia\//, '');
+      if (!pr.labels.some(l => l.name === 'noticia')) texto = `⚠️ El PR #${num} no es una propuesta de noticia.`;
+      else if (pr.state !== 'OPEN') texto = `ℹ️ La propuesta #${num} ya estaba ${pr.state === 'MERGED' ? 'publicada' : 'cerrada'}.`;
+      else if (accion === 'pub') {
+        gh('pr', 'merge', num, '--merge', '--delete-branch');
+        gh('workflow', 'run', 'deploy.yml', '--ref', 'master'); // un merge hecho con el token del workflow no dispara deploy.yml por sí solo
+        texto = `✅ <b>Publicado.</b> En 2–3 minutos estará en ${SITIO}/${slug}/`;
+        botonesNuevos = [[{ text: '🌐 Ver publicado', url: `${SITIO}/${slug}/` }]];
+      } else {
+        gh('pr', 'close', num, '--delete-branch');
+        texto = '🗑 <b>Descartado.</b> El motor propondrá otra noticia en su próxima vuelta (7:00) o cuando lo lances a mano.';
+      }
+    } catch (e) { // deja los botones para reintentar
+      texto = `❌ No pude completar la acción en el PR #${num}: ${esc(String(e.message).slice(0, 300))}`;
+      botonesNuevos = q.message.reply_markup?.inline_keyboard || [];
+    }
+
+    await responder(texto.replace(/<[^>]+>/g, '').slice(0, 190));
+    // quita los botones (la rama ya no existe); si se publicó, deja el enlace al post
+    await tg('editMessageReplyMarkup', { chat_id: CHAT, message_id: q.message.message_id, reply_markup: { inline_keyboard: botonesNuevos } }).catch(() => {});
+    await tg('sendMessage', { chat_id: CHAT, text: texto, parse_mode: 'HTML', reply_to_message_id: q.message.message_id });
+    console.log(`Botón ${accion} en #${num}: ${texto.replace(/<[^>]+>/g, '')}`);
+  }
+  // confirma lo leído para no procesarlo dos veces
+  if (updates.length) await tg('getUpdates', { offset: updates.at(-1).update_id + 1, timeout: 0 });
+}
+
+const [, , modo, arg] = process.argv;
+if (modo === '--avisar') await avisar(arg);
+else if (modo === '--botones') await botones();
+else if (modo === '--probar') { // autoprueba del lector del cuerpo del PR (sin red)
+  const p = leerPropuesta('![portada](x.jpg)\n\n## Título\n\nDesc.\n\nResumen uno.\n\n**Fuentes**\n- https://www.a.com/x\n- https://b.org/y\n\n---\nAprobar…');
+  console.assert(p.titulo === 'Título' && p.descripcion === 'Desc.' && p.resumen === 'Resumen uno.' && p.fuentes.length === 2, p);
+  console.log('ok', p);
+}

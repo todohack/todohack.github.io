@@ -43,7 +43,7 @@ jobs:
   # Avisa a Bing por IndexNow qué posts cambiaron (Google no usa IndexNow; para Google está el sitemap)
   indexnow:
     needs: deploy
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' # dispatch = publicado desde Telegram
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,4 +51,4 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Avisar a IndexNow
-        run: node tools/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}"
+        run: node tools/indexnow.mjs "${{ github.event.before || 'HEAD~1' }}" "${{ github.sha }}"
