@@ -15,5 +15,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "easydns-llaves-aws-guardadas-brecha": {
+    "tag": "brecha",
+    "lines": [
+      "550",
+      "LLAVES"
+    ],
+    "sub": [
+      "Llaves AWS en manos ajenas",
+      "Todohack · 30 nov"
+    ],
+    "motivo": "llave",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
   }
 }
