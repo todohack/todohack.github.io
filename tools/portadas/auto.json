@@ -1,1 +1,19 @@
-{}
+{
+  "pcloud-pass-dispositivo-desconocido-alerta": {
+    "tag": "gestor de claves",
+    "lines": [
+      "pCloud",
+      "Pass"
+    ],
+    "sub": [
+      "Alertas con 2FA activa",
+      "Todohack · 30 nov"
+    ],
+    "motivo": "llave",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
+  }
+}
