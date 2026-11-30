@@ -424,7 +424,7 @@ const latest = posts.slice(0, 6);
 // «y después»: el primer post que el propio artículo enlaza (una relación elegida por quien escribe); si no enlaza ninguno, no hay sugerencia
 const bySlug = new Map(posts.map(p => [p.slug, p]));
 const nextOf = p => { for (const m of p.html.matchAll(/href="\/([a-z0-9-]+)\/"/gi)) { const q = bySlug.get(m[1]); if (q && q !== p) return { t: q.gancho || q.title, href: `/${q.slug}/` }; } return null; };
-const welcome = [...site.welcome, ...posts.map(p => ({ h: p.gancho || p.title, p: p.gancho_texto || p.description, href: `/${p.slug}/`, n: nextOf(p) }))];
+const welcome = [...site.welcome, ...posts.map(p => ({ k: 'caso', h: p.gancho || p.title, p: p.gancho_texto || p.description, href: `/${p.slug}/`, n: nextOf(p) }))];
 assert(welcome.every(w => w.h && w.p), 'bienvenida: hay un mensaje sin titular o sin texto');
 write('index.html', layout({
   url: '/', nav: 'home',

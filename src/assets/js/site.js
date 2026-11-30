@@ -388,6 +388,7 @@ if (welcome && welcomeData) {
   if (m.href) link.href = m.href;
   // consejos, datos y mitos: una etiqueta con icono propio y un enlace que dice qué vas a encontrar
   const KIND = {
+    caso: ['Caso real', 'Leer el caso', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/>'],
     consejo: ['Consejo', 'Cómo aplicarlo', '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>'],
     dato: ['¿Sabías que?', 'Leer la historia', '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'],
     reto: ['Reto', 'Ponte a prueba', '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'],
