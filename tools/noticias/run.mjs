@@ -24,6 +24,11 @@ const FEEDS = [
   ['Una al día', 'https://unaaldia.hispasec.com/feed'],
   ['Dark Reading', 'https://www.darkreading.com/rss.xml'],
   ['The Register', 'https://www.theregister.com/security/headlines.atom'],
+  ['Help Net Security', 'https://www.helpnetsecurity.com/feed/'],
+  ['Malwarebytes', 'https://www.malwarebytes.com/blog/feed/index.xml'],
+  ['Troy Hunt', 'https://www.troyhunt.com/rss/'],
+  ['INCIBE', 'https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed'],
+  ['Kaspersky', 'https://www.kaspersky.es/blog/feed/'],
 ];
 
 // ---------- utilidades ----------
@@ -47,10 +52,12 @@ async function leerFeed([fuente, url]) {
   } catch (e) { console.warn(`feed ${fuente}: ${e.message}`); return []; }
 }
 
+// ventana flexible: 3 días; si hay pocas noticias (fines de semana, feriados) se amplía a 7
 async function candidatas() {
-  const desde = Date.now() - 72 * 3600e3;
-  const todas = (await Promise.all(FEEDS.map(leerFeed))).flat().filter(x => !(x.fecha < desde));
-  return todas.sort((a, b) => b.fecha - a.fecha).slice(0, 80);
+  const todas = (await Promise.all(FEEDS.map(leerFeed))).flat().sort((a, b) => b.fecha - a.fecha);
+  const en = dias => todas.filter(x => !(x.fecha < Date.now() - dias * 864e5));
+  const lista = en(3).length >= 20 ? en(3) : en(7);
+  return lista.slice(0, 90);
 }
 
 function postsExistentes() {
@@ -69,8 +76,8 @@ const KINDS = ['consejo', 'dato', 'mito', 'reto', 'cifra'];
 
 // ---------- encargo para Claude ----------
 async function preparar() {
-  const lista = await candidatas();
-  if (!lista.length) throw new Error('ningún feed devolvió noticias');
+  const lista = await candidatas(); // si los feeds fallan todos, queda el plan B (temas atemporales)
+  const temas = fs.readFileSync(path.join(import.meta.dirname, 'temas.md'), 'utf8');
   const propuestas = process.env.PROPUESTAS ? JSON.parse(process.env.PROPUESTAS).map(x => x.title) : [];
   const post = path.join(SALIDA, 'post.json');
   const md = `${fs.readFileSync(path.join(import.meta.dirname, 'guia.md'), 'utf8')}
@@ -96,14 +103,18 @@ async function preparar() {
   "fuentes": ["URLs que leíste"]
 }
 \`\`\`
-   Si ninguna noticia vale un post, escribe solo \`{"nada": "motivo en una frase"}\`.
+   **Plan B (nunca te quedes sin post):** si ninguna noticia cumple, o no hay noticias, elige el primer tema de la lista «Temas atemporales» que no esté ya en el blog ni en las propuestas anteriores. Busca y lee con WebFetch al menos 2 fuentes serias sobre él (informes oficiales, medios reconocidos, Wikipedia solo como apoyo) y escribe el post igual. En «resumen» empieza con «Plan B:».
+   Solo si es imposible conseguir fuentes, escribe \`{"nada": "motivo en una frase"}\`.
 4. Revisa con \`node tools/noticias/run.mjs --revisar ${post}\` y corrige hasta que imprima \`[]\`.
 
-# Noticias de los últimos 3 días
+# Noticias recientes${lista.length ? '' : ' (hoy no respondió ningún feed: usa el plan B)'}
 ${lista.map(x => `- ${x.fuente} · ${x.fecha.toISOString().slice(0, 10)} · ${x.titulo}\n  ${x.link}\n  ${x.resumen.slice(0, 200)}`).join('\n')}
 
 # Posts que ya tiene el blog (enlaza uno con /slug/ si se relaciona de verdad)
 ${postsExistentes().slice(0, 60).map(x => `- /${x.slug}/ (${x.fecha}) ${x.titulo} — ${x.descripcion}`).join('\n')}
+
+# Temas atemporales (plan B)
+${temas}
 
 # Propuestas anteriores (no repetir)
 ${propuestas.map(t => '- ' + t).join('\n') || '(ninguna)'}
