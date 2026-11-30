@@ -165,7 +165,6 @@ const swap = () => {
   setLabel();
 };
 toggle.addEventListener('click', () => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(); return document.dispatchEvent(new Event('themechange')); }
   // Sin View Transitions (p. ej. Firefox): todos los colores se funden a la vez.
   if (!document.startViewTransition) {
     root.classList.add('theme-fade');
@@ -234,7 +233,7 @@ if (foot) {
 // alrededor del cursor. Al entrar, un pulso de barrido sale del puntero. Escritorio con ratón y sin "menos movimiento".
 const side = document.querySelector('.sidebar');
 const cv = side && side.querySelector('.matrix');
-if (cv && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (cv && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)').matches ) {
   const ctx = cv.getContext('2d');
   const CH = '0123456789ABCDEF';
   const CELL = 13, R = 130, TRAIL = 10, PULSE = 650;
@@ -252,7 +251,7 @@ if (cv && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)'
   };
   const frame = t => {
     raf = requestAnimationFrame(frame);
-    if (t - last < (inside ? 33 : 55)) return; // ~30 fps con el ratón; la lluvia de fondo, más lenta
+    if (t - last < 33) return; // ~30 fps: fluido y barato
     last = t;
     alpha += ((inside ? 1 : 0) - alpha) * .12; // aparece y desaparece con suavidad
     fx += (mx - fx) * .3; fy += (my - fy) * .3; // el foco sigue al cursor con un leve retardo, sin saltos
@@ -368,7 +367,7 @@ function glitchIn(h, text, steps = 13) {
 
 // Títulos de los posts: el mismo glitch, más corto, al entrar en cada artículo
 const postTitle = document.querySelector('.post-header h1');
-if (postTitle && !matchMedia('(prefers-reduced-motion: reduce)').matches) glitchIn(postTitle, postTitle.textContent, 9);
+if (postTitle) glitchIn(postTitle, postTitle.textContent, 9);
 
 // ---------- Bienvenida: un mensaje al azar en cada visita, con efecto glitch ----------
 const welcome = document.querySelector('.welcome');
@@ -401,13 +400,8 @@ if (welcome && welcomeData) {
   const next = welcome.querySelector('.welcome-next');
   if (next) { next.hidden = !m.n; if (m.n) { const a = next.querySelector('a'); a.textContent = m.n.t; a.href = m.n.href; } }
   const show = () => welcome.classList.add('is-ready');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    h.textContent = m.h;
-    show();
-  } else {
-    welcome.classList.add('is-ready');
-    glitchIn(h, m.h, 13);
-  }
+  show();
+  glitchIn(h, m.h, 13);
 }
 
 // ---------- Aviso de traducción según el idioma del navegador ----------
@@ -451,7 +445,6 @@ if (welcome && welcomeData) {
 })();
 
 // ================= Detalles hacker =================
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 let casesP; // índice de artículos para la terminal y la 404, se pide una sola vez
 // CTF: solo se guardan los SHA-256 de las banderas, no las banderas
@@ -606,7 +599,7 @@ function buildTerm() {
     const L = html.split('\n'), ok = l => (l.match(/<[a-z]/g) || []).length === (l.match(/<\//g) || []).length;
     return L.every(ok) ? L.map((l, i) => `<span class="rv" style="--d:${Math.min(i, 40) * 22}ms">${l || ' '}</span>`).join('\n') : `<span class="rv">${html}</span>`;
   };
-  const print = (html, cls = '') => { const p = document.createElement('div'); p.className = 'tl ' + cls; p.innerHTML = calm || cls.includes('t-cmd') || !html ? html : sweep(html); out.append(p); out.scrollTop = out.scrollHeight; return p; };
+  const print = (html, cls = '') => { const p = document.createElement('div'); p.className = 'tl ' + cls; p.innerHTML = cls.includes('t-cmd') || !html ? html : sweep(html); out.append(p); out.scrollTop = out.scrollHeight; return p; };
   const hist = []; let hi = 0;
   const game = async name => {
     const form = dlg.querySelector('.term-in');
@@ -711,7 +704,7 @@ atajos: ↑ ↓ historial · Tab autocompleta · Esc cierra
     hack: async () => {
       input.disabled = true;
       const steps = ['escaneando puertos de todohack.github.io…', 'puerto 443 abierto: es una web estática, no hay nada que robar', 'buscando contraseñas en el código fuente…', '0 encontradas: aquí no se guardan secretos en el código', 'probando inyección SQL…', 'no hay base de datos. Ni login. Ni formulario.'];
-      for (const s of steps) { print(`<span class="t-d">[${new Date().toLocaleTimeString()}]</span> ${s}`); await new Promise(r => setTimeout(r, calm ? 0 : 420)); }
+      for (const s of steps) { print(`<span class="t-d">[${new Date().toLocaleTimeString()}]</span> ${s}`); await new Promise(r => setTimeout(r, 420)); }
       print('Conclusión: lo que de verdad funciona es leer y practicar en laboratorios legales.\n→ <a href="/blog/">cd blog</a>', 't-ok');
       input.disabled = false; input.focus();
     },
@@ -792,7 +785,7 @@ Recuerda: escanear equipos ajenos sin permiso es delito. En tu laboratorio, todo
       const p = print('', 't-ok');
       for (let i = 34; i >= -18; i -= 2) {
         p.textContent = train.map(l => (i > 0 ? ' '.repeat(i) + l : l.slice(-i))).join('\n');
-        await new Promise(r => setTimeout(r, calm ? 0 : 55));
+        await new Promise(r => setTimeout(r, 55));
       }
       p.textContent = '(querías escribir «ls». Todo el mundo lo hace.)';
       input.disabled = false; input.focus();
@@ -891,7 +884,7 @@ document.querySelectorAll('.prose pre').forEach(pre => {
 });
 
 // ---------- Menú: las etiquetas se «descifran» al pasar el ratón ----------
-if (!calm && matchMedia('(hover: hover)').matches) {
+if (matchMedia('(hover: hover)').matches) {
   const G = '01<>/#$%&*+=?ABCDEFXZ';
   document.querySelectorAll('.nav a span').forEach(s => {
     const txt = s.textContent; let id;
