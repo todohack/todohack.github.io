@@ -43,6 +43,10 @@ jobs:
           TOKEN_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           [ -n "$TOKEN_CLAUDE" ] || { echo "::error::Falta el secreto CLAUDE_CODE_OAUTH_TOKEN (Settings → Secrets and variables → Actions → pestaña Secrets → Repository secrets)"; exit 1; }
+          # diagnóstico sin revelar el token: forma, largo y espacios
+          case "$TOKEN_CLAUDE" in sk-ant-oat*) forma=ok;; sk-ant-api*) forma="es una clave de API, no el token de setup-token";; *) forma="no empieza con sk-ant-oat";; esac
+          espacios=$(printf %s "$TOKEN_CLAUDE" | tr -d -c ' \t\r\n"' | wc -c)
+          echo "::notice::Token de Claude: forma=$forma, largo=${#TOKEN_CLAUDE}, espacios/comillas=$espacios"
           node tools/noticias/run.mjs --preparar
 
       # Claude con la suscripción (token de `claude setup-token`), no con la API de pago.
