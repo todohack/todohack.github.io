@@ -1125,6 +1125,12 @@
       "p": "Usuarios de pCloud Pass vieron un equipo desconocido en sus cuentas aun con 2FA.",
       "href": "/pcloud-pass-dispositivo-desconocido-alerta/",
       "k": "dato"
+    },
+    {
+      "h": "easyDNS perdió llaves AWS de clientes",
+      "p": "Cómo rotar una llave y revisar tu cuenta hoy mismo.",
+      "href": "/easydns-llaves-aws-guardadas-brecha/",
+      "k": "consejo"
     }
   ],
   "focus": [
