@@ -37,18 +37,28 @@
   const movil = matchMedia('(pointer: coarse)').matches;
   const $ = id => document.getElementById(id);
   if (texto) $('texto').textContent = texto; else { $('go').disabled = $('copy').disabled = true; }
-  // En computadora LinkedIn acepta el texto ya escrito; en el móvil abre el editor con el enlace y se pega lo copiado.
+  // Móvil: el menú «Compartir» del teléfono → LinkedIn abre el editor con el texto ya escrito.
+  // Computadora: LinkedIn acepta el texto en la URL. Sin ninguno de los dos: editor con el enlace y se pega lo copiado.
+  const compartir = movil && navigator.share;
   const destino = movil
     ? 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(post)
     : 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(texto);
-  if (!movil) $('ayuda').textContent = 'Se abre el editor de LinkedIn con el texto ya escrito; si no aparece, pega con Ctrl+V.';
+  if (compartir) { $('go').textContent = 'Publicar en LinkedIn'; $('ayuda').textContent = 'En el menú que se abre, elige LinkedIn: el texto llega ya escrito.'; }
+  else if (!movil) $('ayuda').textContent = 'Se abre el editor de LinkedIn con el texto ya escrito; si no aparece, pega con Ctrl+V.';
   async function copiar() {
     try { await navigator.clipboard.writeText(texto); }
     catch { const t = document.createElement('textarea'); t.value = texto; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
     $('estado').textContent = 'Texto copiado ✓';
   }
   $('copy').onclick = copiar;
-  $('go').onclick = async () => { await copiar(); location.href = destino; };
+  $('go').onclick = async () => {
+    await copiar(); // respaldo: por si la app no toma el texto
+    if (compartir) {
+      try { return await navigator.share({ text: texto }); }
+      catch (e) { if (e.name === 'AbortError') return; } // cerró el menú: no lo mandamos a otro lado
+    }
+    location.href = destino;
+  };
 </script>
 </body>
 </html>
