@@ -83,5 +83,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "agentes-ia-ignoran-advertencias-107-de-120": {
+    "tag": "agentes ia",
+    "lines": [
+      "107",
+      "de 120"
+    ],
+    "sub": [
+      "Ignoraron el aviso de alto",
+      "Todohack · 30 nov"
+    ],
+    "motivo": "alerta",
+    "tintas": [
+      "red",
+      "blue",
+      "yellow"
+    ]
   }
 }
