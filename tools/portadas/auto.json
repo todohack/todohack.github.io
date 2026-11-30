@@ -49,5 +49,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "madape-phishing-codigo-dispositivo-microsoft": {
+    "tag": "phishing",
+    "lines": [
+      "SIN",
+      "CLAVE"
+    ],
+    "sub": [
+      "El código que abre tu correo",
+      "Group-IB · nov 2026"
+    ],
+    "motivo": "llave",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
   }
 }
