@@ -171,15 +171,14 @@ async function esperar(num, horas = 5.75) {
   console.log(`Sin decisión sobre #${num} en ${horas} h: queda para telegram.yml`);
 }
 
-// cualquier fallo queda como anotación en Actions (se ve sin abrir el log)
-process.on('unhandledRejection', e => { console.log(`::error::telegram.mjs ${process.argv[2]}: ${String(e?.stack || e).replace(/\s+/g, ' ').slice(0, 900)}`); process.exit(1); });
-
 const [, , modo, arg] = process.argv;
-if (modo === '--avisar') await avisar(arg);
-else if (modo === '--botones') await botones();
-else if (modo === '--esperar') await esperar(arg);
-else if (modo === '--recordar') await recordar();
-else if (modo === '--probar') { // autoprueba del lector del cuerpo del PR (sin red)
+try { // cualquier fallo queda como anotación en Actions (se ve sin abrir el log)
+  if (modo === '--avisar') await avisar(arg);
+  else if (modo === '--botones') await botones();
+  else if (modo === '--esperar') await esperar(arg);
+  else if (modo === '--recordar') await recordar();
+} catch (e) { console.log(`::error::telegram.mjs ${modo}: ${String(e?.stderr || e?.message || e).replace(/\s+/g, ' ').slice(0, 900)}`); process.exit(1); }
+if (modo === '--probar') { // autoprueba del lector del cuerpo del PR (sin red)
   const p = leerPropuesta('![portada](x.jpg)\n\n## Título\n\nDesc.\n\nResumen uno.\n\n**Fuentes**\n- https://www.a.com/x\n- https://b.org/y\n\n---\nAprobar…');
   console.assert(p.titulo === 'Título' && p.descripcion === 'Desc.' && p.resumen === 'Resumen uno.' && p.fuentes.length === 2, p);
   const t = [[3.9, 0, 0], [4.1, 0, 1], [8.5, 1, 2], [8.5, 2, 0], [13, 0, 3], [30, 3, 6], [30, 6, 0]];
