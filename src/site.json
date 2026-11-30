@@ -1119,6 +1119,12 @@
       "p": "Es lo que unos atacantes estuvieron dentro de la nube Spot de Rackspace. Después, la empresa decidió cerrarla.",
       "k": "cifra",
       "href": "/rackspace-spot-cierre-tras-brecha/"
+    },
+    {
+      "h": "¿Tu gestor avisa de un equipo que no es tuyo?",
+      "p": "Qué hacer si llega una alerta de nuevo dispositivo, incluso con 2FA activo.",
+      "href": "/pcloud-pass-alertas-nuevo-dispositivo/",
+      "k": "consejo"
     }
   ],
   "focus": [

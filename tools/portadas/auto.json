@@ -1,1 +1,19 @@
-{}
+{
+  "pcloud-pass-alertas-nuevo-dispositivo": {
+    "tag": "gestor de claves",
+    "lines": [
+      "pCloud",
+      "2FA"
+    ],
+    "sub": [
+      "Alertas de acceso sin explicación",
+      "Todohack · 30 nov"
+    ],
+    "motivo": "llave",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
+  }
+}
