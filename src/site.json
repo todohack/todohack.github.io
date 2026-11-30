@@ -1326,10 +1326,9 @@
     }
   ],
   "editorial": [
-    "**Fuentes primarias primero.** Cada caso se arma con el comunicado de la empresa, el aviso oficial o la investigación original, y con al menos un medio serio que lo confirme. Todas las fuentes quedan enlazadas al final del artículo.",
-    "**Lo confirmado, separado de lo que no.** Si una cifra cambia según quién la cuente, la presento como estimación y doy el rango. Lo que no está confirmado se dice así.",
-    "**Una lección práctica en cada caso.** El objetivo no es contar el ataque, sino que salgas sabiendo qué revisar o cambiar hoy.",
-    "**Herramientas de IA, con revisión humana.** Me apoyo en IA para reunir noticias y preparar borradores; cada artículo se revisa contra sus fuentes antes de publicarse.",
+    "**Fuentes a la vista.** Cada artículo enlaza al final las fuentes en las que se basa, para que puedas comprobarlo todo.",
+    "**Hechos claros.** Lo confirmado y lo que todavía no lo está se dicen por separado.",
+    "**Algo útil en cada caso.** Cada artículo cierra con lo que puedes revisar o cambiar hoy.",
     "**Correcciones a la vista.** Si encuentras un error, escríbeme por LinkedIn o en los comentarios: lo corrijo y lo indico en el artículo."
   ]
 }

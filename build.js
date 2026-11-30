@@ -398,7 +398,7 @@ ${p.html}
       <img src="/assets/img/${site.authorImg}" alt="" width="64" height="64" loading="lazy">
       <div><p class="author-box-name">Escrito por <a href="/sobre-mi/">${esc(site.author)}</a></p>
       <p class="author-box-cred">${esc(site.credenciales || '')}</p>
-      <p class="author-box-text">Más de diez años en tecnología, de soporte técnico a la nube. Cada caso, con sus fuentes enlazadas. <a href="/sobre-mi/#como-escribo">Cómo escribo</a></p></div>
+      <p class="author-box-text">Más de diez años en tecnología, de soporte técnico a la nube. Cada caso, con sus fuentes enlazadas. <a href="/sobre-mi/#compromiso">Lo que encontrarás aquí</a></p></div>
     </aside>
     ${shareBar(p, true)}
     ${related.length ? `<section class="related" aria-label="Sigue leyendo"><h2>Sigue leyendo</h2><ul>${related.map(q => `<li><a href="/${q.slug}/">${esc(q.title)}</a></li>`).join('')}</ul></section>` : ''}
@@ -510,7 +510,7 @@ write('sobre-mi/index.html', layout({
   ${proofList()}
   <p class="hero-actions"><a class="btn" href="https://www.linkedin.com/in/${site.social.linkedin}" target="_blank" rel="noopener">Contactar por LinkedIn</a> ${site.cv ? `<a class="btn btn-ghost" href="/assets/${site.cv}" download>Descargar CV</a>` : ''}</p>
 </header>
-${site.editorial?.length ? `<section class="section" id="como-escribo"><h2 class="section-title">Cómo escribo cada artículo</h2><ul class="editorial">${site.editorial.map(x => `<li>${inline(x)}</li>`).join('')}</ul></section>` : ''}
+${site.editorial?.length ? `<section class="section" id="compromiso"><h2 class="section-title">Lo que encontrarás en cada artículo</h2><ul class="editorial">${site.editorial.map(x => `<li>${inline(x)}</li>`).join('')}</ul></section>` : ''}
 ${sec('Certificaciones', site.certifications, xs => groups(xs, 'skills certs'))}
 ${sec('Experiencia', site.experience, xs => `<ol class="timeline">${xs.map(x => `<li><p class="meta">${esc(x.period)}</p><h3>${esc(x.role)} <span class="muted">· ${esc(x.org)}</span></h3><p>${inline(x.text)}</p></li>`).join('')}</ol>`)}
 ${sec('Proyectos de seguridad y automatización', site.projects, xs => `<ul class="projects">${xs.map(x => `<li><h3>${x.url ? `<a href="${x.url}"${x.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(x.name)}</a>` : esc(x.name)}</h3><p>${inline(x.text)}</p></li>`).join('')}</ul>`)}
