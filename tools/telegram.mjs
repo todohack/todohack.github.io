@@ -18,7 +18,11 @@ const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8' }).trim();
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 async function tg(metodo, datos) {
   const body = datos instanceof FormData ? datos : JSON.stringify(datos);
-  const r = await fetch(`https://api.telegram.org/bot${TOK}/${metodo}`, { method: 'POST', body, headers: datos instanceof FormData ? {} : { 'content-type': 'application/json' } });
+  let r;
+  for (let i = 1; ; i++) { // cortes de red pasajeros del runner ("fetch failed"): 3 intentos
+    try { r = await fetch(`https://api.telegram.org/bot${TOK}/${metodo}`, { method: 'POST', body, headers: datos instanceof FormData ? {} : { 'content-type': 'application/json' } }); break; }
+    catch (e) { if (i >= 3) throw Object.assign(e, { red: true }); await new Promise(res => setTimeout(res, 5e3 * i)); }
+  }
   const j = await r.json();
   if (!j.ok) throw new Error(`Telegram ${metodo}: ${j.description}`); // el token nunca se imprime
   return j.result;
@@ -177,7 +181,10 @@ try { // cualquier fallo queda como anotación en Actions (se ve sin abrir el lo
   else if (modo === '--botones') await botones();
   else if (modo === '--esperar') await esperar(arg);
   else if (modo === '--recordar') await recordar();
-} catch (e) { console.log(`::error::telegram.mjs ${modo}: ${String(e?.stderr || e?.message || e).replace(/\s+/g, ' ').slice(0, 900)}`); process.exit(1); }
+} catch (e) {
+  // sin red en --botones: los toques esperan en Telegram y la próxima pasada (10 min) los lee; no es un fallo
+  if (e?.red && modo === '--botones') { console.log(`::warning::telegram.mjs ${modo}: sin conexión con Telegram, reintenta en la próxima pasada`); process.exit(0); }
+  console.log(`::error::telegram.mjs ${modo}: ${String(e?.stderr || e?.message || e).replace(/\s+/g, ' ').slice(0, 900)}`); process.exit(1); }
 if (modo === '--probar') { // autoprueba del lector del cuerpo del PR (sin red)
   const p = leerPropuesta('![portada](x.jpg)\n\n## Título\n\nDesc.\n\nResumen uno.\n\n**Fuentes**\n- https://www.a.com/x\n- https://b.org/y\n\n---\nAprobar…');
   console.assert(p.titulo === 'Título' && p.descripcion === 'Desc.' && p.resumen === 'Resumen uno.' && p.fuentes.length === 2, p);
