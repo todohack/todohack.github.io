@@ -134,5 +134,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "whatsapp-cierra-sesion-iphone-ios-viejo": {
+    "tag": "iphone",
+    "lines": [
+      "iOS",
+      "VIEJO"
+    ],
+    "sub": [
+      "Basta visitar una web",
+      "Todohack · 2 dic"
+    ],
+    "motivo": "alerta",
+    "tintas": [
+      "red",
+      "blue",
+      "yellow"
+    ]
   }
 }

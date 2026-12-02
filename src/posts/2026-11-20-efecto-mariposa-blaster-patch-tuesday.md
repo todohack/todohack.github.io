@@ -4,7 +4,7 @@ description: Entre 2001 y 2003, tres gusanos usaron fallos ya parcheados de Wind
 gancho: "¿Por qué Windows se actualiza el segundo martes de cada mes? Por un gusano."
 gancho_texto: "Tres gusanos en tres años aprovecharon fallos con parche disponible. Microsoft tuvo que cambiar su forma de trabajar."
 tags: [historia, parcheo]
-relacionados: [anatomia-conficker-2008, efecto-mariposa-gusano-morris, windows-parche-ntlm-autenticacion]
+relacionados: [whatsapp-cierra-sesion-iphone-ios-viejo, anatomia-conficker-2008, efecto-mariposa-gusano-morris]
 ---
 
 Si alguna vez te preguntaste por qué las actualizaciones de Windows llegan el segundo martes de cada mes, la respuesta tiene nombre: Blaster. Y detrás de Blaster hay otros dos gusanos que, entre 2001 y 2003, pusieron a Microsoft contra la pared.
