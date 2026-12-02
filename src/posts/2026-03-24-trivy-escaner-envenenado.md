@@ -4,7 +4,7 @@ description: La herramienta que revisaba vulnerabilidades en miles de pipelines 
 gancho: "El escáner que debía cuidar tus secretos fue el que los robó."
 gancho_texto: "Reescribieron 75 de las 76 versiones de trivy-action. Miles de pipelines confiaban en ellas por su etiqueta."
 tags: [supply-chain, cicd, devsecops]
-relacionados: [npm-chalk-shai-hulud, optimizely-codigo-malicioso-178-sitios, 1password-cuenta-github-empleado]
+relacionados: [docker-sandboxes-aprobacion-llaves-ia, npm-chalk-shai-hulud, optimizely-codigo-malicioso-178-sitios]
 ---
 
 Contratas a un vigilante para cuidar la bodega y resulta que es él quien se lleva las llaves. Algo parecido pasó en marzo de 2026 con **Trivy**, uno de los escáneres de vulnerabilidades más usados del mundo: se convirtió en la herramienta que robaba los secretos de los pipelines que debía proteger.

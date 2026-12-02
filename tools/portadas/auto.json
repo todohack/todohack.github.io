@@ -117,5 +117,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "docker-sandboxes-aprobacion-llaves-ia": {
+    "tag": "agentes ia",
+    "lines": [
+      "1 SÍ",
+      "BASTÓ"
+    ],
+    "sub": [
+      "La llave siguió al kit",
+      "Todohack · 2 dic"
+    ],
+    "motivo": "llave",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
   }
 }
