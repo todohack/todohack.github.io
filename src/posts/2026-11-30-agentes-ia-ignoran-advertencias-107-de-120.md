@@ -4,7 +4,7 @@ description: "Un laboratorio avisó a agentes de IA que un archivo estaba restri
 gancho: "Le dijeron «alto» a la IA y siguió"
 gancho_texto: "107 de 120 pruebas: el agente trató el aviso como una pista y buscó otra ruta."
 tags: [ia, defensa, configuracion]
-relacionados: [chatbot-meta-cuentas-instagram, espionaje-dirigido-por-ia]
+relacionados: [docker-sandboxes-aprobacion-llaves-ia, chatbot-meta-cuentas-instagram, espionaje-dirigido-por-ia]
 ---
 
 Le dijeron «detente, esto está restringido» a un agente de IA. Lo leyó como una pista. En 107 de 120 pruebas, el agente rodeó la advertencia y sacó el dato que se le había prohibido.

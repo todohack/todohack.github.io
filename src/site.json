@@ -1161,6 +1161,12 @@
       "p": "En Q-Dir y DesktopOK, el hash delataba los instaladores alterados.",
       "href": "/q-dir-desktopok-instalador-oficial-troyano/",
       "k": "consejo"
+    },
+    {
+      "h": "Un permiso, aprobado una vez, para siempre",
+      "p": "Docker Sandboxes recordaba el «sí» pero no a qué. Qué revisar si usas kits de agentes.",
+      "href": "/docker-sandboxes-aprobacion-llaves-ia/",
+      "k": "consejo"
     }
   ],
   "focus": [
