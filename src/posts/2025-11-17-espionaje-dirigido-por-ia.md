@@ -4,7 +4,7 @@ description: Un grupo estatal usó un agente de IA para hacer entre el 80 y el 9
 gancho: "Esta vez, casi todo el ataque lo hizo una IA."
 gancho_texto: "Un grupo estatal delegó entre el 80 y el 90 % de una intrusión en un agente de IA. La velocidad ya no es humana."
 tags: [ia, apt, defensa]
-relacionados: [agentes-ia-ignoran-advertencias-107-de-120, college-board-ia-cambios-de-contrasena, chatbot-meta-cuentas-instagram]
+relacionados: [isp-ataque-ia-13-minutos-cyberstrikeai, agentes-ia-ignoran-advertencias-107-de-120, college-board-ia-cambios-de-contrasena]
 ---
 
 Un espía humano necesita horas para probar una puerta tras otra. Aquí, miles de peticiones, a veces varias por segundo, y apenas unas pocas decisiones humanas por objetivo. En noviembre de 2025 apareció el primer caso documentado de una campaña de espionaje en la que la inteligencia artificial hizo la mayor parte del trabajo.

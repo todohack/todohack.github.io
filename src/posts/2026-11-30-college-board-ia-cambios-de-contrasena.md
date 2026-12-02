@@ -4,7 +4,7 @@ description: "Estudiantes recibieron avisos de contraseñas cambiadas en College
 gancho: "La clave cambió sola: el caso College Board"
 gancho_texto: "Un aviso de «tu contraseña cambió» destapó un ataque que la organización atribuye a herramientas de IA."
 tags: [cuentas, ia, identidad]
-relacionados: [chatbot-meta-cuentas-instagram, espionaje-dirigido-por-ia]
+relacionados: [isp-ataque-ia-13-minutos-cyberstrikeai, chatbot-meta-cuentas-instagram, espionaje-dirigido-por-ia]
 ---
 
 El jueves de Acción de Gracias, estudiantes de Estados Unidos abrieron el correo y encontraron un aviso: «tu contraseña de College Board fue cambiada». Ninguno la había cambiado. Un padre contó a BleepingComputer que el cambio venía de un aparato en North Bergen, Nueva Jersey.
