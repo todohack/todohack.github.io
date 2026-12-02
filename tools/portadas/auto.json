@@ -151,5 +151,21 @@
       "blue",
       "yellow"
     ]
+  },
+  "isp-ataque-ia-13-minutos-cyberstrikeai": {
+    "tag": "ia y redes",
+    "lines": [
+      "13 MIN"
+    ],
+    "sub": [
+      "Un ISP, tres servidores",
+      "Microsoft · 2 dic"
+    ],
+    "motivo": "servidor",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
   }
 }
