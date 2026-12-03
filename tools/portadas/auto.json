@@ -184,5 +184,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "mcp-falsos-github-miou-robo-cripto": {
+    "tag": "mcp falsos",
+    "lines": [
+      "36",
+      "REPOS"
+    ],
+    "sub": [
+      "Clonar y conectar bastó",
+      "Apiiro · dic 2026"
+    ],
+    "motivo": "bug",
+    "tintas": [
+      "red",
+      "blue",
+      "yellow"
+    ]
   }
 }

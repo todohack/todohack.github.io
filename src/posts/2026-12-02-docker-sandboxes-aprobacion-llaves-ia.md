@@ -4,7 +4,7 @@ description: "Una falla en Docker Sandboxes dejaba que una actualización de un 
 gancho: "Dijiste «sí» una vez. La actualización heredó tu permiso."
 gancho_texto: "Docker Sandboxes enviaba tus llaves de IA a donde dijera la última versión del kit, sin volver a preguntar."
 tags: [ia, supply-chain, vulnerabilidades]
-relacionados: [trivy-escaner-envenenado, agentes-ia-ignoran-advertencias-107-de-120]
+relacionados: [mcp-falsos-github-miou-robo-cripto, trivy-escaner-envenenado, agentes-ia-ignoran-advertencias-107-de-120]
 ---
 
 Un desarrollador aprueba un kit de terceros para su agente de IA. El mensaje es claro: solo podrá usar su llave de Anthropic con `api.anthropic.com`. Semanas después el autor del kit publica una actualización. Nadie pregunta nada. La llave real viaja a un servidor que no es de Anthropic.
