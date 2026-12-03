@@ -167,5 +167,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "reino-unido-prohibe-pagar-ransomware": {
+    "tag": "ransomware",
+    "lines": [
+      "NO PAGAR",
+      "UK"
+    ],
+    "sub": [
+      "Prohibición de rescates",
+      "Todohack · 3 dic"
+    ],
+    "motivo": "candado",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
   }
 }
