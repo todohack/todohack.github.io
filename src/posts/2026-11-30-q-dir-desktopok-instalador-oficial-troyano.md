@@ -4,7 +4,7 @@ description: "Los instaladores de Q-Dir y DesktopOK en su sitio oficial fueron a
 gancho: "Bajaste el programa del sitio oficial. Traía un intruso."
 gancho_texto: "Q-Dir y DesktopOK repartieron un troyano desde su web. Comparar un hash lo habría delatado."
 tags: [supply-chain, malware, defensa]
-relacionados: [descargas-falsas-anuncios-hoy, portales-descarga-adware-instaladores]
+relacionados: [mcp-falsos-github-miou-robo-cripto, descargas-falsas-anuncios-hoy, portales-descarga-adware-instaladores]
 ---
 
 ## Todo normal, y un intruso por detrás

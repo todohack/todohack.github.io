@@ -1185,6 +1185,12 @@
       "p": "Reino Unido veta pagar rescates a hospitales y escuelas. Prepara tu plan sin pagar.",
       "href": "/reino-unido-prohibe-pagar-ransomware/",
       "k": "reto"
+    },
+    {
+      "h": "Revisa un MCP antes de conectarlo",
+      "p": "Corre con tus permisos: mira quién lo publicó y qué archivos trae antes de clonarlo.",
+      "href": "/mcp-falsos-github-miou-robo-cripto/",
+      "k": "consejo"
     }
   ],
   "focus": [
