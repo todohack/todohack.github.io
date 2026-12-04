@@ -201,5 +201,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "zimbra-cambiar-clave-no-saca-intruso": {
+    "tag": "zimbra",
+    "lines": [
+      "LOGIN",
+      "AS"
+    ],
+    "sub": [
+      "Sobrevive a la clave",
+      "Rapid7 · 2 dic"
+    ],
+    "motivo": "correo",
+    "tintas": [
+      "pink",
+      "blue",
+      "yellow"
+    ]
   }
 }

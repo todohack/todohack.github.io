@@ -4,7 +4,7 @@ description: "El kit MadApe consigue acceso a Microsoft 365 sin pedir contraseñ
 gancho: "Entraron a tu correo sin que escribieras tu clave"
 gancho_texto: "El kit MadApe usa la página real de Microsoft y un código de dispositivo para saltarse hasta el 2FA."
 tags: [phishing, identidad, defensa]
-relacionados: [contrasenas-2fa-y-passkeys, es-phishing-lee-las-cabeceras]
+relacionados: [zimbra-cambiar-clave-no-saca-intruso, contrasenas-2fa-y-passkeys, es-phishing-lee-las-cabeceras]
 ---
 
 Un PDF llega a tu correo. Dice que alguien te compartió un archivo de SharePoint con una factura. Haces clic, ves un botón de «Abrir archivo» y un código en pantalla. Te mandan a microsoft.com, la página de verdad, y escribes el código. No pusiste ninguna contraseña. Y aun así, alguien más acaba de entrar a tu correo.
