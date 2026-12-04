@@ -1191,6 +1191,12 @@
       "p": "Corre con tus permisos: mira quién lo publicó y qué archivos trae antes de clonarlo.",
       "href": "/mcp-falsos-github-miou-robo-cripto/",
       "k": "consejo"
+    },
+    {
+      "h": "Revisa permisos, no solo contraseñas",
+      "p": "Tras un buzón comprometido, busca grants loginAs y reglas de reenvío.",
+      "href": "/zimbra-cambiar-clave-no-saca-intruso/",
+      "k": "consejo"
     }
   ],
   "focus": [
