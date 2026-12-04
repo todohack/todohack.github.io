@@ -218,5 +218,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "chrome-dejara-confiar-certificados-p-256": {
+    "tag": "certificados",
+    "lines": [
+      "P-256",
+      "101 días"
+    ],
+    "sub": [
+      "Chrome retira su confianza",
+      "Todohack · 4 dic"
+    ],
+    "motivo": "candado",
+    "tintas": [
+      "blue",
+      "pink",
+      "yellow"
+    ]
   }
 }
