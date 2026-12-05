@@ -4,7 +4,7 @@ description: Una cadena de vulnerabilidades en SharePoint local permitió robar 
 gancho: "Parchear SharePoint no bastaba: ya tenían las llaves."
 gancho_texto: "Una cadena de fallos permitió robar las llaves criptográficas del servidor. El parche llegó tarde para muchos."
 tags: [vulnerabilidades, ransomware, apt]
-relacionados: [php2shell-rce-en-php, f5-codigo-big-ip-robado, octubre-negro-2026]
+relacionados: [openemr-atacado-un-dia-despues-de-revelar-fallos, php2shell-rce-en-php, f5-codigo-big-ip-robado]
 ---
 
 Instalas el parche, el servidor queda actualizado y aun así el atacante sigue dentro. Eso fue lo que hizo tan incómodo el caso **ToolShell** en julio de 2025: una cadena de fallos en **SharePoint Server local** que se explotó de forma masiva antes de que existiera un parche completo.

@@ -252,5 +252,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "openemr-atacado-un-dia-despues-de-revelar-fallos": {
+    "tag": "parcheo",
+    "lines": [
+      "24 h",
+      "OpenEMR"
+    ],
+    "sub": [
+      "Fallos atacados al día siguiente",
+      "Todohack · 5 dic"
+    ],
+    "motivo": "alerta",
+    "tintas": [
+      "red",
+      "blue",
+      "yellow"
+    ]
   }
 }
