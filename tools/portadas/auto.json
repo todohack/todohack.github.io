@@ -235,5 +235,22 @@
       "pink",
       "yellow"
     ]
+  },
+  "lifestance-extorsion-correo-pacientes-proveedor": {
+    "tag": "extorsión",
+    "lines": [
+      "2,1 M",
+      "correos"
+    ],
+    "sub": [
+      "Brecha en un proveedor",
+      "Todohack · 4 dic"
+    ],
+    "motivo": "correo",
+    "tintas": [
+      "red",
+      "blue",
+      "yellow"
+    ]
   }
 }

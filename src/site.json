@@ -1203,6 +1203,12 @@
       "p": "Cuenta la llave de la CA, no la de tu sitio. Pide una cadena sin P-256.",
       "href": "/chrome-dejara-confiar-certificados-p-256/",
       "k": "consejo"
+    },
+    {
+      "h": "Te escribe el extorsionador, no la clínica",
+      "p": "Redwire mandó a pacientes de LifeStance un enlace a sus datos. Qué hacer si te llega uno.",
+      "href": "/lifestance-extorsion-correo-pacientes-proveedor/",
+      "k": "consejo"
     }
   ],
   "focus": [
