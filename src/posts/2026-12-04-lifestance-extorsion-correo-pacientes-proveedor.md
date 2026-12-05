@@ -4,7 +4,7 @@ description: "Un grupo extorsionador escribió a pacientes de LifeStance con un 
 gancho: "Los extorsionadores escriben a los pacientes"
 gancho_texto: "Tras una brecha en un proveedor de LifeStance, el grupo Redwire mandó correos a pacientes con un enlace a sus datos."
 tags: [extorsion, privacidad, phishing]
-relacionados: [salesloft-drift-tokens-oauth]
+relacionados: [doordash-datos-robados-herramientas-ia, salesloft-drift-tokens-oauth]
 ---
 
 Imagina que estás en terapia. Una mañana te llega un correo que no es de tu clínica: es de un grupo de extorsionadores, y trae un enlace para «descargar tus datos».
