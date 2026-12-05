@@ -4,7 +4,7 @@ description: "Microsoft detalla cómo entraron a un proveedor de internet y lleg
 gancho: "13 minutos de un servidor a tres"
 gancho_texto: "Microsoft detalla una intrusión rápida a un proveedor de internet. La IA pudo ayudar, pero las defensas que fallaron son las de siempre."
 tags: [ia, vulnerabilidades, defensa]
-relacionados: [espionaje-dirigido-por-ia, college-board-ia-cambios-de-contrasena]
+relacionados: [doordash-datos-robados-herramientas-ia, espionaje-dirigido-por-ia, college-board-ia-cambios-de-contrasena]
 ---
 
 Trece minutos. Ese fue el tiempo, según Microsoft, entre el primer comando recuperado y la tercera puerta trasera plantada en los servidores de un proveedor de internet.

@@ -269,5 +269,22 @@
       "blue",
       "yellow"
     ]
+  },
+  "doordash-datos-robados-herramientas-ia": {
+    "tag": "brecha con ia",
+    "lines": [
+      "34 días",
+      "IA"
+    ],
+    "sub": [
+      "Datos de usuarios expuestos",
+      "DoorDash · 3 dic"
+    ],
+    "motivo": "alerta",
+    "tintas": [
+      "red",
+      "blue",
+      "yellow"
+    ]
   }
 }
