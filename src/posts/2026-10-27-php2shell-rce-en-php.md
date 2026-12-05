@@ -4,7 +4,7 @@ description: Ejecución remota de código sin autenticación en casi cualquier s
 gancho: "Un fallo en el motor de PHP pasó más de diez años sin que nadie lo viera."
 gancho_texto: "Lo encontraron con ayuda de IA. Afectaba a casi cualquier servidor web con PHP."
 tags: [vulnerabilidades, web, parcheo]
-relacionados: [toolshell-sharepoint, octubre-negro-2026, efecto-mariposa-blaster-patch-tuesday]
+relacionados: [openemr-atacado-un-dia-despues-de-revelar-fallos, toolshell-sharepoint, octubre-negro-2026]
 ---
 
 Puedes tener tu WordPress al día, todos los plugins actualizados y un código impecable, y aun así estar expuesto. Eso es lo inquietante de php2shell: el fallo no está en tu aplicación, sino en el motor que la hace funcionar.
