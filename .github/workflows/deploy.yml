@@ -1,0 +1,75 @@
+# Construye el sitio y lo publica en GitHub Pages.
+# Acciones fijadas a SHA completo (no a etiqueta) contra ataques de cadena de suministro.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/todohack-fuente
+          token: ${{ secrets.FUENTE_TOKEN }}
+          path: fuente
+          persist-credentials: false
+      - id: sha
+        run: echo "sha=$(git -C fuente rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Generar sitio
+        run: node fuente/build.js
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: fuente/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Deja constancia de la versión publicada, refresca el README y avisa a IndexNow de los posts nuevos
+  despues:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/todohack-fuente
+          token: ${{ secrets.FUENTE_TOKEN }}
+          ref: ${{ needs.build.outputs.sha }}
+          path: fuente
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Avisar a IndexNow
+        run: node fuente/tools/indexnow.mjs "$(cat .desplegado 2>/dev/null || echo HEAD~1)" "${{ needs.build.outputs.sha }}"
+      - name: Guardar versión y README
+        run: |
+          echo "${{ needs.build.outputs.sha }}" > .desplegado
+          cp fuente/README.md README.md
+          git add .desplegado README.md
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Sitio actualizado"
+          git push -q

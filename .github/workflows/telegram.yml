@@ -1,0 +1,68 @@
+# Cada 10 min: publica si el código cambió, abre las propuestas de noticia nuevas
+# y lee los botones de Telegram (✅ Publicar / 🗑 Descartar). A mano: «Run workflow»; con un n.º de PR, reenvía su aviso.
+name: Telegram
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      avisar:
+        description: 'N.º de PR para reenviar su aviso (vacío = solo leer botones)'
+        required: false
+
+permissions:
+  contents: read
+  actions: write # lanzar deploy.yml y propuesta.yml
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+jobs:
+  botones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ secrets.FUENTE_TOKEN }}
+      GH_REPO: ${{ github.repository_owner }}/todohack-fuente
+      PUBLICO_TOKEN: ${{ github.token }}
+      PUBLICO_REPO: ${{ github.repository }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/todohack-fuente
+          token: ${{ secrets.FUENTE_TOKEN }}
+          path: fuente
+      - name: Vigía
+        run: |
+          pub() { GH_TOKEN="$PUBLICO_TOKEN" gh "$@" -R "$PUBLICO_REPO"; }
+          enCurso() { pub run list -w "$1" --limit 30 --json status,displayTitle --jq "[.[] | select(.status != \"completed\" and (.displayTitle | contains(\"$2\")))] | length"; }
+          # código nuevo sin publicar → deploy
+          if [ "$(git -C fuente rev-parse HEAD)" != "$(cat .desplegado 2>/dev/null)" ] && [ "$(enCurso deploy.yml '')" = 0 ]; then
+            pub workflow run deploy.yml && echo "::notice::Código nuevo: publicando"
+          fi
+          # rama noticia/* sin PR → propuesta
+          for rama in $(gh api "repos/$GH_REPO/git/matching-refs/heads/noticia/" --jq '.[].ref | sub("^refs/heads/"; "")'); do
+            [ -n "$(gh pr list --head "$rama" --state all --json number --jq '.[0].number // empty')" ] && continue
+            [ "$(enCurso propuesta.yml "$rama")" = 0 ] || continue
+            pub workflow run propuesta.yml -f rama="$rama" && echo "::notice::Propuesta nueva: $rama"
+          done
+      - if: inputs.avisar
+        working-directory: fuente
+        env:
+          AVISAR: ${{ inputs.avisar }}
+        run: | # el post y la portada vienen de la rama del PR; el script, de master
+          git fetch -q origin "pull/$AVISAR/head"
+          git checkout FETCH_HEAD -- src/posts src/assets/img/posts
+          node tools/telegram.mjs --avisar "$AVISAR"
+          node tools/telegram.mjs --esperar "$AVISAR"
+      - run: node tools/telegram.mjs --botones
+        working-directory: fuente
+      - run: node tools/telegram.mjs --recordar # cada 4 h sin decisión; a las 24 h, aviso de pausa
+        working-directory: fuente
