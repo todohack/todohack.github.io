@@ -2,7 +2,7 @@
 
 <a href="https://todohack.github.io"><img src="https://todohack.github.io/assets/img/readme-portada.svg" alt="Todohack: comprobante de lectura y carnet hacker" width="900"></a>
 
-**Lo que el atacante no quiere que leás.** Casos reales de ciberseguridad en español, sin jerga y en pocos minutos.
+**Leelo antes de que te pase a vos.** Casos reales de ciberseguridad en español, sin jerga y en pocos minutos.
 
 [![Sitio](https://img.shields.io/website?url=https%3A%2F%2Ftodohack.github.io&label=sitio&up_message=en%20l%C3%ADnea&down_message=sin%20conexi%C3%B3n&up_color=2ea043&style=flat-square)](https://todohack.github.io)
 [![Publicación](https://img.shields.io/github/actions/workflow/status/todohack/todohack.github.io/deploy.yml?branch=main&label=publicaci%C3%B3n&style=flat-square)](https://github.com/todohack/todohack.github.io/actions)
