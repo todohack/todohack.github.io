@@ -1,16 +1,24 @@
 <div align="center">
 
-<a href="https://todohack.github.io"><img src="https://todohack.github.io/assets/img/og-todohack.jpg" alt="Todohack" width="720"></a>
+<a href="https://todohack.github.io"><img src="https://todohack.github.io/assets/img/readme-portada.svg" alt="Todohack: comprobante de lectura y carnet hacker" width="900"></a>
 
-# Todohack
+**Lo que el atacante no quiere que leás.** Casos reales de ciberseguridad en español, sin jerga y en pocos minutos.
 
-**Ciberseguridad en español, explicada para que se entienda y se aplique.**
+[![Sitio](https://img.shields.io/website?url=https%3A%2F%2Ftodohack.github.io&label=sitio&up_message=en%20l%C3%ADnea&down_message=sin%20conexi%C3%B3n&up_color=2ea043&style=flat-square)](https://todohack.github.io)
+[![Publicación](https://img.shields.io/github/actions/workflow/status/todohack/todohack.github.io/deploy.yml?branch=main&label=publicaci%C3%B3n&style=flat-square)](https://github.com/todohack/todohack.github.io/actions)
+[![Última actualización](https://img.shields.io/github/last-commit/todohack/todohack.github.io/main?label=actualizado&color=263959&style=flat-square)](https://github.com/todohack/todohack.github.io/commits/main)
+<!-- cifras:inicio -->
+[![artículos](https://img.shields.io/badge/art%C3%ADculos-76-f2b33d?style=flat-square)](https://todohack.github.io/blog/)
+[![temas](https://img.shields.io/badge/temas-10-f2b33d?style=flat-square)](https://todohack.github.io/blog/)
+[![lectura](https://img.shields.io/badge/lectura-3%20min-f2b33d?style=flat-square)](https://todohack.github.io/blog/)
+<!-- cifras:fin -->
 
-[![Sitio](https://img.shields.io/website?url=https%3A%2F%2Ftodohack.github.io&label=todohack.github.io&up_message=en%20l%C3%ADnea&down_message=sin%20conexi%C3%B3n&style=flat-square)](https://todohack.github.io)
-[![Publicación](https://img.shields.io/github/actions/workflow/status/todohack/todohack.github.io/deploy.yml?branch=master&label=publicaci%C3%B3n&style=flat-square)](https://github.com/todohack/todohack.github.io/actions)
-[![Última actualización](https://img.shields.io/github/last-commit/todohack/todohack.github.io/master?label=actualizado&style=flat-square)](https://github.com/todohack/todohack.github.io/commits/master)
-[![Licencia](https://img.shields.io/badge/c%C3%B3digo-MIT-blue?style=flat-square)](LICENSE)
-[![Contenido](https://img.shields.io/badge/contenido-CC%20BY%204.0-lightgrey?style=flat-square)](https://creativecommons.org/licenses/by/4.0/deed.es)
+[![Minijuegos](https://img.shields.io/badge/minijuegos-4%20%2B%201%20secreto-263959?style=flat-square)](https://todohack.github.io)
+[![Reto CTF](https://img.shields.io/badge/reto%20CTF-5%20banderas-263959?style=flat-square)](https://todohack.github.io)
+[![Carnet hacker](https://img.shields.io/badge/carnet%20hacker-ticket%20%2B%20licencia-f2b33d?style=flat-square)](https://todohack.github.io/carnet/)
+[![Mi radar](https://img.shields.io/badge/Mi%20radar-a%20tu%20medida-263959?style=flat-square)](https://todohack.github.io/radar/)
+[![Banda sonora](https://img.shields.io/badge/banda%20sonora-18%20temas%20originales-263959?style=flat-square)](https://todohack.github.io)
+[![Privacidad](https://img.shields.io/badge/privacidad-sin%20rastreadores-2ea043?style=flat-square)](https://todohack.github.io)
 
 </div>
 
@@ -20,9 +28,6 @@ Que cualquier persona, sepa o no de tecnología, entienda los ataques que ocurre
 
 Todohack es también un portafolio: laboratorios hechos en casa, notas de certificaciones y una forma de aprender jugando, siempre desde el lado de la defensa.
 
-<!-- cifras:inicio -->
-**75 artículos** · **10 temas** · **3 minutos de lectura en promedio**
-<!-- cifras:fin -->
 
 ## Qué encontrarás
 
@@ -42,10 +47,10 @@ Todohack es también un portafolio: laboratorios hechos en casa, notas de certif
 |---|---|---|
 | 8 dic 2026 | [215 apps falsas en GitHub: no pegues ese comando](https://todohack.github.io/github-apps-falsas-windows-clickfix/) | 3 min |
 | 8 dic 2026 | [TeamViewer: fallo de nota 10 que permite tomar tu equipo](https://todohack.github.io/teamviewer-cadena-fallos-cvss-10-actualiza/) | 2 min |
+| 8 dic 2026 | [WhatsApp frena chats de estafa: cómo activar Scam Alert](https://todohack.github.io/whatsapp-scam-alert-avisa-estafas-desconocidos/) | 3 min |
 | 7 dic 2026 | [Tu Hisense sigue rastreando con los anuncios apagados](https://todohack.github.io/hisense-tv-sigue-rastreando-anuncios-apagados/) | 3 min |
 | 6 dic 2026 | [GL.iNet: el fabricante también entró a tus routers](https://todohack.github.io/glinet-fabricante-reverse-shell-routers/) | 3 min |
 | 6 dic 2026 | [UltraMob: un espía de 6 meses en la App Store](https://todohack.github.io/ultramob-espia-iphone-app-store-seis-meses/) | 2 min |
-| 5 dic 2026 | [DoorDash: robo de datos con IA tras 34 días de pruebas](https://todohack.github.io/doordash-datos-robados-herramientas-ia/) | 3 min |
 <!-- ultimos:fin -->
 
 <sub>Esta lista se actualiza sola con cada publicación.</sub>
