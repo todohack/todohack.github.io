@@ -1,5 +1,7 @@
-# Cada 10 min: publica si el código cambió, abre las propuestas de noticia nuevas
-# y lee los botones de Telegram (✅ Publicar / 🗑 Descartar). A mano: «Run workflow»; con un n.º de PR, reenvía su aviso.
+# Cada 10 min: publica si el código cambió, abre las propuestas de noticia nuevas y atiende el bot de Telegram
+# (mensajes, comandos y botones) sin parar hasta poco antes de la vuelta siguiente: responde en segundos.
+# A mano: «Run workflow»; con un n.º de PR, reenvía su aviso.
+# Secretos: FUENTE_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID y MOTOR_TOKEN (pedirle trabajo al motor; sin él, el bot lo dice y lo demás sigue).
 name: Telegram
 
 on:
@@ -8,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       avisar:
-        description: 'N.º de PR para reenviar su aviso (vacío = solo leer botones)'
+        description: 'N.º de PR para reenviar su aviso (vacío = solo atender el bot)'
         required: false
 
 permissions:
@@ -22,12 +24,13 @@ concurrency:
 jobs:
   botones:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 15 # escucha menos de 10 min; el margen es para lo que llegue justo al final
     env:
       GH_TOKEN: ${{ secrets.FUENTE_TOKEN }}
       GH_REPO: ${{ github.repository_owner }}/todohack-fuente
       PUBLICO_TOKEN: ${{ github.token }}
       PUBLICO_REPO: ${{ github.repository }}
+      MOTOR_TOKEN: ${{ secrets.MOTOR_TOKEN }} # el script sabe a qué repo va
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
@@ -47,11 +50,11 @@ jobs:
           if [ "$(git -C fuente rev-parse HEAD)" != "$(cat .desplegado 2>/dev/null)" ] && [ "$(enCurso deploy.yml '')" = 0 ]; then
             pub workflow run deploy.yml && echo "::notice::Código nuevo: publicando"
           fi
-          # rama noticia/* sin PR → propuesta
-          for rama in $(gh api "repos/$GH_REPO/git/matching-refs/heads/noticia/" --jq '.[].ref | sub("^refs/heads/"; "")'); do
+          # rama noticia/* sin PR → propuesta. El nombre de la rama es casi el título de un artículo sin publicar: aquí no se imprime
+          for rama in $(gh api "repos/$GH_REPO/git/matching-refs/heads/noticia/?per_page=100" --jq '.[].ref | sub("^refs/heads/"; "")'); do
             [ -n "$(gh pr list --head "$rama" --state all --json number --jq '.[0].number // empty')" ] && continue
-            [ "$(enCurso propuesta.yml "$rama")" = 0 ] || continue
-            pub workflow run propuesta.yml -f rama="$rama" && echo "::notice::Propuesta nueva: $rama"
+            [ "$(enCurso propuesta.yml '')" = 0 ] || continue # ya hay una abriéndose (la lanza también el bot, en segundos)
+            pub workflow run propuesta.yml -f rama="$rama" >/dev/null && echo "::notice::Propuesta nueva: se abre su PR"
           done
       - if: inputs.avisar
         working-directory: fuente
@@ -61,8 +64,9 @@ jobs:
           git fetch -q origin "pull/$AVISAR/head"
           git checkout FETCH_HEAD -- src/posts src/assets/img/posts
           node tools/telegram.mjs --avisar "$AVISAR"
-          node tools/telegram.mjs --esperar "$AVISAR"
-      - run: node tools/telegram.mjs --botones
-        working-directory: fuente
-      - run: node tools/telegram.mjs --recordar # cada 4 h sin decisión; a las 24 h, aviso de pausa
+      # Atiende mensajes y botones hasta 25 s antes de la vuelta siguiente (y recuerda las propuestas sin decidir).
+      # Para volver a una sola pasada cada 10 min: --botones en lugar de --escuchar.
+      - name: Escuchar
+        if: ${{ !cancelled() }} # un fallo pasajero del vigía no deja al bot sordo 10 min
+        run: node tools/telegram.mjs --escuchar
         working-directory: fuente

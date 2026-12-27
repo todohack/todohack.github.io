@@ -1,7 +1,8 @@
 # Abre el PR de una rama noticia/<slug> (título y cuerpo = mensaje del commit), te lo asigna y te manda
-# la propuesta por Telegram con ✅ Publicar / 🗑 Descartar. La lanza telegram.yml al ver una rama nueva.
+# la propuesta por Telegram con sus botones. La lanza telegram.yml al ver una rama nueva; los botones los atiende telegram.yml.
+# Los registros de este repo son públicos y el nombre de la rama es casi el título de un artículo sin publicar:
+# no va en el nombre del run, ni en env (se imprime en cada paso), ni en el grupo, y queda tapado en lo que salga.
 name: Propuesta de noticia
-run-name: Propuesta ${{ inputs.rama }}
 
 on:
   workflow_dispatch:
@@ -12,10 +13,9 @@ on:
 
 permissions:
   contents: read
-  actions: write # lanzar deploy.yml tras publicar
 
 concurrency:
-  group: propuesta-${{ inputs.rama }}
+  group: propuesta # de una en una; si una se queda sin abrir, telegram.yml la relanza en su próxima vuelta
   cancel-in-progress: false
 
 jobs:
@@ -24,13 +24,9 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.FUENTE_TOKEN }}
       GH_REPO: ${{ github.repository_owner }}/todohack-fuente
-      PUBLICO_TOKEN: ${{ github.token }}
-      PUBLICO_REPO: ${{ github.repository }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      RAMA: ${{ inputs.rama }}
     steps:
-      - run: '[[ "$RAMA" =~ ^noticia/[a-z0-9-]+$ ]] || { echo "::error::Rama no válida"; exit 1; }'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.repository_owner }}/todohack-fuente
@@ -39,13 +35,17 @@ jobs:
       - id: pr
         working-directory: fuente
         run: | # el script, de master; el post, la portada y el mensaje, de la rama
-          git fetch -q origin "$RAMA"
+          # la rama se lee del disparo y su nombre se tapa (***) en todo lo que este job imprima después
+          rama=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")).inputs?.rama ?? "")')
+          [[ "$rama" =~ ^noticia/[a-z0-9-]+$ ]] || { echo "::error::Rama no válida"; exit 1; }
+          echo "::add-mask::${rama#noticia/}"
+          git fetch -q origin "$rama"
           git checkout FETCH_HEAD -- src/posts src/assets/img/posts
-          n=$(gh pr list --head "$RAMA" --state all --json number --jq '.[0].number // empty')
+          n=$(gh pr list --head "$rama" --state all --json number --jq '.[0].number // empty')
           if [ -z "$n" ]; then
             gh label create noticia --color 39ff14 --description "Propuesta de noticia" --force >/dev/null
             git log -1 --format=%b FETCH_HEAD > "$RUNNER_TEMP/cuerpo.md"
-            url=$(gh pr create --base master --head "$RAMA" --label noticia --assignee "$GITHUB_REPOSITORY_OWNER" --title "$(git log -1 --format=%s FETCH_HEAD)" --body-file "$RUNNER_TEMP/cuerpo.md")
+            url=$(gh pr create --base master --head "$rama" --label noticia --assignee "$GITHUB_REPOSITORY_OWNER" --title "$(git log -1 --format=%s FETCH_HEAD)" --body-file "$RUNNER_TEMP/cuerpo.md")
             echo "nuevo=1" >> "$GITHUB_OUTPUT"
             n=${url##*/}
           fi
@@ -54,9 +54,3 @@ jobs:
         if: steps.pr.outputs.nuevo == '1'
         working-directory: fuente
         run: node tools/telegram.mjs --avisar "${{ steps.pr.outputs.num }}"
-      # se queda escuchando los botones: al pulsar ✅ o 🗑 responde en segundos (repo público = minutos gratis)
-      - name: Esperar tu decisión en Telegram
-        if: steps.pr.outputs.nuevo == '1'
-        timeout-minutes: 355
-        working-directory: fuente
-        run: node tools/telegram.mjs --esperar "${{ steps.pr.outputs.num }}"
